@@ -111,7 +111,12 @@ def render(v):
     else:
         rtxt = (f"London this hour: <b>{(region or {}).get('count', 0)}</b> new items. The London-wide spike alert "
                 f"switches on after {config.MIN_BASELINE_RUNS} hourly runs ({(region or {}).get('runs', 0)} so far).")
-    stories = "".join(_story(s) for s in v["stories"]) or "<p class='meta'>No active stories yet.</p>"
+    confirmed = [s for s in v["stories"] if s["certainty"]["news_witnesses"] > 0]
+    chatter = [s for s in v["stories"] if s["certainty"]["news_witnesses"] == 0][:8]
+    stories = "".join(_story(s) for s in confirmed) or "<p class='meta'>No active stories yet.</p>"
+    if chatter:
+        stories += ("<h2 id='chatter'>Social-only chatter (unconfirmed)</h2><p class='note'>Clusters of posts that no "
+                    "outlet has reported yet. Possibly early local news, often noise.</p>" + "".join(_story(s) for s in chatter))
     p = v["pillars"]
     fl = v.get("flags", {})
 

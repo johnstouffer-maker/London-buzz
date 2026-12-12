@@ -105,11 +105,13 @@ def main(argv=None):
 
     # idea 5: random full-article audits of outlets picked secretly each day (pillar 1)
     recent = (now_dt - dt.timedelta(hours=24)).astimezone(dt.timezone.utc).isoformat()
-    cands = [i for i in new if i["kind"] == "news" and i["published"] >= recent and i.get("title")
-             and rules.sampled("audit", i["outlet"], now, config.AUDIT_OUTLET_FRACTION)]
-    cands.sort(key=lambda i: rules.unit("audit-pick", i["id"], now))
-    audited = 0
+    # today's secretly picked outlets go first; any other recent article fills the remaining slots
+    cands = [i for i in new if i["kind"] == "news" and i["published"] >= recent and i.get("title")]
+    cands.sort(key=lambda i: (not rules.sampled("audit", i["outlet"], now, config.AUDIT_OUTLET_FRACTION),
+                              rules.unit("audit-pick", i["id"], now)))
+    audited, tried = 0, 0
     for it in cands[:config.AUDITS_PER_RUN]:
+        tried += 1
         try:
             body = get_article(it["url"])
         except Exception:
@@ -118,7 +120,7 @@ def main(argv=None):
             checkable, conflicts = text.internal_conflicts({"title": it["title"], "text": body})
             it["audit"] = {"checked": checkable, "conflicts": conflicts}
             audited += 1
-    health.append({"source": "Random full-article audits", "ok": True, "count": audited})
+    health.append({"source": "Random full-article audits", "ok": True, "count": f"{audited} of {tried} articles readable"})
     append_jsonl(D / "items" / f"{day}-news.jsonl", [i for i in new if i["kind"] == "news"])
     append_jsonl(D / "items" / f"{day}-social.jsonl", [i for i in new if i["kind"] == "social"])
 
