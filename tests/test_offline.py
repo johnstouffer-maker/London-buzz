@@ -101,6 +101,54 @@ class HardeningTest(unittest.TestCase):
         self.assertIsNone(physical.check("Man arrested in Croydon", sig, ok))
 
 
+class ImageTest(unittest.TestCase):
+    def setUp(self):
+        from buzz import images
+        if not images.available():
+            self.skipTest("Pillow not installed")
+        self.images = images
+
+    def jpeg(self, seed, exif_date=None, gps=None):
+        import io
+        import random
+        from PIL import Image
+        rnd = random.Random(seed)
+        img = Image.new("RGB", (64, 48))
+        img.putdata([(rnd.randrange(256), rnd.randrange(256), rnd.randrange(256)) for _ in range(64 * 48)])
+        img = img.resize((640, 480))
+        ex = Image.Exif()
+        if exif_date:
+            ex[306] = exif_date
+        if gps:
+            ex[0x8825] = {1: "N", 2: (gps[0], 0.0, 0.0), 3: "E", 4: (gps[1], 0.0, 0.0)}
+        b = io.BytesIO()
+        img.save(b, "JPEG", exif=ex)
+        return b.getvalue()
+
+    def test_recycled_photo_and_exif(self):
+        seen, now = {}, "2026-12-12T12:00:00+00:00"
+        first = self.images.check_image(self.jpeg(1), "u1", "s1", "2026-12-01T00:00:00+00:00",
+                                        "2026-12-01T00:00:00+00:00", seen)
+        self.assertEqual(first["flags"], [])
+        again = self.images.check_image(self.jpeg(1), "u2", "s2", now, now, seen)       # same photo, new story
+        self.assertTrue(any("seen before" in f for f in again["flags"]))
+        other = self.images.check_image(self.jpeg(2), "u3", "s3", now, now, seen)       # a different photo
+        self.assertEqual(other["flags"], [])
+        old = self.images.check_image(self.jpeg(3, exif_date="2019:05:01 10:00:00"), "u4", "s4", now, now, seen)
+        self.assertTrue(any("camera date 2019" in f for f in old["flags"]))
+        far = self.images.check_image(self.jpeg(4, gps=(40, 74)), "u5", "s5", now, now, seen)
+        self.assertTrue(any("km from London" in f for f in far["flags"]))
+        self.assertNotIn("c2pa", other)                                                  # no credentials
+
+
+    def test_content_credentials(self):
+        if self.images.c2pa is None:
+            self.skipTest("c2pa-python not installed")
+        data = (Path(__file__).parent / "fixtures" / "c2pa_sample.jpg").read_bytes()
+        r = self.images.check_image(data, "u", "s", "2026-12-12T00:00:00+00:00", "2026-12-12T12:00:00+00:00", {})
+        self.assertTrue(any("content credentials Valid" in g for g in r["good"]))
+
+
 class PipelineTest(unittest.TestCase):
     def simulate(self, hours, bundle_for_hour):
         d = Path(tempfile.mkdtemp())

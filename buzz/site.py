@@ -84,7 +84,7 @@ def _story(s):
                      f'<span class="meta">local {v["local"]:.1f}</span><br>{E(v["text"])}</div>' for v in s["voices"])
     hot = " hot" if s["buzz"] >= config.STORY_ALERT_BUZZ else ""
     c = s["certainty"]
-    cert = _pill(c["label"], {"low": "bad", "mid": "", "high": "good"}[c["level"]]) + "".join(_pill(n) for n in c["notes"])
+    cert = _pill(c["label"], {"low": "bad", "mid": "", "high": "good"}[c["level"]]) + "".join(_pill(n, "bad" if n.startswith(("photo warning", "possible coordination")) else "") for n in c["notes"])
     ph = s.get("phys")
     phys = _pill("physical check: n/a for this kind of story") if not ph else _pill(
         f"physical check ({ph['category']}): {ph['status']}. {ph['evidence']}",

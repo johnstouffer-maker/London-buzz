@@ -75,3 +75,7 @@ TRUST_HISTORY_DAYS = 60           # days of history in our data for a source to 
 SETTLE_WINDOW_HOURS = 12          # the settled value of a number = what independent outlets said in the story's last 12h
 AUDITS_PER_RUN = 4                # random full-article audits per hourly run (pillar 1)
 AUDIT_OUTLET_FRACTION = 0.3       # share of outlets picked (secretly, daily) for audits
+IMAGES_PER_RUN = 15               # images downloaded and checked per run (top stories first)
+IMAGE_HASH_DISTANCE = 6           # dHash bits that may differ for two photos to count as the same
+IMAGE_HASH_KEEP_DAYS = 90         # fingerprints kept this long for recycled-photo checks
+FIRMS_BOX = "-0.60,51.25,0.35,51.75"   # west,south,east,north around Greater London

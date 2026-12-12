@@ -5,7 +5,7 @@ import re
 import statistics
 from collections import Counter, defaultdict
 
-from . import config, rules, text, witness
+from . import config, images, rules, text, witness
 
 
 def ts(s):
@@ -36,6 +36,8 @@ def compact(item, now):
     c = {"id": item["id"], "kind": item["kind"], "origin": item["origin"], "outlet": item["outlet"],
          "author": item["author"], "t": t, "title": item["title"][:200], "url": item["url"],
          "trust": item.get("trust", 0.2)}
+    if item.get("images"):
+        c["images"] = item["images"][:2]
     if item["kind"] == "news":
         c["tkey"] = text.title_key(item["title"])
         c["local"] = item.get("local", False)
@@ -180,7 +182,12 @@ def certainty(s, now):
         notes.append(f"{copied} copied or same-owner article{'s' if copied != 1 else ''} counted once")
     if coord:
         notes.append(f"possible coordination: {coord} accounts posting near-identical text, counted as one")
-    return {"label": label, "level": level, "news_witnesses": nw, "social_witnesses": sw, "notes": notes}
+    img = images.summary(s)
+    if img["warn"] and level == "high":
+        level = "mid"                     # a recycled or misdated photo lowers confidence
+    notes += img["notes"]
+    return {"label": label, "level": level, "news_witnesses": nw, "social_witnesses": sw, "notes": notes,
+            "photo_warning": img["warn"]}
 
 
 # ---------------------------------------------------------------- story summaries (feed the pillars)

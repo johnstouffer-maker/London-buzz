@@ -30,6 +30,9 @@ jobs:
       - uses: actions/checkout@v6
         # the runner's built-in python3 is enough: the code uses only the standard library
 
+      - name: Install image-check libraries (free)
+        run: python3 -m pip install --quiet --user pillow c2pa-python || echo "image checks will be skipped"
+
       - name: Offline tests
         run: python3 -m unittest discover -s tests -t .
 
@@ -49,6 +52,7 @@ jobs:
           FACTCHECK_API_KEY: ${{ secrets.FACTCHECK_API_KEY }}
           TEST_ALERT: ${{ inputs.test_alert }}
           RULES_SEED: ${{ secrets.RULES_SEED }}
+          NASA_FIRMS_KEY: ${{ secrets.NASA_FIRMS_KEY || secrets.FIRMS_MAP_KEY || secrets.MAP_KEY || secrets.FIRMS_KEY || secrets.NASA_MAP_KEY || secrets.FIRMS_API_KEY || secrets.NASA_KEY }}
           PAGE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
         run: python3 -m buzz.run --data data
 

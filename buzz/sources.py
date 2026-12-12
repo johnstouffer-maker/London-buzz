@@ -71,8 +71,8 @@ def outlet_for_domain(domain):
     return domain or "unknown"
 
 
-def news_item(origin, outlet, url, title, text, published, now, local):
-    return {
+def news_item(origin, outlet, url, title, text, published, now, local, images=None):
+    return {"images": images or [],
         "id": item_id("news", url),
         "kind": "news", "origin": origin, "outlet": outlet, "author": outlet,
         "url": url, "title": title.strip(), "text": text[:600],
@@ -100,10 +100,14 @@ def parse_feed(raw):
         tag = el.tag.split("}")[-1]
         if tag not in ("item", "entry"):
             continue
-        f = {}
+        f = {"images": []}
         for c in el:
             ct = c.tag.split("}")[-1]
-            if ct == "link":
+            if ct in ("content", "thumbnail") and c.get("url") and (c.get("medium") in (None, "image") or ct == "thumbnail"):
+                f["images"].append(c.get("url"))
+            elif ct == "enclosure" and c.get("url") and (c.get("type") or "").startswith("image"):
+                f["images"].append(c.get("url"))
+            elif ct == "link":
                 f.setdefault("link", c.get("href") or (c.text or "").strip())
             elif ct in ("title", "description", "summary", "pubDate", "published", "updated", "date"):
                 f.setdefault(ct, c.text or "")
@@ -112,6 +116,7 @@ def parse_feed(raw):
             "summary": strip_html(f.get("description") or f.get("summary")),
             "link": f.get("link", ""),
             "published": parse_time(f.get("pubDate") or f.get("published") or f.get("date") or f.get("updated")),
+            "images": list(dict.fromkeys(f["images"]))[:2],
         })
     return out
 
@@ -129,7 +134,7 @@ def fetch_rss(now):
                 if not feed["local"] and not LONDON_RE.search(e["title"] + " " + e["summary"]):
                     continue
                 items.append(news_item("rss", feed["outlet"], e["link"], e["title"], e["summary"],
-                                       e["published"], now, feed["local"]))
+                                       e["published"], now, feed["local"], e["images"]))
                 kept += 1
             health.append({"source": name, "ok": True, "count": kept})
         except Exception as ex:
@@ -166,7 +171,8 @@ def fetch_gdelt(now):
         for a in data.get("articles", []):
             outlet = outlet_for_domain(a.get("domain"))
             items.append(news_item("gdelt", outlet, a.get("url", ""), a.get("title", ""), "",
-                                   parse_time(a.get("seendate")), now, False))
+                                   parse_time(a.get("seendate")), now, False,
+                                   [a["socialimage"]] if a.get("socialimage") else []))
         health.append({"source": "GDELT articles", "ok": True, "count": len(items)})
     except Exception as ex:
         health.append({"source": "GDELT articles", "ok": False, "error": str(ex)[:160]})
@@ -205,13 +211,20 @@ def fetch_bluesky(now, since):
             url = f"https://bsky.app/profile/{author.get('handle')}/post/{rkey}"
             items.append(social_item("bluesky", "bsky:" + author.get("did", author.get("handle", "?")), url,
                                      p["uri"], rec.get("text", ""), parse_time(rec.get("createdAt")), now,
-                                     {"handle": author.get("handle", ""),
+                                     {"handle": author.get("handle", ""), "images": _bsky_images(p.get("embed")),
                                       "acct_created": parse_time(author.get("createdAt")),
                                       "engagement": p.get("likeCount", 0) + p.get("repostCount", 0)}))
         return items, [{"source": "Bluesky" + ("" if handle else " (no login)"), "ok": True, "count": len(items)}]
     except Exception as ex:
         hint = "" if handle else " (set BSKY_HANDLE and BSKY_APP_PASSWORD)"
         return [], [{"source": "Bluesky", "ok": False, "error": str(ex)[:140] + hint}]
+
+
+def _bsky_images(embed):
+    if not embed:
+        return []
+    imgs = embed.get("images") or (embed.get("media") or {}).get("images") or []
+    return [i["fullsize"] for i in imgs if i.get("fullsize")][:2]
 
 
 # ---------------------------------------------------------------- Mastodon
@@ -235,6 +248,7 @@ def fetch_mastodon(now):
                         s["uri"], strip_html(s.get("content")), parse_time(s.get("created_at")), now,
                         {"handle": acct.get("acct", ""), "bio": strip_html(acct.get("note"))[:200],
                          "acct_created": parse_time(acct.get("created_at")),
+                         "images": [m["url"] for m in s.get("media_attachments", []) if m.get("type") == "image" and m.get("url")][:2],
                          "engagement": s.get("favourites_count", 0) + s.get("reblogs_count", 0)}))
                     n += 1
                 health.append({"source": f"Mastodon {inst} #{tag}", "ok": True, "count": n})

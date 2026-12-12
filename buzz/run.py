@@ -13,7 +13,7 @@ from pathlib import Path
 
 import hashlib
 
-from . import config, physical, pipeline, rules, site, sources, text, witness
+from . import config, images, physical, pipeline, rules, site, sources, text, witness
 
 
 def load_json(p, default):
@@ -78,12 +78,15 @@ def main(argv=None):
         items, health, timeline = bundle.get("items", []), bundle.get("health", []), bundle.get("timeline", [])
         phys_signals, phys_health = bundle.get("physical", []), bundle.get("physical_health", [])
         articles = bundle.get("articles", {})
+        image_bytes = {k: bytes.fromhex(v) for k, v in bundle.get("images", {}).items()}
+        get_image = lambda url: image_bytes[url]  # noqa: E731
         get_article = lambda url: articles.get(url, "")  # noqa: E731
     else:
         since = (now_dt - dt.timedelta(hours=2)).astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
         items, health, timeline = sources.collect(now, since)
         phys_signals, phys_health = physical.fetch(now)
         get_article = sources.fetch_article_text
+        get_image = None
     health += phys_health
     if timeline:
         state["timeline"] = timeline
@@ -168,6 +171,9 @@ def main(argv=None):
         ranked.append({"sid": sid, "buzz": score, "sig": sig, "z": z})
     ranked.sort(key=lambda r: -r["buzz"])
     append_jsonl(D / "snapshots" / f"{day}.jsonl", snaps)
+
+    # photo provenance for the top stories (content credentials, recycled photos, EXIF)
+    health.append(images.run_checks(state, [r["sid"] for r in ranked[:10]], now, get_image))
 
     # idea 3: check active stories against physical feeds
     feeds_ok = {h["source"]: h["ok"] for h in phys_health}
