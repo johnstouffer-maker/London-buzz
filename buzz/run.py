@@ -173,6 +173,9 @@ def main(argv=None):
                                f"{r['sig']['coverage']} outlets, {r['sig']['social']} social voices in {config.WINDOW_HOURS}h", "default"))
                 state["alerted"][r["sid"]] = now
         state["alerted"] = {k: v for k, v in state["alerted"].items() if k in state["stories"]}
+        if os.environ.get("TEST_ALERT") == "true":
+            notify("London buzz test alert", "Alerts are working. Top story now: "
+                   + (state["stories"][ranked[0]["sid"]]["title"][:100] if ranked else "none"), page_url or None)
         for title, body, prio in alerts:
             notify(title, body, page_url or None, prio)
 

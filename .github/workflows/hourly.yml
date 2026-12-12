@@ -4,9 +4,14 @@ on:
   schedule:
     - cron: "17 * * * *"   # every hour at :17 (GitHub may start it a few minutes late)
   workflow_dispatch:       # "Run workflow" button for a manual run
+    inputs:
+      test_alert:
+        description: "Send a test push alert"
+        type: boolean
+        default: false
   push:
     branches: [main]
-    paths: ["buzz/**", "tests/**"]
+    paths: ["buzz/**", "tests/**", ".github/workflows/**"]
 
 permissions:
   contents: write   # to save the data branch
@@ -42,6 +47,7 @@ jobs:
           BSKY_HANDLE: ${{ secrets.BSKY_HANDLE }}
           BSKY_APP_PASSWORD: ${{ secrets.BSKY_APP_PASSWORD }}
           FACTCHECK_API_KEY: ${{ secrets.FACTCHECK_API_KEY }}
+          TEST_ALERT: ${{ inputs.test_alert }}
           PAGE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
         run: python3 -m buzz.run --data data
 
