@@ -9,6 +9,7 @@ import os
 import re
 import time
 import urllib.parse
+import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
 
@@ -24,7 +25,11 @@ def http(url, headers=None, data=None, timeout=25):
     h.update(headers or {})
     req = urllib.request.Request(url, headers=h, data=data)
     with urllib.request.urlopen(req, timeout=timeout) as r:
-        return r.read()
+        body = r.read()
+    if body[:2] == b"\x1f\x8b":            # some feeds send gzip even when not asked
+        import gzip
+        body = gzip.decompress(body)
+    return body
 
 
 def strip_html(s):
@@ -138,7 +143,15 @@ GDELT = "https://api.gdeltproject.org/api/v2/doc/doc?"
 
 
 def _gdelt(params):
-    raw = http(GDELT + urllib.parse.urlencode(params), timeout=40)
+    """GDELT rate-limits busy shared IPs (like GitHub's runners), so back off and retry."""
+    for wait in (0, 15, 45):
+        time.sleep(wait)
+        try:
+            raw = http(GDELT + urllib.parse.urlencode(params), timeout=40)
+            break
+        except urllib.error.HTTPError as ex:
+            if ex.code != 429 or wait == 45:
+                raise
     try:
         return json.loads(raw)
     except ValueError:
