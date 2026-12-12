@@ -1,0 +1,263 @@
+"""Fetchers. Each returns (items, health) and never raises: a source that fails
+is reported on the page and skipped for that hour."""
+import datetime as dt
+import email.utils
+import hashlib
+import html
+import json
+import os
+import re
+import time
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
+
+from . import config
+
+UA = "london-buzz/0.1 (personal research prototype)"
+TAG_RE = re.compile(r"<[^>]+>")
+LONDON_RE = re.compile(r"\blondon", re.I)
+
+
+def http(url, headers=None, data=None, timeout=25):
+    h = {"User-Agent": UA}
+    h.update(headers or {})
+    req = urllib.request.Request(url, headers=h, data=data)
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read()
+
+
+def strip_html(s):
+    return re.sub(r"\s+", " ", html.unescape(TAG_RE.sub(" ", s or ""))).strip()
+
+
+def iso(d):
+    return d.astimezone(dt.timezone.utc).replace(microsecond=0).isoformat()
+
+
+def parse_time(s):
+    if not s:
+        return None
+    s = s.strip()
+    try:
+        return iso(email.utils.parsedate_to_datetime(s))
+    except Exception:
+        pass
+    try:
+        if re.fullmatch(r"\d{8}T\d{6}Z", s):  # GDELT
+            return iso(dt.datetime.strptime(s, "%Y%m%dT%H%M%SZ").replace(tzinfo=dt.timezone.utc))
+        d = dt.datetime.fromisoformat(s.replace("Z", "+00:00"))
+        if d.tzinfo is None:
+            d = d.replace(tzinfo=dt.timezone.utc)
+        return iso(d)
+    except Exception:
+        return None
+
+
+def item_id(*parts):
+    return hashlib.sha1("|".join(parts).encode()).hexdigest()[:16]
+
+
+def outlet_for_domain(domain):
+    domain = (domain or "").lower()
+    for key, o in config.OUTLETS.items():
+        if any(domain == d or domain.endswith("." + d) for d in o["domains"]):
+            return key
+    return domain or "unknown"
+
+
+def news_item(origin, outlet, url, title, text, published, now, local):
+    return {
+        "id": item_id("news", url),
+        "kind": "news", "origin": origin, "outlet": outlet, "author": outlet,
+        "url": url, "title": title.strip(), "text": text[:600],
+        "published": published or now, "fetched": now, "local": local,
+    }
+
+
+def social_item(origin, author, url, uri, text, published, now, extra=None):
+    it = {
+        "id": item_id("social", uri),
+        "kind": "social", "origin": origin, "outlet": origin, "author": author,
+        "url": url, "title": "", "text": text[:500],
+        "published": published or now, "fetched": now, "local": False,
+    }
+    it.update(extra or {})
+    return it
+
+
+# ---------------------------------------------------------------- RSS
+
+def parse_feed(raw):
+    root = ET.fromstring(raw)
+    out = []
+    for el in root.iter():
+        tag = el.tag.split("}")[-1]
+        if tag not in ("item", "entry"):
+            continue
+        f = {}
+        for c in el:
+            ct = c.tag.split("}")[-1]
+            if ct == "link":
+                f.setdefault("link", c.get("href") or (c.text or "").strip())
+            elif ct in ("title", "description", "summary", "pubDate", "published", "updated", "date"):
+                f.setdefault(ct, c.text or "")
+        out.append({
+            "title": strip_html(f.get("title")),
+            "summary": strip_html(f.get("description") or f.get("summary")),
+            "link": f.get("link", ""),
+            "published": parse_time(f.get("pubDate") or f.get("published") or f.get("date") or f.get("updated")),
+        })
+    return out
+
+
+def fetch_rss(now):
+    items, health = [], []
+    for feed in config.RSS_FEEDS:
+        name = f"RSS {config.OUTLETS[feed['outlet']]['name']}{'' if feed['local'] else ' (national)'}"
+        try:
+            entries = parse_feed(http(feed["url"]))
+            kept = 0
+            for e in entries:
+                if not e["link"] or not e["title"]:
+                    continue
+                if not feed["local"] and not LONDON_RE.search(e["title"] + " " + e["summary"]):
+                    continue
+                items.append(news_item("rss", feed["outlet"], e["link"], e["title"], e["summary"],
+                                       e["published"], now, feed["local"]))
+                kept += 1
+            health.append({"source": name, "ok": True, "count": kept})
+        except Exception as ex:
+            health.append({"source": name, "ok": False, "error": str(ex)[:160]})
+    return items, health
+
+
+# ---------------------------------------------------------------- GDELT
+
+GDELT = "https://api.gdeltproject.org/api/v2/doc/doc?"
+
+
+def _gdelt(params):
+    raw = http(GDELT + urllib.parse.urlencode(params), timeout=40)
+    try:
+        return json.loads(raw)
+    except ValueError:
+        raise RuntimeError("GDELT returned non-JSON: " + raw[:120].decode("utf-8", "replace"))
+
+
+def fetch_gdelt(now):
+    items, health, timeline = [], [], []
+    try:
+        data = _gdelt({"query": config.GDELT_QUERY, "mode": "ArtList", "format": "json",
+                       "maxrecords": "250", "timespan": "2h", "sort": "DateDesc"})
+        for a in data.get("articles", []):
+            outlet = outlet_for_domain(a.get("domain"))
+            items.append(news_item("gdelt", outlet, a.get("url", ""), a.get("title", ""), "",
+                                   parse_time(a.get("seendate")), now, False))
+        health.append({"source": "GDELT articles", "ok": True, "count": len(items)})
+    except Exception as ex:
+        health.append({"source": "GDELT articles", "ok": False, "error": str(ex)[:160]})
+    time.sleep(6)  # GDELT asks for one request every 5 seconds
+    try:
+        data = _gdelt({"query": config.GDELT_QUERY, "mode": "TimelineVolRaw", "format": "json",
+                       "timespan": f"{config.BASELINE_DAYS}d"})
+        for series in data.get("timeline", []):
+            for p in series.get("data", []):
+                timeline.append({"t": parse_time(p["date"]), "n": p.get("value", 0)})
+            break
+        health.append({"source": "GDELT volume timeline", "ok": True, "count": len(timeline)})
+    except Exception as ex:
+        health.append({"source": "GDELT volume timeline", "ok": False, "error": str(ex)[:160]})
+    return items, health, timeline
+
+
+# ---------------------------------------------------------------- Bluesky
+
+def fetch_bluesky(now, since):
+    handle, pw = os.environ.get("BSKY_HANDLE"), os.environ.get("BSKY_APP_PASSWORD")
+    q = {"q": config.BLUESKY_QUERY, "limit": "100", "sort": "latest", "lang": "en", "since": since}
+    try:
+        if handle and pw:
+            sess = json.loads(http("https://bsky.social/xrpc/com.atproto.server.createSession",
+                                   {"Content-Type": "application/json"},
+                                   json.dumps({"identifier": handle, "password": pw}).encode()))
+            base, hdr = "https://bsky.social/xrpc/", {"Authorization": "Bearer " + sess["accessJwt"]}
+        else:
+            base, hdr = "https://api.bsky.app/xrpc/", {}
+        data = json.loads(http(base + "app.bsky.feed.searchPosts?" + urllib.parse.urlencode(q), hdr))
+        items = []
+        for p in data.get("posts", []):
+            rec, author = p.get("record", {}), p.get("author", {})
+            rkey = p["uri"].rsplit("/", 1)[-1]
+            url = f"https://bsky.app/profile/{author.get('handle')}/post/{rkey}"
+            items.append(social_item("bluesky", "bsky:" + author.get("did", author.get("handle", "?")), url,
+                                     p["uri"], rec.get("text", ""), parse_time(rec.get("createdAt")), now,
+                                     {"handle": author.get("handle", ""),
+                                      "engagement": p.get("likeCount", 0) + p.get("repostCount", 0)}))
+        return items, [{"source": "Bluesky" + ("" if handle else " (no login)"), "ok": True, "count": len(items)}]
+    except Exception as ex:
+        hint = "" if handle else " (set BSKY_HANDLE and BSKY_APP_PASSWORD)"
+        return [], [{"source": "Bluesky", "ok": False, "error": str(ex)[:140] + hint}]
+
+
+# ---------------------------------------------------------------- Mastodon
+
+def fetch_mastodon(now):
+    items, health, seen = [], [], set()
+    for inst in config.MASTODON_INSTANCES:
+        for tag in config.MASTODON_TAGS:
+            try:
+                data = json.loads(http(f"https://{inst}/api/v1/timelines/tag/{tag}?limit=40"))
+                n = 0
+                for s in data:
+                    if s.get("reblog") or s.get("uri") in seen:
+                        continue
+                    if s.get("language") not in (None, "en"):
+                        continue
+                    seen.add(s["uri"])
+                    acct = s.get("account", {})
+                    items.append(social_item(
+                        "mastodon", "masto:" + acct.get("url", acct.get("acct", "?")), s.get("url") or s["uri"],
+                        s["uri"], strip_html(s.get("content")), parse_time(s.get("created_at")), now,
+                        {"handle": acct.get("acct", ""), "bio": strip_html(acct.get("note"))[:200],
+                         "engagement": s.get("favourites_count", 0) + s.get("reblogs_count", 0)}))
+                    n += 1
+                health.append({"source": f"Mastodon {inst} #{tag}", "ok": True, "count": n})
+            except Exception as ex:
+                health.append({"source": f"Mastodon {inst} #{tag}", "ok": False, "error": str(ex)[:160]})
+    return items, health
+
+
+# ---------------------------------------------------------------- Fact checks (pillar 2)
+
+def search_factchecks(query):
+    key = os.environ.get("FACTCHECK_API_KEY")
+    if not key:
+        return None
+    url = "https://factchecktools.googleapis.com/v1alpha1/claims:search?" + urllib.parse.urlencode(
+        {"query": query, "languageCode": "en", "maxAgeDays": "30", "pageSize": "10", "key": key})
+    try:
+        data = json.loads(http(url))
+    except Exception:
+        return None
+    out = []
+    for c in data.get("claims", []):
+        for r in c.get("claimReview", [])[:1]:
+            out.append({"claim": c.get("text", ""), "rating": r.get("textualRating", ""),
+                        "publisher": r.get("publisher", {}).get("name", ""), "url": r.get("url", "")})
+    return out
+
+
+def collect(now, since):
+    items, health = [], []
+    for fn in (fetch_rss, fetch_mastodon):
+        i, h = fn(now)
+        items += i
+        health += h
+    i, h, timeline = fetch_gdelt(now)
+    items += i
+    health += h
+    i, h = fetch_bluesky(now, since)
+    items += i
+    health += h
+    return items, health, timeline

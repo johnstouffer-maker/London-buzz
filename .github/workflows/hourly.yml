@@ -1,0 +1,68 @@
+name: hourly
+
+on:
+  schedule:
+    - cron: "17 * * * *"   # every hour at :17 (GitHub may start it a few minutes late)
+  workflow_dispatch:       # "Run workflow" button for a manual run
+  push:
+    branches: [main]
+    paths: ["buzz/**", "tests/**"]
+
+permissions:
+  contents: write   # to save the data branch
+  pages: write      # to publish the page
+  id-token: write
+
+concurrency:
+  group: hourly
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        # the runner's built-in python3 is enough: the code uses only the standard library
+
+      - name: Offline tests
+        run: python3 -m unittest discover -s tests -t .
+
+      # All collected data lives on a separate "data" branch, kept as a single
+      # force-pushed commit so the repo does not grow by a snapshot every hour.
+      - name: Load data branch
+        run: |
+          git clone --depth 1 --branch data \
+            "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" data \
+            || mkdir -p data
+
+      - name: Collect, score, build page
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          BSKY_HANDLE: ${{ secrets.BSKY_HANDLE }}
+          BSKY_APP_PASSWORD: ${{ secrets.BSKY_APP_PASSWORD }}
+          FACTCHECK_API_KEY: ${{ secrets.FACTCHECK_API_KEY }}
+          PAGE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+        run: python3 -m buzz.run --data data
+
+      - name: Save data branch
+        run: |
+          cd data
+          rm -rf .git
+          git init -q -b data
+          git add -A
+          git -c user.name="london-buzz bot" -c user.email="actions@users.noreply.github.com" \
+            commit -qm "data as of $(date -u +%FT%TZ)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" data
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: data/docs
+
+  deploy:
+    needs: run
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/deploy-pages@v4
