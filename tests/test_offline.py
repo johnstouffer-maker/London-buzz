@@ -46,6 +46,9 @@ class ClaimsTest(unittest.TestCase):
         self.assertEqual(c["dead"], [3])
         self.assertEqual(c["injured"], [12])
         self.assertEqual(text.claims("The death toll rose to 7")["dead"], [7])
+        self.assertEqual(text.claims("Man, 24, arrested after attempted abduction"), {})
+        self.assertEqual(text.claims("A man in his 40s was arrested"), {})
+        self.assertEqual(text.claims("Two men arrested after Mile End shooting")["arrested"], [2])
 
     def test_internal_conflict(self):
         bad = {"title": "Two dead in Croydon tram crash", "text": "Four people were killed when a tram derailed."}

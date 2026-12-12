@@ -84,7 +84,7 @@ UNITS = {
     "evacuated": r"(?:evacuated|evacuees)",
     "homes": r"(?:homes|houses|flats)",
 }
-NUM = r"(\d[\d,]*|" + "|".join(sorted(NUM_WORDS, key=len, reverse=True)) + r")"
+NUM = r"(\d{1,3}(?:,\d{3})+|\d+|" + "|".join(sorted(NUM_WORDS, key=len, reverse=True)) + r")"
 UNIT_RES = {u: [re.compile(NUM + r"\s+(?:[a-z\-]+\s+){0,2}?(?:people\s+|men\s+|women\s+|children\s+|teenagers?\s+|others\s+)?(?:were\s+|have\s+been\s+|are\s+)?" + p, re.I),
                 re.compile(p + r"\s+(?:\w+\s+){0,2}?(?:rose|rises|risen|climbs?|climbed|stands?|reached)\s+to\s+" + NUM, re.I)]
             for u, p in UNITS.items()}
@@ -104,12 +104,24 @@ def claims(text):
         found = []
         for pat in pats:
             for m in pat.finditer(text or ""):
+                if _is_age(text, m.start(1), m.end(1)):
+                    continue
                 n = to_num(m.group(1))
                 if n is not None and n < 100000:
                     found.append((m.start(), n))
         if found:
             out[unit] = [n for _, n in sorted(found)]
     return out
+
+
+AGE_BEFORE = re.compile(r"(aged|in (his|her|their)|,)\s*$", re.I)
+AGE_AFTER = re.compile(r"^(s\b|-year|\s*years? old|,)", re.I)
+
+
+def _is_age(text, start, end):
+    """'Man, 24, arrested' or 'a woman in her 40s' give an age, not a count."""
+    return bool(AGE_BEFORE.search(text[max(0, start - 12):start]) and AGE_AFTER.search(text[end:end + 10])) or \
+        bool(re.match(r"^(s\b|-year)", text[end:end + 6]))
 
 
 UPDATE_RE = re.compile(r"\b(rose|rises|risen|climb|climbed|now|updated|revised|latest|toll)\b", re.I)
