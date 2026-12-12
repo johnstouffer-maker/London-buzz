@@ -49,7 +49,8 @@ MASTODON_TAGS = ["london"]
 WINDOW_HOURS = 3
 BUZZ_WEIGHTS = {"coverage": 0.35, "social": 0.30, "spread": 0.20, "velocity": 0.15}
 BASELINE_DAYS = 7
-MIN_BASELINE_SAMPLES = 200        # below this, use the priors below
+MIN_BASELINE_SAMPLES = 200        # story-hours; below this or MIN_BASELINE_RUNS, use the priors below
+MIN_BASELINE_RUNS = 24
 PRIORS = {"coverage": (1.0, 1.0), "social": (0.5, 1.5), "spread": (1.0, 0.7), "velocity": (0.0, 1.0)}
 STORY_ACTIVE_HOURS = 48
 STORY_MAX_AGE_HOURS = 72          # older stories stop absorbing items, so a recurring topic becomes a new story
@@ -57,7 +58,7 @@ STORY_MAX_AGE_HOURS = 72          # older stories stop absorbing items, so a rec
 # Alerts
 STORY_ALERT_BUZZ = 4.0            # weighted z-score
 STORY_ALERT_MIN_OUTLETS = 3       # never alert on fewer independent outlets than this
-REGION_ALERT_Z = 3.0              # London's overall volume vs its 7-day hourly baseline
+REGION_ALERT_Z = 3.0              # London's overall new-item volume vs its 7-day hourly baseline
 MAX_ALERTS_PER_RUN = 3
 
 # Factuality

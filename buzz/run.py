@@ -39,7 +39,7 @@ def read_jsonl(paths):
 
 
 def notify(title, body, click=None, priority="default", tags="newspaper"):
-    topic = os.environ.get("NTFY_TOPIC")
+    topic = (os.environ.get("NTFY_TOPIC") or "").strip()
     if not topic:
         print(f"[alert, no NTFY_TOPIC set] {title}: {body}")
         return False
@@ -92,6 +92,14 @@ def main(argv=None):
     # 2. group into stories
     pipeline.assign(state, new, now)
 
+    # London's overall volume this hour: new items published in the last 2 hours
+    # (so the first run's backlog doesn't count as a spike)
+    recent_cut = (now_dt - dt.timedelta(hours=2)).astimezone(dt.timezone.utc).isoformat()
+    vol = state.setdefault("volume", [])
+    vol.append([now, sum(1 for i in new if i["published"] >= recent_cut)])
+    vol_cut = (now_dt - dt.timedelta(days=config.BASELINE_DAYS)).isoformat()
+    state["volume"] = [v for v in vol if v[0] >= vol_cut]
+
     # 3. buzz
     snap_files = [D / "snapshots" / f"{(now_dt - dt.timedelta(days=d)).date()}.jsonl" for d in range(config.BASELINE_DAYS)]
     base, base_note = pipeline.baseline(read_jsonl(snap_files))
@@ -102,11 +110,11 @@ def main(argv=None):
         sig = pipeline.story_signals(s, now)
         if sig["coverage"] + sig["social"] == 0:
             continue
-        snaps.append(dict(sig, t=now, sid=sid))
         news_outlets = {i["outlet"] for i in s["items"] if i["kind"] == "news"}
         authors = {i["author"] for i in s["items"] if i["kind"] == "social"}
         if not news_outlets and len(authors) < 3:
             continue                       # lone social chatter is not a story yet
+        snaps.append(dict(sig, t=now, sid=sid))
         score, z = pipeline.buzz_score(sig, base)
         ranked.append({"sid": sid, "buzz": score, "sig": sig, "z": z})
     ranked.sort(key=lambda r: -r["buzz"])
@@ -153,15 +161,15 @@ def main(argv=None):
     records = read_jsonl([log_dir / f"{m}.jsonl" for m in sorted(months)])
     records += [pipeline.summarize(s) for s in state["stories"].values() if any(i["kind"] == "news" for i in s["items"])]
     pillars = pipeline.pillar_rankings(records, now)
-    region = pipeline.region_spike(state["timeline"])
+    region = pipeline.region_spike(state["volume"])
 
     # 7. alerts
     page_url = os.environ.get("PAGE_URL", "")
     alerts = []
     if not a.no_alerts:
-        if region and region["z"] >= config.REGION_ALERT_Z and (
+        if region and region["z"] is not None and region["z"] >= config.REGION_ALERT_Z and (
                 not state["region_alerted"] or pipeline.hours_between(state["region_alerted"], now) >= 6):
-            alerts.append(("London is spiking", f"{region['count']} articles last hour vs ~{region['mean']:.0f} normal (z={region['z']})", "high"))
+            alerts.append(("London is spiking", f"{region['count']} new items this hour vs ~{region['mean']:.0f} normal (z={region['z']})", "high"))
             state["region_alerted"] = now
         for r in ranked:
             if len(alerts) >= config.MAX_ALERTS_PER_RUN:

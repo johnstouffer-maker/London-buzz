@@ -91,9 +91,12 @@ def _score(v):
 
 def render(v):
     region = v["region"]
-    rtxt = "No GDELT volume timeline yet." if not region else (
-        f"Last full hour: <b>{region['count']}</b> UK articles mentioning London vs a weekly hourly mean of "
-        f"{region['mean']} (z = <b class='{'hot' if region['z'] >= config.REGION_ALERT_Z else ''}'>{region['z']:+.1f}</b>).")
+    if region and region.get("z") is not None:
+        rtxt = (f"London this hour: <b>{region['count']}</b> new items vs a weekly hourly mean of {region['mean']} "
+                f"(z = <b class='{'hot' if region['z'] >= config.REGION_ALERT_Z else ''}'>{region['z']:+.1f}</b>).")
+    else:
+        rtxt = (f"London this hour: <b>{(region or {}).get('count', 0)}</b> new items. The London-wide spike alert "
+                f"switches on after {config.MIN_BASELINE_RUNS} hourly runs ({(region or {}).get('runs', 0)} so far).")
     stories = "".join(_story(s) for s in v["stories"]) or "<p class='meta'>No active stories yet.</p>"
     p = v["pillars"]
     p1 = "".join(f"<tr><td>{E(r['name'])}</td><td class='num'>{_score(r['score'])}</td><td class='num'>{r['n']}</td>"

@@ -129,8 +129,9 @@ def story_signals(s, now):
 
 
 def baseline(snapshots):
-    if len(snapshots) < config.MIN_BASELINE_SAMPLES:
-        return dict(config.PRIORS), "priors"
+    runs = len({r["t"] for r in snapshots})
+    if runs < config.MIN_BASELINE_RUNS or len(snapshots) < config.MIN_BASELINE_SAMPLES:
+        return dict(config.PRIORS), f"fixed priors until {config.MIN_BASELINE_RUNS} hourly runs exist ({runs} so far)"
     out = {}
     for k in config.BUZZ_WEIGHTS:
         vals = [r[k] for r in snapshots]
@@ -143,21 +144,14 @@ def buzz_score(sig, base):
     return round(sum(config.BUZZ_WEIGHTS[k] * z[k] for k in z), 2), z
 
 
-def region_spike(timeline):
-    """London's overall outlet volume: last full hour vs each hour of the past week (GDELT)."""
-    if not timeline:
-        return None
-    hourly = defaultdict(int)
-    for p in timeline:
-        if p["t"]:
-            hourly[p["t"][:13]] += p["n"]
-    hours = sorted(hourly)
-    if len(hours) < 30:
-        return None
-    last, past = hours[-2], [hourly[h] for h in hours[:-2]]   # [-1] is the hour still filling
-    mean, sd = statistics.fmean(past), max(statistics.pstdev(past), 1.0)
-    return {"hour": last, "count": hourly[last], "mean": round(mean, 1), "z": round((hourly[last] - mean) / sd, 2),
-            "series": [[h, hourly[h]] for h in hours[-48:]]}
+def region_spike(volume):
+    """London's overall volume (new news + social items per run) vs the past week of runs."""
+    if len(volume) < config.MIN_BASELINE_RUNS:
+        return {"count": volume[-1][1] if volume else 0, "runs": len(volume), "z": None}
+    past = [n for _, n in volume[:-1]]
+    mean, sd = statistics.fmean(past), max(statistics.pstdev(past), 3.0)
+    return {"count": volume[-1][1], "runs": len(volume), "mean": round(mean, 1),
+            "z": round((volume[-1][1] - mean) / sd, 2)}
 
 
 # ---------------------------------------------------------------- story summaries (feed the pillars)
