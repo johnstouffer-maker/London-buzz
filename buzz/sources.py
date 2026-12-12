@@ -206,6 +206,7 @@ def fetch_bluesky(now, since):
             items.append(social_item("bluesky", "bsky:" + author.get("did", author.get("handle", "?")), url,
                                      p["uri"], rec.get("text", ""), parse_time(rec.get("createdAt")), now,
                                      {"handle": author.get("handle", ""),
+                                      "acct_created": parse_time(author.get("createdAt")),
                                       "engagement": p.get("likeCount", 0) + p.get("repostCount", 0)}))
         return items, [{"source": "Bluesky" + ("" if handle else " (no login)"), "ok": True, "count": len(items)}]
     except Exception as ex:
@@ -233,6 +234,7 @@ def fetch_mastodon(now):
                         "mastodon", "masto:" + acct.get("url", acct.get("acct", "?")), s.get("url") or s["uri"],
                         s["uri"], strip_html(s.get("content")), parse_time(s.get("created_at")), now,
                         {"handle": acct.get("acct", ""), "bio": strip_html(acct.get("note"))[:200],
+                         "acct_created": parse_time(acct.get("created_at")),
                          "engagement": s.get("favourites_count", 0) + s.get("reblogs_count", 0)}))
                     n += 1
                 health.append({"source": f"Mastodon {inst} #{tag}", "ok": True, "count": n})
@@ -274,3 +276,13 @@ def collect(now, since):
     items += i
     health += h
     return items, health, timeline
+
+
+PARA = re.compile(r"<p[^>]*>(.*?)</p>", re.S | re.I)
+
+
+def fetch_article_text(url):
+    """Paragraph text of an article page, for random full-article audits."""
+    raw = http(url, timeout=20)[:1500000].decode("utf-8", "replace")
+    paras = [strip_html(p) for p in PARA.findall(raw)]
+    return " ".join(p for p in paras if len(p) > 40)[:12000]

@@ -11,7 +11,9 @@ import sys
 import urllib.request
 from pathlib import Path
 
-from . import config, pipeline, site, sources
+import hashlib
+
+from . import config, physical, pipeline, rules, site, sources, text, witness
 
 
 def load_json(p, default):
@@ -74,9 +76,15 @@ def main(argv=None):
     if a.offline:
         bundle = load_json(a.offline, {})
         items, health, timeline = bundle.get("items", []), bundle.get("health", []), bundle.get("timeline", [])
+        phys_signals, phys_health = bundle.get("physical", []), bundle.get("physical_health", [])
+        articles = bundle.get("articles", {})
+        get_article = lambda url: articles.get(url, "")  # noqa: E731
     else:
         since = (now_dt - dt.timedelta(hours=2)).astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
         items, health, timeline = sources.collect(now, since)
+        phys_signals, phys_health = physical.fetch(now)
+        get_article = sources.fetch_article_text
+    health += phys_health
     if timeline:
         state["timeline"] = timeline
 
@@ -86,11 +94,50 @@ def main(argv=None):
             continue
         state["seen"][it["id"]] = now
         new.append(it)
+
+    # ideas 1-2: remember each source's history and give every new item a trust weight
+    for it in new:
+        witness.note_source(state, it, now)
+        it["trust"] = witness.trust(state, it, now)
+        if it["kind"] == "news":
+            dd = state.setdefault("daily_items", {}).setdefault(it["outlet"], {})
+            dd[day] = dd.get(day, 0) + 1
+
+    # idea 5: random full-article audits of outlets picked secretly each day (pillar 1)
+    recent = (now_dt - dt.timedelta(hours=24)).astimezone(dt.timezone.utc).isoformat()
+    cands = [i for i in new if i["kind"] == "news" and i["published"] >= recent and i.get("title")
+             and rules.sampled("audit", i["outlet"], now, config.AUDIT_OUTLET_FRACTION)]
+    cands.sort(key=lambda i: rules.unit("audit-pick", i["id"], now))
+    audited = 0
+    for it in cands[:config.AUDITS_PER_RUN]:
+        try:
+            body = get_article(it["url"])
+        except Exception:
+            body = ""
+        if len(body) > 200:
+            checkable, conflicts = text.internal_conflicts({"title": it["title"], "text": body})
+            it["audit"] = {"checked": checkable, "conflicts": conflicts}
+            audited += 1
+    health.append({"source": "Random full-article audits", "ok": True, "count": audited})
     append_jsonl(D / "items" / f"{day}-news.jsonl", [i for i in new if i["kind"] == "news"])
     append_jsonl(D / "items" / f"{day}-social.jsonl", [i for i in new if i["kind"] == "social"])
 
     # 2. group into stories
     pipeline.assign(state, new, now)
+
+    # idea 4: lock every numeric claim with its timestamp in an append-only, hash-chained ledger
+    rows, head = [], state.get("ledger_head", "")
+    for it in new:
+        if it["kind"] != "news" or not it.get("_sid"):
+            continue
+        for unit, nums in text.claims(it["title"] + ". " + it["text"]).items():
+            row = {"t": it["published"], "locked": now, "item": it["id"], "outlet": it["outlet"],
+                   "story": it["_sid"], "unit": unit, "value": nums[-1], "url": it["url"], "prev": head}
+            head = hashlib.sha256(json.dumps(row, sort_keys=True).encode()).hexdigest()[:16]
+            row["hash"] = head
+            rows.append(row)
+    append_jsonl(D / "claims" / f"{now[:7]}.jsonl", rows)
+    state["ledger_head"] = head
 
     # London's overall volume this hour: new items published in the last 2 hours
     # (so the first run's backlog doesn't count as a spike)
@@ -108,7 +155,7 @@ def main(argv=None):
         if pipeline.hours_between(s["last"], now) > config.STORY_ACTIVE_HOURS:
             continue
         sig = pipeline.story_signals(s, now)
-        if sig["coverage"] + sig["social"] == 0:
+        if sig["news_witnesses"] + sig["social_witnesses"] == 0:
             continue
         news_outlets = {i["outlet"] for i in s["items"] if i["kind"] == "news"}
         authors = {i["author"] for i in s["items"] if i["kind"] == "social"}
@@ -119,6 +166,15 @@ def main(argv=None):
         ranked.append({"sid": sid, "buzz": score, "sig": sig, "z": z})
     ranked.sort(key=lambda r: -r["buzz"])
     append_jsonl(D / "snapshots" / f"{day}.jsonl", snaps)
+
+    # idea 3: check active stories against physical feeds
+    feeds_ok = {h["source"]: h["ok"] for h in phys_health}
+    for r in ranked[:40]:
+        s = state["stories"][r["sid"]]
+        story_text = " ".join([s["title"]] + [i["title"] for i in s["items"] if i["kind"] == "news"][-10:])
+        s["phys"] = physical.check(story_text, phys_signals, feeds_ok)
+        if s["phys"] and s["phys"]["status"] == "matched":
+            s["phys_matched"] = True
 
     # 4. fact checks for the top stories (pillar 2b), at most every 6 hours per story
     if os.environ.get("FACTCHECK_API_KEY"):
@@ -158,9 +214,10 @@ def main(argv=None):
     # 6. factuality pillars, recomputed from scratch each run (closed + active stories)
     months = {(now_dt - dt.timedelta(days=d)).strftime("%Y-%m") for d in range(0, config.PILLAR3_LOOKBACK_DAYS + 1, 7)}
     months.add(now[:7])
-    records = read_jsonl([log_dir / f"{m}.jsonl" for m in sorted(months)])
-    records += [pipeline.summarize(s) for s in state["stories"].values() if any(i["kind"] == "news" for i in s["items"])]
-    pillars = pipeline.pillar_rankings(records, now)
+    closed = read_jsonl([log_dir / f"{m}.jsonl" for m in sorted(months)])
+    active = [pipeline.summarize(s) for s in state["stories"].values() if any(i["kind"] == "news" for i in s["items"])]
+    pillars = pipeline.pillar_rankings(closed, active, now)
+    flags = pipeline.behaviour_flags(state, pillars, now)
     region = pipeline.region_spike(state["volume"])
 
     # 7. alerts
@@ -174,11 +231,12 @@ def main(argv=None):
         for r in ranked:
             if len(alerts) >= config.MAX_ALERTS_PER_RUN:
                 break
-            if r["buzz"] >= config.STORY_ALERT_BUZZ and r["sig"]["coverage"] >= config.STORY_ALERT_MIN_OUTLETS \
+            if r["buzz"] >= rules.jitter("story_alert", config.STORY_ALERT_BUZZ, now) \
+                    and r["sig"]["news_witnesses"] >= config.STORY_ALERT_MIN_OUTLETS \
                     and r["sid"] not in state["alerted"]:
                 s = state["stories"][r["sid"]]
                 alerts.append((f"Buzz {r['buzz']}: {s['title'][:90]}",
-                               f"{r['sig']['coverage']} outlets, {r['sig']['social']} social voices in {config.WINDOW_HOURS}h", "default"))
+                               f"{r['sig']['news_witnesses']} independent outlets, {r['sig']['social_witnesses']} independent social voices in {config.WINDOW_HOURS}h", "default"))
                 state["alerted"][r["sid"]] = now
         state["alerted"] = {k: v for k, v in state["alerted"].items() if k in state["stories"]}
         if os.environ.get("TEST_ALERT") == "true":
@@ -191,7 +249,8 @@ def main(argv=None):
     state["runs"] = state.get("runs", 0) + 1
     out = D / "docs"
     out.mkdir(parents=True, exist_ok=True)
-    view = site.build_view(state, ranked[:30], pillars, region, health, base_note, now, [t for t, _, _ in alerts])
+    view = site.build_view(state, ranked[:30], pillars, region, health, base_note, now, [t for t, _, _ in alerts],
+                           flags, len(closed))
     (out / "latest.json").write_text(json.dumps(view, indent=1))
     (out / "index.html").write_text(site.render(view))
     (D / "state.json").write_text(json.dumps(state, separators=(",", ":")))

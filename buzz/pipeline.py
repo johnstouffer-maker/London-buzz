@@ -5,7 +5,7 @@ import re
 import statistics
 from collections import Counter, defaultdict
 
-from . import config, text
+from . import config, rules, text, witness
 
 
 def ts(s):
@@ -34,18 +34,24 @@ def compact(item, now):
     if t > now:
         t = now
     c = {"id": item["id"], "kind": item["kind"], "origin": item["origin"], "outlet": item["outlet"],
-         "author": item["author"], "t": t, "title": item["title"][:200], "url": item["url"]}
+         "author": item["author"], "t": t, "title": item["title"][:200], "url": item["url"],
+         "trust": item.get("trust", 0.2)}
     if item["kind"] == "news":
         c["tkey"] = text.title_key(item["title"])
         c["local"] = item.get("local", False)
         c["claims"] = text.claims(item["title"] + ". " + item["text"])
         checkable, conflicts = text.internal_conflicts(item)
         c["checkable"], c["conflicts"] = checkable, conflicts
+        c["text"] = item["text"][:240]                 # kept for near-duplicate detection
+        c["update_words"] = bool(text.UPDATE_RE.search(item["title"] + " " + item["text"]))
+        if item.get("audit"):
+            c["audit"] = item["audit"]
         c["kw"] = sorted(text.keywords(item["title"] + " " + item["text"][:200]))[:40]
     else:
         c["text"] = item["text"][:280]
         c["local_score"] = text.local_score(item)
         c["handle"] = item.get("handle", "")
+        c["acct_created"] = item.get("acct_created")
     return c
 
 
@@ -86,6 +92,7 @@ def assign(state, new_items, now):
             s = stories[best] = {"id": best, "first": c["t"], "last": c["t"], "feat": {}, "title": "",
                                  "items": [], "fc": None, "fc_checked": None}
         s["items"].append(c)
+        item["_sid"] = best
         s["last"] = max(s["last"], c["t"])
         s["first"] = min(s["first"], c["t"])
         for tok in f:
@@ -101,29 +108,27 @@ def assign(state, new_items, now):
 # ---------------------------------------------------------------- buzz
 
 def signals(s, now, start_h, end_h):
+    """Buzz inputs for one time window, counted in independent witnesses (idea 1),
+    each weighted by how much trust it has earned (idea 2)."""
     lo = (ts(now) - dt.timedelta(hours=start_h)).isoformat()
     hi = (ts(now) - dt.timedelta(hours=end_h)).isoformat()
     win = [i for i in s["items"] if lo < i["t"] <= hi]
-    news = sorted([i for i in win if i["kind"] == "news"], key=lambda i: i["t"])
-    by_outlet = defaultdict(list)
-    for i in news:
-        by_outlet[i["outlet"]].append(i)
-    seen, coverage = set(), 0
-    for outlet, its in by_outlet.items():       # wire copies / syndication count once
-        keys = {i["tkey"] for i in its}
-        if keys - seen:
-            coverage += 1
-        seen |= keys
-    social_authors = {i["author"] for i in win if i["kind"] == "social"}
+    news = [i for i in win if i["kind"] == "news"]
+    social = [i for i in win if i["kind"] == "social"]
+    nc, sc = witness.clusters(news, now), witness.clusters(social, now)
     origins = {i["origin"] for i in win}
     both = any(i.get("local") for i in news) and any(not i.get("local") for i in news)
-    return {"coverage": coverage, "social": len(social_authors), "spread": len(origins) + (1 if both else 0)}
+    return {"coverage": round(sum(c["weight"] for c in nc) / 0.6, 3),      # a trusted outlet ~ 1
+            "social": round(sum(c["weight"] for c in sc) / 0.4, 3),        # an established account ~ 1
+            "spread": len(origins) + (1 if both else 0),
+            "news_witnesses": len(nc), "social_witnesses": len(sc),
+            "coordinated": sum(c["authors"] for c in sc if c["coordinated"])}
 
 
 def story_signals(s, now):
     cur = signals(s, now, config.WINDOW_HOURS, 0)
     prev = signals(s, now, 2 * config.WINDOW_HOURS, config.WINDOW_HOURS)
-    a, b = cur["coverage"] + cur["social"], prev["coverage"] + prev["social"]
+    a, b = cur["news_witnesses"] + cur["social_witnesses"], prev["news_witnesses"] + prev["social_witnesses"]
     cur["velocity"] = round((a - b) / math.sqrt(b + 1), 3)
     return cur
 
@@ -134,7 +139,7 @@ def baseline(snapshots):
         return dict(config.PRIORS), f"fixed priors until {config.MIN_BASELINE_RUNS} hourly runs exist ({runs} so far)"
     out = {}
     for k in config.BUZZ_WEIGHTS:
-        vals = [r[k] for r in snapshots]
+        vals = [r[k] for r in snapshots if k in r]
         out[k] = (statistics.fmean(vals), max(statistics.pstdev(vals), 0.5))
     return out, f"{len(snapshots)} story-hours over the last {config.BASELINE_DAYS} days"
 
@@ -154,20 +159,57 @@ def region_spike(volume):
             "z": round((volume[-1][1] - mean) / sd, 2)}
 
 
+def certainty(s, now):
+    """Idea 7: a plain-language confidence label instead of a bare number."""
+    news = [i for i in s["items"] if i["kind"] == "news"]
+    social = [i for i in s["items"] if i["kind"] == "social"]
+    nc, sc = witness.clusters(news, now), witness.clusters(social, now)
+    nw, sw = len(nc), len(sc)
+    coord = sum(c["authors"] for c in sc if c["coordinated"])
+    copied = sum(len(c["items"]) - 1 for c in nc if c["copied"])
+    if nw == 0:
+        label, level = f"unconfirmed: no outlets, {sw} independent social voice{'s' if sw != 1 else ''}", "low"
+    elif nw == 1:
+        label, level = "unconfirmed: 1 independent outlet", "low"
+    elif nw == 2:
+        label, level = "partly confirmed: 2 independent outlets", "mid"
+    else:
+        label, level = f"confirmed by {nw} independent outlets", "high"
+    notes = []
+    if copied:
+        notes.append(f"{copied} copied or same-owner article{'s' if copied != 1 else ''} counted once")
+    if coord:
+        notes.append(f"possible coordination: {coord} accounts posting near-identical text, counted as one")
+    return {"label": label, "level": level, "news_witnesses": nw, "social_witnesses": sw, "notes": notes}
+
+
 # ---------------------------------------------------------------- story summaries (feed the pillars)
 
 def summarize(s):
     """Compact per-outlet record of a story, kept in the story log after the story goes quiet."""
     outlets = {}
     for i in sorted((i for i in s["items"] if i["kind"] == "news"), key=lambda i: i["t"]):
-        o = outlets.setdefault(i["outlet"], {"n": 0, "checked": 0, "conflicts": [], "final": {}, "tkeys": []})
+        o = outlets.setdefault(i["outlet"], {"n": 0, "checked": 0, "conflicts": [], "final": {}, "tkeys": [],
+                                             "claims": [], "first_t": i["t"], "trust": i.get("trust", 0.3),
+                                             "owner": witness.owner_of(i["outlet"]), "revisions": [],
+                                             "audited": 0, "audit_conflicts": []})
         o["n"] += 1
         if i.get("checkable"):
             o["checked"] += 1
             if i["conflicts"]:
                 o["conflicts"].append({"title": i["title"], "url": i["url"], "detail": i["conflicts"]})
+        a = i.get("audit")
+        if a and a.get("checked"):
+            o["audited"] += 1
+            if a["conflicts"]:
+                o["audit_conflicts"].append({"title": i["title"], "url": i["url"], "detail": a["conflicts"]})
         for unit, nums in (i.get("claims") or {}).items():
+            prev = o["final"].get(unit)
+            # silent revision: the outlet's own number goes down later with no update wording
+            if prev is not None and nums[-1] < prev and not i.get("update_words"):
+                o["revisions"].append({"title": i["title"], "unit": unit, "from": prev, "to": nums[-1]})
             o["final"][unit] = nums[-1]
+            o["claims"].append([i["t"], unit, nums[-1]])
         if i["tkey"] not in o["tkeys"]:
             o["tkeys"].append(i["tkey"])
     false_hits = Counter()
@@ -176,23 +218,83 @@ def summarize(s):
             false_hits[o] += 1
     return {"id": s["id"], "first": s["first"], "last": s["last"], "title": s["title"],
             "outlets": outlets, "social_authors": len({i["author"] for i in s["items"] if i["kind"] == "social"}),
-            "factchecks": s.get("fc") or [], "false_hits": dict(false_hits)}
+            "factchecks": s.get("fc") or [], "false_hits": dict(false_hits), "phys": s.get("phys"),
+            "phys_matched": s.get("phys_matched", False)}
 
 
 def independent_outlets(rec):
-    """Outlets that did not just run the same (syndicated) headline as an earlier one."""
-    seen, out = set(), []
-    for o, d in rec["outlets"].items():
+    """One outlet per owner group, and none that only ran an earlier outlet's headline."""
+    seen_keys, seen_owner, out = set(), set(), []
+    for o, d in sorted(rec["outlets"].items(), key=lambda kv: kv[1].get("first_t", "")):
+        owner = d.get("owner") or witness.owner_of(o)
         keys = set(d["tkeys"])
-        if keys - seen:
-            out.append(o)
-        seen |= keys
+        if owner in seen_owner or not (keys - seen_keys):
+            seen_keys |= keys
+            continue
+        out.append(o)
+        seen_owner.add(owner)
+        seen_keys |= keys
     return out
 
 
+def settled_accuracy(rec):
+    """Idea 4: every number an outlet published was locked with its timestamp. Once the story
+    has gone quiet, the settled value is the trust-weighted median of the latest numbers from
+    independent owner groups near the end of the story. Each earlier claim is then scored:
+      accurate      within tolerance of the settled value
+      inaccurate    an overstatement, or an understatement made after an independent outlet
+                    already had the settled figure
+      early         an understatement before anyone had the full figure (not counted: tolls rise)
+    So an outlet is judged on being right, not on agreeing with the crowd at the time."""
+    indep = independent_outlets(rec)
+    if len(indep) < 2:
+        return []
+    window_h = config.SETTLE_WINDOW_HOURS
+    results = []
+    units = {c[1] for o in indep for c in rec["outlets"][o].get("claims", [])}
+    for u in units:
+        all_claims = [(c[0], o, c[2]) for o in rec["outlets"] for c in rec["outlets"][o].get("claims", []) if c[1] == u]
+        if not all_claims:
+            continue
+        last_t = max(c[0] for c in all_claims)
+        late = {}
+        for t, o, v in sorted(all_claims):
+            if o in indep and hours_between(t, last_t) <= window_h:
+                late[o] = v
+        if len(late) < 2:
+            continue
+        settled = weighted_median([(v, rec["outlets"][o].get("trust", 0.3)) for o, v in late.items()])
+        tol = max(1, 0.1 * settled)
+        first_full = min((t for t, o, v in all_claims if o in indep and abs(v - settled) <= tol), default=None)
+        seen = set()
+        for t, o, v in sorted(all_claims):
+            if (o, v) in seen:
+                continue
+            seen.add((o, v))
+            if abs(v - settled) <= tol:
+                verdict = "accurate"
+            elif v < settled and (first_full is None or t < first_full):
+                verdict = "early"
+            else:
+                verdict = "inaccurate"
+            results.append({"outlet": o, "unit": u, "value": v, "settled": settled, "t": t, "verdict": verdict})
+    return results
+
+
+def weighted_median(pairs):
+    pairs = sorted(pairs)
+    total = sum(w for _, w in pairs)
+    acc = 0.0
+    for v, w in pairs:
+        acc += w
+        if acc >= total / 2:
+            return v
+    return pairs[-1][0]
+
+
 def numeric_agreement(rec):
-    """Pillar 2a: each outlet's final number for a thing (dead, injured, arrested...) versus the
-    median of the other independent outlets that reported the same thing."""
+    """Live, provisional view for an active story: does each independent outlet's latest number
+    match the others? Shown on the story; NOT used for source scores (those wait for settlement)."""
     indep = independent_outlets(rec)
     results = []
     units = {u for o in indep for u in rec["outlets"][o]["final"]}
@@ -204,8 +306,8 @@ def numeric_agreement(rec):
             others = [rec["outlets"][x]["final"][u] for x in reporters if x != o]
             med = statistics.median(others)
             n = rec["outlets"][o]["final"][u]
-            agree = abs(n - med) <= max(1, 0.15 * med)
-            results.append({"outlet": o, "unit": u, "value": n, "consensus": med, "agree": agree})
+            results.append({"outlet": o, "unit": u, "value": n, "consensus": med,
+                            "agree": abs(n - med) <= max(1, 0.15 * med)})
     return results
 
 
@@ -221,66 +323,93 @@ def outlet_name(outlet):
     return o["name"] if o else outlet
 
 
-def pillar_rankings(records, now):
-    p1 = defaultdict(lambda: {"checked": 0, "conflicts": 0, "examples": []})
-    p2 = defaultdict(lambda: {"agree": 0, "disagree": 0, "false_hits": 0, "examples": []})
-    for rec in records:
+def interval(success, n):
+    if n <= 0:
+        return None, None
+    return round(100 * wilson_lower(success, n)), round(100 * (1 - wilson_lower(n - success, n)))
+
+
+def pillar_rankings(closed, active, now):
+    """closed: summaries of stories that have settled. active: summaries of live stories.
+    Pillar 1 uses both (a self-contradiction doesn't need to wait); pillar 2 waits for settlement."""
+    p1 = defaultdict(lambda: {"checked": 0, "bad": 0, "examples": []})
+    for rec in closed + active:
         for o, d in rec["outlets"].items():
-            p1[o]["checked"] += d["checked"]
-            p1[o]["conflicts"] += len(d["conflicts"])
-            p1[o]["examples"] += d["conflicts"][:2]
-        for r in numeric_agreement(rec):
-            k = "agree" if r["agree"] else "disagree"
-            p2[r["outlet"]][k] += 1
-            if not r["agree"]:
+            revs = d.get("revisions", [])
+            p1[o]["checked"] += d["checked"] + d.get("audited", 0) + (1 if d.get("claims") and len(d["claims"]) > 1 else 0)
+            p1[o]["bad"] += len(d["conflicts"]) + len(d.get("audit_conflicts", [])) + (1 if revs else 0)
+            p1[o]["examples"] += [f"{x['title'][:80]} (headline vs summary)" for x in d["conflicts"][:1]]
+            p1[o]["examples"] += [f"{x['title'][:80]} (full-article audit)" for x in d.get("audit_conflicts", [])[:1]]
+            p1[o]["examples"] += [f"{x['title'][:70]}: {x['unit']} went {x['from']} to {x['to']} with no correction note"
+                                  for x in revs[:1]]
+    p2 = defaultdict(lambda: {"accurate": 0, "inaccurate": 0, "early": 0, "false_hits": 0, "phys_matched": 0,
+                              "examples": []})
+    for rec in closed:
+        for r in settled_accuracy(rec):
+            p2[r["outlet"]][r["verdict"]] += 1
+            if r["verdict"] == "inaccurate":
                 p2[r["outlet"]]["examples"].append(
-                    f"{rec['title'][:80]}: said {r['value']} {r['unit']}, others {r['consensus']:g}")
+                    f"{rec['title'][:70]}: said {r['value']} {r['unit']}, settled at {r['settled']:g}")
         for o, n in rec.get("false_hits", {}).items():
             p2[o]["false_hits"] += n
             p2[o]["examples"].append(f"{rec['title'][:80]}: repeated a claim fact-checkers rated false")
+        if rec.get("phys_matched"):
+            for o in rec["outlets"]:
+                p2[o]["phys_matched"] += 1
 
     def rank(rows):
         return sorted(rows, key=lambda r: (r["score"] is None, -(r["score"] or 0), -r["n"]))
 
-    r1 = rank([{"outlet": o, "name": outlet_name(o), "n": d["checked"], "bad": d["conflicts"],
-                "score": None if d["checked"] == 0 else round(100 * wilson_lower(d["checked"] - d["conflicts"], d["checked"])),
-                "examples": d["examples"][-3:]} for o, d in p1.items() if d["checked"] > 0])
+    r1 = []
+    for o, d in p1.items():
+        if d["checked"] == 0:
+            continue
+        lo, hi = interval(d["checked"] - d["bad"], d["checked"])
+        r1.append({"outlet": o, "name": outlet_name(o), "n": d["checked"], "bad": d["bad"], "score": lo, "hi": hi,
+                   "examples": d["examples"][-3:]})
     r2 = []
     for o, d in p2.items():
-        n = d["agree"] + d["disagree"] + d["false_hits"]
-        fails = d["disagree"] + 2 * d["false_hits"]
-        r2.append({"outlet": o, "name": outlet_name(o), "n": n, "agree": d["agree"], "disagree": d["disagree"],
-                   "false_hits": d["false_hits"],
-                   "score": round(100 * wilson_lower(max(0, n - fails), n + d["false_hits"])),
-                   "examples": d["examples"][-3:]})
-    return {"p1": r1, "p2": rank(r2), "p3": pillar3(records, now)}
+        n = d["accurate"] + d["inaccurate"] + 2 * d["false_hits"]
+        if n == 0 and not d["phys_matched"]:
+            continue
+        lo, hi = interval(d["accurate"], n) if n else (None, None)
+        r2.append({"outlet": o, "name": outlet_name(o), "n": n, "accurate": d["accurate"],
+                   "inaccurate": d["inaccurate"], "early": d["early"], "false_hits": d["false_hits"],
+                   "phys_matched": d["phys_matched"], "score": lo, "hi": hi, "examples": d["examples"][-3:]})
+    return {"p1": rank(r1), "p2": rank(r2), "p3": pillar3(closed + active, now)}
 
 
 def pillar3(records, now):
     """Does a source report corroborated stories that the *other* side's outlets are carrying,
     as readily as stories its own side carries? A story's side is the mean lean of the other
-    labelled outlets covering it (the source itself is left out, to avoid circularity)."""
+    independent labelled outlets covering it (the source itself is left out).
+    Hardening: only independent owner groups decide a story's side; coverage counts fully only
+    if it came within 12 hours of the first report (late token coverage counts half); and each
+    day a secret-seeded random 80% of stories is used, so the exact set can't be targeted."""
     cutoff = (ts(now) - dt.timedelta(days=config.PILLAR3_LOOKBACK_DAYS)).isoformat()
     done = (ts(now) - dt.timedelta(hours=24)).isoformat()
-    recs = [r for r in records if r["first"] >= cutoff and r["first"] <= done]
+    recs = [r for r in records if cutoff <= r["first"] <= done and rules.sampled("p3", r["id"], now, 0.8)]
     rows = []
     for o, meta in config.OUTLETS.items():
         L = meta["lean"]
         if L is None:
             continue
-        sides = {"left": [0, 0], "right": [0, 0], "neutral": [0, 0]}   # [stories, covered by o]
+        sides = {"left": [0, 0.0], "right": [0, 0.0], "neutral": [0, 0.0]}   # [stories, coverage credit]
         for r in recs:
-            others = [x for x in independent_outlets(r) if x != o]
+            others = [x for x in independent_outlets(r) if x != o and witness.owner_of(x) != meta["owner"]]
             leans = [lean_of(x) for x in others if lean_of(x) is not None]
             if len(others) < 2 or not leans:
                 continue
             m = statistics.fmean(leans)
             side = "left" if m <= -0.34 else "right" if m >= 0.34 else "neutral"
             sides[side][0] += 1
-            sides[side][1] += 1 if o in r["outlets"] else 0
+            d = r["outlets"].get(o)
+            if d:
+                late = hours_between(r["first"], d.get("first_t", r["first"])) > 12
+                sides[side][1] += 0.5 if late else 1.0
         rate = {k: (v[1] / v[0] if v[0] else None) for k, v in sides.items()}
         row = {"outlet": o, "name": meta["name"], "lean": L,
-               "stories": {k: v[0] for k, v in sides.items()}, "covered": {k: v[1] for k, v in sides.items()},
+               "stories": {k: v[0] for k, v in sides.items()}, "covered": {k: round(v[1], 1) for k, v in sides.items()},
                "score": None, "note": ""}
         if L == 0:
             a, b = rate["left"], rate["right"]
@@ -291,7 +420,7 @@ def pillar3(records, now):
         else:
             own, opp = ("left", "right") if L < 0 else ("right", "left")
             need = min(sides[opp][0], sides[own][0])
-            if need >= config.PILLAR3_MIN_STORIES and sides[own][0] and rate[own]:
+            if need >= config.PILLAR3_MIN_STORIES and rate[own]:
                 row["score"] = round(100 * min(1.0, rate[opp] / rate[own]))
             row["note"] = f"covers {opp}-carried stories vs {own}-carried"
         if row["score"] is None:
@@ -300,6 +429,31 @@ def pillar3(records, now):
                            "has not covered any of these stories yet" if L == 0 else "no stories covered on its own side yet")
         rows.append(row)
     return sorted(rows, key=lambda r: (r["score"] is None, -(r["score"] or 0)))
+
+
+def behaviour_flags(state, pillars, now):
+    """Idea 5, second half: watch for sudden changes in a source's behaviour. A pillar 3 score
+    that jumps 25+ points within a week, or an outlet suddenly publishing 3x its usual London
+    volume, gets flagged on the page."""
+    flags = {}
+    hist = state.setdefault("p3_hist", {})
+    for r in pillars["p3"]:
+        h = hist.setdefault(r["outlet"], [])
+        if r["score"] is not None and (not h or h[-1][0] != now[:10]):
+            h.append([now[:10], r["score"]])
+        del h[:-14]
+        week = [x[1] for x in h[-8:-1]]
+        if r["score"] is not None and week and abs(r["score"] - statistics.fmean(week)) >= 25:
+            flags.setdefault(r["outlet"], []).append(f"pillar 3 moved {r['score'] - statistics.fmean(week):+.0f} points in a week")
+    daily = state.setdefault("daily_items", {})
+    for o, days in daily.items():
+        for d in sorted(days)[:-21]:
+            del days[d]
+        past = [n for d, n in days.items() if d < now[:10]]
+        today = days.get(now[:10], 0)
+        if len(past) >= 7 and today >= 10 and today > 3 * statistics.fmean(past):
+            flags.setdefault(o, []).append(f"publishing {today} London items today vs ~{statistics.fmean(past):.0f} usual")
+    return flags
 
 
 # ---------------------------------------------------------------- fact checks (pillar 2b)

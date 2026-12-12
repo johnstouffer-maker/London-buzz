@@ -5,12 +5,21 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from buzz import pipeline, run, text
+from buzz import physical, pipeline, rules, run, text, witness
 
 POOL = ("Aldgate Barbican Cheapside Dulwich Eltham Finchley Gunnersbury Highgate Ickenham Kidbrooke "
         "Leyton Mortlake Northolt Osterley Pimlico Queensway Ruislip Sydenham Tooting Uxbridge Vauxhall "
         "Wapping Yiewsley Acton Balham Charlton Deptford Edgware Feltham Greenford Hanwell Ilford Kennington "
         "Lewisham Morden Neasden Orpington Perivale Rotherhithe Southall Teddington Upminster Victoria").split()
+SUMMARIES = ["{N} people died as flames tore through a block of flats in east London.",
+             "Firefighters battled the blaze overnight; {n} residents are confirmed dead.",
+             "{N} people were killed, London Fire Brigade said, with dozens evacuated.",
+             "Emergency crews found {n} dead after the fire spread across several floors.",
+             "Police said {n} people died and an investigation into the cause has begun.",
+             "Neighbours described screams as smoke filled the stairwell. {N} people died.",
+             "The fire, which broke out after midnight, left {n} dead according to officials.",
+             "{N} dead in what the mayor called a devastating night for Hackney.",
+             "Residents were evacuated from the tower where {n} people lost their lives."]
 T0 = dt.datetime(2026, 12, 10, 0, 0, tzinfo=dt.timezone.utc)
 
 
@@ -49,6 +58,44 @@ class ClaimsTest(unittest.TestCase):
     def test_local_score(self):
         self.assertGreater(text.local_score({"text": "I can see smoke from my window in Hackney right now"}), 0.6)
         self.assertEqual(text.local_score({"text": "Thoughts with everyone"}), 0)
+
+
+class HardeningTest(unittest.TestCase):
+    def test_trust_new_accounts_start_low(self):
+        now = "2026-12-12T12:00:00+00:00"
+        old = {"kind": "social", "outlet": "bluesky", "author": "a", "acct_created": "2020-01-01T00:00:00+00:00"}
+        new = {"kind": "social", "outlet": "bluesky", "author": "b", "acct_created": "2026-12-10T00:00:00+00:00"}
+        self.assertGreater(witness.trust({}, old, now), 5 * witness.trust({}, new, now))
+        self.assertGreater(witness.trust({}, {"kind": "news", "outlet": "bbc"}, now),
+                           witness.trust({}, {"kind": "news", "outlet": "random-blog.example"}, now))
+
+    def test_settled_accuracy(self):
+        def o(owner, claims, first, trust=0.6):
+            return {"owner": owner, "tkeys": [owner], "first_t": first, "trust": trust,
+                    "claims": [[t, "dead", v] for t, v in claims], "final": {}}
+        rec = {"title": "x", "outlets": {
+            "bbc": o("BBC", [("2026-12-12T01:00:00+00:00", 2), ("2026-12-12T09:00:00+00:00", 4)], "2026-12-12T01:00:00+00:00"),
+            "sky": o("Comcast", [("2026-12-12T08:00:00+00:00", 4)], "2026-12-12T08:00:00+00:00"),
+            "mail": o("DMGT", [("2026-12-12T08:30:00+00:00", 9)], "2026-12-12T08:30:00+00:00"),
+            "guardian": o("GMG", [("2026-12-12T08:45:00+00:00", 2)], "2026-12-12T08:45:00+00:00"),
+        }}
+        v = {(r["outlet"], r["value"]): r["verdict"] for r in pipeline.settled_accuracy(rec)}
+        self.assertEqual(v[("bbc", 2)], "early")          # honest early low count
+        self.assertEqual(v[("bbc", 4)], "accurate")
+        self.assertEqual(v[("mail", 9)], "inaccurate")    # overstatement
+        self.assertEqual(v[("guardian", 2)], "inaccurate")  # understated after others had 4
+
+    def test_jitter_is_bounded_and_daily(self):
+        a = rules.jitter("x", 10, "2026-12-12T01:00:00")
+        self.assertTrue(8.5 <= a <= 11.5)
+        self.assertEqual(a, rules.jitter("x", 10, "2026-12-12T23:00:00"))
+
+    def test_physical_check(self):
+        sig = [{"source": "TfL", "category": "transport", "text": "Central: Severe Delays. Signal failure", "t": ""}]
+        ok = {"TfL line status": True}
+        self.assertEqual(physical.check("Central line chaos at rush hour", sig, ok)["status"], "matched")
+        self.assertEqual(physical.check("Jubilee line suspended", sig, ok)["status"], "no match")
+        self.assertIsNone(physical.check("Man arrested in Croydon", sig, ok))
 
 
 class PipelineTest(unittest.TestCase):
@@ -91,8 +138,8 @@ class PipelineTest(unittest.TestCase):
             if h == 70:
                 verbs = ["blaze", "inferno", "flames", "fire", "tragedy", "horror", "emergency", "disaster", "smoke"]
                 for j, o in enumerate(outlets):
-                    n = "five" if o == "express" else "three"
-                    items.append(news(o, f"Hackney tower block {verbs[j]}: {n} dead", f"{n.capitalize()} people died in the Hackney tower fire, firefighters said.", now - dt.timedelta(minutes=20)))
+                    n = "five" if o == "telegraph" else "three"
+                    items.append(news(o, f"Hackney tower block {verbs[j]}: {n} dead", SUMMARIES[j].format(n=n, N=n.capitalize()), now - dt.timedelta(minutes=20)))
                 items.append(news("mail", "Hackney tower block fire: two dead", "Four people were killed in the Hackney tower fire.", now))
                 for a in range(12):
                     items.append(post(f"user{a}", f"Huge fire at the Hackney tower block, I can see smoke from my window #{a}", now))
@@ -101,10 +148,14 @@ class PipelineTest(unittest.TestCase):
         d, view = self.simulate(72, bundle)
         top = view["stories"][0]
         self.assertIn("Hackney", top["title"])
-        self.assertGreaterEqual(top["signals"]["coverage"], 8)
-        self.assertGreaterEqual(top["signals"]["social"], 10)
+        # 9 outlets, but Mirror+Express (Reach) and Independent+Standard share owners: 7 witnesses
+        self.assertEqual(top["signals"]["news_witnesses"], 7)
+        # 12 accounts posted near-identical text: possible coordination, counted as one voice
+        self.assertEqual(top["signals"]["social_witnesses"], 1)
+        self.assertTrue(any("coordination" in n for n in top["certainty"]["notes"]))
+        self.assertIn("confirmed by", top["certainty"]["label"])
         self.assertTrue(top["voices"])
-        self.assertTrue(any(d_["outlet"] == "express" for d_ in top["p2"]["disagree"]))
+        self.assertTrue(top["p2"]["disagree"])
         p1 = {r["outlet"]: r for r in view["pillars"]["p1"]}
         self.assertEqual(p1["mail"]["bad"], 1)
         p3 = {r["outlet"]: r for r in view["pillars"]["p3"]}

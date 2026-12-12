@@ -48,6 +48,7 @@ jobs:
           BSKY_APP_PASSWORD: ${{ secrets.BSKY_APP_PASSWORD }}
           FACTCHECK_API_KEY: ${{ secrets.FACTCHECK_API_KEY }}
           TEST_ALERT: ${{ inputs.test_alert }}
+          RULES_SEED: ${{ secrets.RULES_SEED }}
           PAGE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
         run: python3 -m buzz.run --data data
 

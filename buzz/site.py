@@ -2,12 +2,12 @@
 import html
 from collections import Counter
 
-from . import config, pipeline
+from . import config, pipeline, rules
 
 E = html.escape
 
 
-def build_view(state, ranked, pillars, region, health, base_note, now, alerts):
+def build_view(state, ranked, pillars, region, health, base_note, now, alerts, flags=None, settled=0):
     stories = []
     for r in ranked:
         s = state["stories"][r["sid"]]
@@ -34,10 +34,14 @@ def build_view(state, ranked, pillars, region, health, base_note, now, alerts):
             "p2": {"compared": len(agreement), "disagree": [a for a in agreement if not a["agree"]],
                    "factchecks": s.get("fc") or []},
             "p3_mix": dict(leans),
+            "certainty": pipeline.certainty(s, now),
+            "phys": s.get("phys"),
+            "flags": sorted({f for o in rec["outlets"] for f in (flags or {}).get(o, [])}),
         })
     return {"generated": now, "runs": state.get("runs", 0), "baseline": base_note, "region": region,
             "stories": stories, "pillars": pillars, "health": health, "alerts": alerts,
-            "story_count": len(state["stories"])}
+            "story_count": len(state["stories"]), "flags": flags or {}, "settled_stories": settled,
+            "secret_seed": rules.has_secret_seed()}
 
 
 CSS = """
@@ -67,10 +71,10 @@ def _story(s):
         f"{p1['conflicts']} possible self-contradiction(s) in {p1['checked']}" if p1["conflicts"] else f"{p1['checked']} checked, consistent")
     p2 = s["p2"]
     if p2["disagree"]:
-        p2t, p2c = "numbers disputed: " + "; ".join(
+        p2t, p2c = "numbers differ (provisional, scored after the story settles): " + "; ".join(
             f"{pipeline.outlet_name(d['outlet'])} {d['value']} {d['unit']} vs {d['consensus']:g}" for d in p2["disagree"][:3]), "bad"
     elif p2["compared"]:
-        p2t, p2c = f"numbers agree across outlets ({p2['compared']} checks)", "good"
+        p2t, p2c = f"numbers agree so far ({p2['compared']} checks, provisional)", "good"
     else:
         p2t, p2c = "not enough outlets reporting the same numbers yet", ""
     fcs = "".join(_pill(f"fact-check: {f['publisher']} rated '{f['rating']}'", "bad" if f["falsey"] else "") for f in p2["factchecks"][:3])
@@ -79,14 +83,24 @@ def _story(s):
     voices = "".join(f'<div class="voice"><a href="{E(v["url"])}">@{E(v["handle"])}</a> '
                      f'<span class="meta">local {v["local"]:.1f}</span><br>{E(v["text"])}</div>' for v in s["voices"])
     hot = " hot" if s["buzz"] >= config.STORY_ALERT_BUZZ else ""
+    c = s["certainty"]
+    cert = _pill(c["label"], {"low": "bad", "mid": "", "high": "good"}[c["level"]]) + "".join(_pill(n) for n in c["notes"])
+    ph = s.get("phys")
+    phys = _pill("physical check: n/a for this kind of story") if not ph else _pill(
+        f"physical check ({ph['category']}): {ph['status']}. {ph['evidence']}",
+        "good" if ph["status"] == "matched" else "")
+    flg = "".join(_pill("watch: " + f, "bad") for f in s.get("flags", []))
     return f"""<div class="story"><span class="buzz{hot}">{s['buzz']:+.1f}</span><h3>{E(s['title'])}</h3>
-<div class="meta">{sig['coverage']} outlets · {sig['social']} social voices · spread {sig['spread']} · velocity {sig['velocity']:+.1f} (last {config.WINDOW_HOURS}h) · first seen {s['first'][11:16]} UTC</div>
-<div>{_pill('P1 ' + p1t, 'bad' if p1['conflicts'] else '')}{_pill('P2 ' + p2t, p2c)}{fcs}{_pill('P3 outlet mix: ' + (mix or 'n/a'))}</div>
+<div>{cert}</div>
+<div class="meta">Last {config.WINDOW_HOURS}h: {sig['news_witnesses']} independent outlets, {sig['social_witnesses']} independent social voices (trust-weighted {sig['coverage']:.1f} / {sig['social']:.1f}) · spread {sig['spread']} · velocity {sig['velocity']:+.1f} · first seen {s['first'][11:16]} UTC</div>
+<div>{phys}{flg}{_pill('P1 ' + p1t, 'bad' if p1['conflicts'] else '')}{_pill('P2 ' + p2t, p2c)}{fcs}{_pill('P3 outlet mix: ' + (mix or 'n/a'))}</div>
 <details><summary>{len(s['links'])} articles, {len(s['voices'])} local voices</summary><ul>{links}</ul>{voices or '<div class="meta">No social posts matched yet.</div>'}</details></div>"""
 
 
-def _score(v):
-    return "<span class='meta'>thin data</span>" if v is None else f"<b>{v}</b>"
+def _score(v, hi=None):
+    if v is None:
+        return "<span class='meta'>thin data</span>"
+    return f"<b>{v}</b>" + (f" <span class='meta'>({v}&ndash;{hi})</span>" if hi is not None else "")
 
 
 def render(v):
@@ -99,13 +113,20 @@ def render(v):
                 f"switches on after {config.MIN_BASELINE_RUNS} hourly runs ({(region or {}).get('runs', 0)} so far).")
     stories = "".join(_story(s) for s in v["stories"]) or "<p class='meta'>No active stories yet.</p>"
     p = v["pillars"]
-    p1 = "".join(f"<tr><td>{E(r['name'])}</td><td class='num'>{_score(r['score'])}</td><td class='num'>{r['n']}</td>"
-                 f"<td class='num'>{r['bad']}</td><td class='meta'>{'<br>'.join(E(x['title'][:90]) for x in r['examples'])}</td></tr>"
+    fl = v.get("flags", {})
+
+    def name(r):
+        f = fl.get(r["outlet"])
+        return E(r["name"]) + ("".join(f"<br><span class='err'>watch: {E(x)}</span>" for x in f) if f else "")
+
+    p1 = "".join(f"<tr><td>{name(r)}</td><td class='num'>{_score(r['score'], r.get('hi'))}</td><td class='num'>{r['n']}</td>"
+                 f"<td class='num'>{r['bad']}</td><td class='meta'>{'<br>'.join(E(x) for x in r['examples'])}</td></tr>"
                  for r in p["p1"])
-    p2 = "".join(f"<tr><td>{E(r['name'])}</td><td class='num'>{_score(r['score'])}</td><td class='num'>{r['agree']}</td>"
-                 f"<td class='num'>{r['disagree']}</td><td class='num'>{r['false_hits']}</td><td class='meta'>{'<br>'.join(E(x) for x in r['examples'])}</td></tr>"
+    p2 = "".join(f"<tr><td>{name(r)}</td><td class='num'>{_score(r['score'], r.get('hi'))}</td><td class='num'>{r['accurate']}</td>"
+                 f"<td class='num'>{r['inaccurate']}</td><td class='num'>{r['early']}</td><td class='num'>{r['false_hits']}</td>"
+                 f"<td class='num'>{r['phys_matched']}</td><td class='meta'>{'<br>'.join(E(x) for x in r['examples'])}</td></tr>"
                  for r in p["p2"])
-    p3 = "".join(f"<tr><td>{E(r['name'])}</td><td class='num'>{r['lean']:+.1f}</td><td class='num'>{_score(r['score'])}</td>"
+    p3 = "".join(f"<tr><td>{name(r)}</td><td class='num'>{r['lean']:+.1f}</td><td class='num'>{_score(r['score'])}</td>"
                  f"<td class='num'>{r['covered']['left']}/{r['stories']['left']}</td><td class='num'>{r['covered']['neutral']}/{r['stories']['neutral']}</td>"
                  f"<td class='num'>{r['covered']['right']}/{r['stories']['right']}</td><td class='meta'>{E(r['note'])}</td></tr>"
                  for r in p["p3"])
@@ -123,17 +144,19 @@ def render(v):
 {stories}
 
 <h2 id="p1">Pillar 1: internal consistency</h2>
-<p class="note">Does an article contradict itself? Rule-based: the headline's numbers (dead, injured, arrested, evacuated...) are compared with the summary's for the same thing; wording that signals an update ("toll rose to") is not a conflict. Feeds only give headline + summary, so this checks little per article for now. Score is a cautious lower bound, so sources with few checks start low.</p>
-<table><tr><th>Source</th><th class="num">Score</th><th class="num">Checked</th><th class="num">Conflicts</th><th>Recent conflicts</th></tr>{p1 or "<tr><td colspan=5 class=meta>No checkable articles yet.</td></tr>"}</table>
+<p class="note">Does an outlet contradict itself? Three rule-based checks: (a) headline numbers (dead, injured, arrested, evacuated...) vs the summary's; (b) random full-article audits, where outlets picked secretly each day have whole articles checked; (c) silent revisions, where an outlet's own number drops in a later article with no correction or update wording. Score is a cautious lower bound with the plausible range in brackets, so sources with few checks start low.</p>
+<table><tr><th>Source</th><th class="num">Score (range)</th><th class="num">Checks</th><th class="num">Problems</th><th>Recent problems</th></tr>{p1 or "<tr><td colspan=5 class=meta>No checkable articles yet.</td></tr>"}</table>
 
 <h2 id="p2">Pillar 2: alignment with known facts</h2>
-<p class="note">(a) Each outlet's final number for a story (e.g. people injured) against the median of at least two other independent outlets. (b) Claims matched to Google Fact Check (ClaimReview) results; repeating a claim rated false counts double. No AI decides what is true.</p>
-<table><tr><th>Source</th><th class="num">Score</th><th class="num">Agree</th><th class="num">Disagree</th><th class="num">Rated-false repeats</th><th>Recent misses</th></tr>{p2 or "<tr><td colspan=6 class=meta>No overlapping numeric claims yet.</td></tr>"}</table>
+<p class="note">Accuracy, not agreement. Every number an outlet publishes is locked with a timestamp in a hash-chained ledger (<code>claims/</code> on the data branch). Once a story has been quiet for 48 hours, its settled value is the trust-weighted median of what independent owner groups said in its last {config.SETTLE_WINDOW_HOURS} hours. Each earlier claim is then judged: overstatements, or understatements made after someone already had the right figure, count as misses. Honest early low counts (tolls rise) are not penalised. Repeating a claim that Google Fact Check results rate false counts double. "Physical" counts stories that a physical feed (TfL, Environment Agency, Met Office, USGS) backed up. Settled stories so far: {v.get('settled_stories', 0)}.</p>
+<table><tr><th>Source</th><th class="num">Score (range)</th><th class="num">Accurate</th><th class="num">Missed</th><th class="num">Early</th><th class="num">Rated-false</th><th class="num">Physical</th><th>Recent misses</th></tr>{p2 or "<tr><td colspan=8 class=meta>No settled stories with numbers yet. The first ones settle 48 hours after a story goes quiet.</td></tr>"}</table>
 
 <h2 id="p3">Pillar 3: reports facts that cut against its own side</h2>
-<p class="note">For each labelled outlet: of the corroborated London stories carried mostly by the <i>other</i> side's outlets, what share did it also report, compared with stories carried by its own side? Centre outlets are scored on balance between both. Needs history: it scores once at least {config.PILLAR3_MIN_STORIES} stories per side have accumulated (stories count after 24 hours, over {config.PILLAR3_LOOKBACK_DAYS} days). Leans are editable starting labels in <code>buzz/config.py</code>.</p>
+<p class="note">For each labelled outlet: of the corroborated London stories carried mostly by the <i>other</i> side's independent outlets, what share did it also report, compared with stories carried by its own side? Centre outlets are scored on balance between both. To resist token coverage, a story covered more than 12 hours late counts half, same-owner outlets can't vote on a story's side, and each day a secretly seeded random 80% of stories is used. Needs history: it scores once at least {config.PILLAR3_MIN_STORIES} stories per side have accumulated (stories count after 24 hours, over {config.PILLAR3_LOOKBACK_DAYS} days). Leans are editable starting labels in <code>buzz/config.py</code>.</p>
 <table><tr><th>Source</th><th class="num">Lean</th><th class="num">Score</th><th class="num">Left-carried</th><th class="num">Neutral</th><th class="num">Right-carried</th><th>Note</th></tr>{p3}</table>
 
+<h2 id="hardening">How it resists gaming</h2>
+<p class="note">Copies, same-owner outlets and near-identical posts count as one witness. New sources and new social accounts start with little weight and earn trust over {config.TRUST_HISTORY_DAYS} days of history. Thresholds shift daily by up to 15% and audits are picked at random from a secret seed ({'set' if v.get('secret_seed') else '<span class=err>not set yet: anyone can recompute today&#39;s values from the public code</span>'}). Sudden jumps in a source's behaviour are flagged "watch". Text is compared with rules (shared word sequences), and no AI grades anything.</p>
 <h2 id="health">Sources this run</h2><table>{health}</table>
 <p class="meta">Data: <a href="latest.json">latest.json</a></p>
 </main></body></html>"""

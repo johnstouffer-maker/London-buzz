@@ -4,21 +4,22 @@
 # taken from widely cited UK public-perception surveys (e.g. YouGov). It is only
 # used by pillar 3 to decide which stories are "the other side's" for a source,
 # never to score a source directly. Edit freely; None = not labelled.
+# `owner` = owner group: outlets with the same owner count as one independent witness (idea 1).
 # `local` = London-focused outlet; national feeds are kept only when an item
 # mentions London.
 OUTLETS = {
-    "bbc":         {"name": "BBC",              "lean": 0.0,  "domains": ["bbc.co.uk", "bbc.com"]},
-    "guardian":    {"name": "The Guardian",     "lean": -1.0, "domains": ["theguardian.com"]},
-    "mirror":      {"name": "Daily Mirror",     "lean": -1.0, "domains": ["mirror.co.uk"]},
-    "independent": {"name": "The Independent",  "lean": -0.5, "domains": ["independent.co.uk"]},
-    "sky":         {"name": "Sky News",         "lean": 0.0,  "domains": ["news.sky.com", "sky.com"]},
-    "standard":    {"name": "Evening Standard", "lean": 0.5,  "domains": ["standard.co.uk"]},
-    "telegraph":   {"name": "The Telegraph",    "lean": 1.0,  "domains": ["telegraph.co.uk"]},
-    "mail":        {"name": "Daily Mail",       "lean": 1.0,  "domains": ["dailymail.co.uk"]},
-    "express":     {"name": "Daily Express",    "lean": 1.0,  "domains": ["express.co.uk"]},
-    "gbnews":      {"name": "GB News",          "lean": 1.0,  "domains": ["gbnews.com"]},
-    "mylondon":    {"name": "MyLondon",         "lean": None, "domains": ["mylondon.news"]},
-    "londonist":   {"name": "Londonist",        "lean": None, "domains": ["londonist.com"]},
+    "bbc":         {"name": "BBC",              "lean": 0.0, "owner": "BBC",  "domains": ["bbc.co.uk", "bbc.com"]},
+    "guardian":    {"name": "The Guardian",     "lean": -1.0, "owner": "Guardian Media Group", "domains": ["theguardian.com"]},
+    "mirror":      {"name": "Daily Mirror",     "lean": -1.0, "owner": "Reach plc", "domains": ["mirror.co.uk"]},
+    "independent": {"name": "The Independent",  "lean": -0.5, "owner": "Lebedev / ESI", "domains": ["independent.co.uk"]},
+    "sky":         {"name": "Sky News",         "lean": 0.0, "owner": "Comcast (Sky)",  "domains": ["news.sky.com", "sky.com"]},
+    "standard":    {"name": "Evening Standard", "lean": 0.5, "owner": "Lebedev / ESI",  "domains": ["standard.co.uk"]},
+    "telegraph":   {"name": "The Telegraph",    "lean": 1.0, "owner": "Telegraph Media Group",  "domains": ["telegraph.co.uk"]},
+    "mail":        {"name": "Daily Mail",       "lean": 1.0, "owner": "DMGT",  "domains": ["dailymail.co.uk"]},
+    "express":     {"name": "Daily Express",    "lean": 1.0, "owner": "Reach plc",  "domains": ["express.co.uk"]},
+    "gbnews":      {"name": "GB News",          "lean": 1.0, "owner": "All Perspectives Ltd",  "domains": ["gbnews.com"]},
+    "mylondon":    {"name": "MyLondon",         "lean": None, "owner": "Reach plc", "domains": ["mylondon.news"]},
+    "londonist":   {"name": "Londonist",        "lean": None, "owner": "Londonist Ltd", "domains": ["londonist.com"]},
 }
 
 RSS_FEEDS = [
@@ -52,12 +53,13 @@ BASELINE_DAYS = 7
 MIN_BASELINE_SAMPLES = 200        # story-hours; below this or MIN_BASELINE_RUNS, use the priors below
 MIN_BASELINE_RUNS = 24
 PRIORS = {"coverage": (1.0, 1.0), "social": (0.5, 1.5), "spread": (1.0, 0.7), "velocity": (0.0, 1.0)}
+# coverage and social are trust-weighted independent witnesses: ~1 per established outlet / account
 STORY_ACTIVE_HOURS = 48
 STORY_MAX_AGE_HOURS = 72          # older stories stop absorbing items, so a recurring topic becomes a new story
 
 # Alerts
-STORY_ALERT_BUZZ = 4.0            # weighted z-score
-STORY_ALERT_MIN_OUTLETS = 3       # never alert on fewer independent outlets than this
+STORY_ALERT_BUZZ = 2.5            # weighted z-score (inputs are trust-weighted witnesses)
+STORY_ALERT_MIN_OUTLETS = 4       # never alert on fewer independent owner groups than this (in the window)
 REGION_ALERT_Z = 3.0              # London's overall new-item volume vs its 7-day hourly baseline
 MAX_ALERTS_PER_RUN = 3
 
@@ -66,3 +68,10 @@ PILLAR3_LOOKBACK_DAYS = 30
 PILLAR3_MIN_STORIES = 5           # per side, before a source gets a pillar 3 score
 SOCIAL_KEEP_HOURS = 72            # social posts kept inside story state this long
 RAW_SOCIAL_KEEP_DAYS = 30         # raw daily social files pruned after this
+
+# Hardening against gaming (ideas 1-7)
+NEAR_DUP_THRESHOLD = 0.6          # share of 3-word shingles two texts must share to count as one witness
+TRUST_HISTORY_DAYS = 60           # days of history in our data for a source to earn full trust
+SETTLE_WINDOW_HOURS = 12          # the settled value of a number = what independent outlets said in the story's last 12h
+AUDITS_PER_RUN = 4                # random full-article audits per hourly run (pillar 1)
+AUDIT_OUTLET_FRACTION = 0.3       # share of outlets picked (secretly, daily) for audits
