@@ -6,7 +6,7 @@
   USGS                     earthquakes within 300 km
   NASA FIRMS               satellite fire hotspots over Greater London (free key)
   TfL road disruptions     serious and severe road incidents, placed in a borough
-  London Air Quality Net.  boroughs with a moderate or worse pollution reading
+  (London Air Quality Network: written but switched off, it doesn't answer GitHub's servers)
 
 A story is only checked when it is about something one of these feeds can see. Crime
 and protests have no free real-time physical feed, so those stories show
@@ -140,7 +140,9 @@ def fetch(now):
         return out
 
     for name, fn in (("TfL line status", tfl), ("TfL road disruptions", roads), ("Environment Agency floods", ea),
-                     ("Met Office warnings", met), ("USGS earthquakes", usgs), ("London air quality", air)):
+                     ("Met Office warnings", met), ("USGS earthquakes", usgs)):
+        # London air quality (api.erg.ic.ac.uk) is left out: it never answered GitHub's servers.
+        # `air` is kept so it can be switched back on.
         run(name, fn)
     if firms_key():
         run("NASA FIRMS fire hotspots", firms)
@@ -160,6 +162,8 @@ def check(story_text, signals, feeds_ok, place=None):
                       "weather": "Met Office warnings", "quake": "USGS earthquakes",
                       "fire": "NASA FIRMS fire hotspots", "road": "TfL road disruptions",
                       "air": "London air quality"}[cat]
+        if cat == "air" and "London air quality" not in feeds_ok:
+            continue
         if not feeds_ok.get(source_for):
             return {"category": cat, "status": "feed down", "evidence": source_for + " unavailable this run"}
         cands = [s for s in signals if s["category"] == cat]
