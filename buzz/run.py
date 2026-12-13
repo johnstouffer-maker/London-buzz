@@ -74,10 +74,13 @@ def main(argv=None):
 
     # re-run pillar 1 on stored articles when its rules change (P1_VERSION in text.py)
     if state.get("p1_version") != text.P1_VERSION:
+        raw = {r["id"]: r for r in read_jsonl(sorted((D / "items").glob("*-news.jsonl"))[-4:])}
         for st in state["stories"].values():
             for i in st["items"]:
-                if i["kind"] == "news" and i.get("text"):
-                    i["checkable"], i["conflicts"] = text.internal_conflicts({"title": i["title"], "text": i["text"]})
+                body = (raw.get(i["id"]) or {}).get("text") or i.get("text")
+                if i["kind"] == "news" and body:
+                    i["text"] = body[:240]
+                    i["checkable"], i["conflicts"] = text.internal_conflicts({"title": i["title"], "text": body})
         state["p1_version"] = text.P1_VERSION
 
     # 1. collect
