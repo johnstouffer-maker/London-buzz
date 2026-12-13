@@ -149,7 +149,7 @@ def render(v):
 {stories}
 
 <h2 id="p1">Pillar 1: internal consistency</h2>
-<p class="note">Does an outlet contradict itself? Three rule-based checks: (a) headline numbers (dead, injured, arrested, evacuated...) vs the summary's; (b) random full-article audits, where outlets picked secretly each day have whole articles checked; (c) silent revisions, where an outlet's own number drops in a later article with no correction or update wording. Score is a cautious lower bound with the plausible range in brackets, so sources with few checks start low.</p>
+<p class="note">Does an outlet contradict itself? Three rule-based checks: (a) facts in the headline (counts of dead, injured or arrested, ages, sums of money, percentages, prison terms) looked up in the summary; (b) random full-article audits of outlets picked secretly each day, where every headline fact and quote must appear in the article; (c) silent revisions, where an outlet's own number drops in a later article with no correction or update wording. Score is a cautious lower bound with the plausible range in brackets, so sources with few checks start low.</p>
 <table><tr><th>Source</th><th class="num">Score (range)</th><th class="num">Checks</th><th class="num">Problems</th><th>Recent problems</th></tr>{p1 or "<tr><td colspan=5 class=meta>No checkable articles yet.</td></tr>"}</table>
 
 <h2 id="p2">Pillar 2: alignment with known facts</h2>

@@ -57,6 +57,16 @@ class ClaimsTest(unittest.TestCase):
         self.assertTrue(text.internal_conflicts(bad)[1])
         self.assertFalse(text.internal_conflicts(ok)[1])
         self.assertFalse(text.internal_conflicts(upd)[1])
+        age = {"title": "Man, 24, arrested over Streatham attempted kidnapping", "text": "A 25-year-old man was held."}
+        self.assertEqual(text.internal_conflicts(age), (False, []))                 # summary: support only
+        self.assertEqual(text.internal_conflicts(age, full_article=True)[1][0]["unit"], "age")
+        ok_age = {"title": "Man, 24, arrested", "text": "Police arrested a 24-year-old man on Friday."}
+        self.assertEqual(text.internal_conflicts(ok_age), (True, []))
+        money = {"title": "Council fined £2.5m over flats", "text": "The council was fined £2.5 million."}
+        self.assertEqual(text.internal_conflicts(money), (True, []))
+        quote = {"title": "Mayor says plan is 'a disaster for commuters'", "text": "The mayor said it was bad news."}
+        self.assertTrue(text.internal_conflicts(quote, full_article=True)[1])
+        self.assertFalse(text.internal_conflicts(quote)[0])      # summaries are short: quotes not checked
 
     def test_local_score(self):
         self.assertGreater(text.local_score({"text": "I can see smoke from my window in Hackney right now"}), 0.6)

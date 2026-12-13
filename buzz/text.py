@@ -127,23 +127,86 @@ def _is_age(text, start, end):
 UPDATE_RE = re.compile(r"\b(rose|rises|risen|climb|climbed|now|updated|revised|latest|toll)\b", re.I)
 
 
-def internal_conflicts(item):
-    """Pillar 1: does one item contradict itself? Compares the headline's numbers with the
-    summary's for the same thing (dead, injured, arrested...). Text that signals an update
-    ("toll rose to") is not a conflict. Returns (checkable, conflicts)."""
-    if not item.get("title") or not item.get("text"):
+QUOTE_RE = re.compile(r"[‘'\"“]([^‘’'\"“”]{8,120})[’'\"”]")
+AGE_RE = re.compile(r"(?:,\s*(\d{1,3})\s*,|\baged\s+(\d{1,3})\b|\b(\d{1,3})-year-old\b|\((\d{1,3})\))", re.I)
+MONEY_RE = re.compile(r"£\s?(\d[\d,]*(?:\.\d+)?)\s*(bn|billion|m|million|k)?\b", re.I)
+PCT_RE = re.compile(r"(\d+(?:\.\d+)?)\s*(?:%|per ?cent)", re.I)
+JAIL_RE = re.compile(r"(?:jailed|sentenced|locked up|imprisoned)\D{0,40}?\b(\d{1,2}|" + "|".join(sorted(NUM_WORDS, key=len, reverse=True))
+                     + r")\s+years?|\b(\d{1,2})\s+years?\s+(?:in prison|in jail|behind bars)", re.I)
+MULT = {"bn": 1e9, "billion": 1e9, "m": 1e6, "million": 1e6, "k": 1e3}
+
+
+def _norm(s):
+    return re.sub(r"[^a-z0-9 ]", "", re.sub(r"\s+", " ", (s or "").lower())).strip()
+
+
+def facts(text):
+    """Checkable facts in a piece of text, as {kind: set(values)}: the incident counts above,
+    plus ages, money, percentages and prison terms."""
+    out = {u: set(v) for u, v in claims(text).items()}
+    ages = {int(next(g for g in m.groups() if g)) for m in AGE_RE.finditer(text or "")}
+    ages = {a for a in ages if 0 < a < 120}
+    if ages:
+        out["age"] = ages
+    money = set()
+    for m in MONEY_RE.finditer(text or ""):
+        try:
+            money.add(round(float(m.group(1).replace(",", "")) * MULT.get((m.group(2) or "").lower(), 1)))
+        except ValueError:
+            pass
+    if money:
+        out["money"] = money
+    pct = {float(m.group(1)) for m in PCT_RE.finditer(text or "")}
+    if pct:
+        out["percent"] = pct
+    jail = set()
+    for m in JAIL_RE.finditer(text or ""):
+        v = to_num(m.group(1) or m.group(2))
+        if v is not None:
+            jail.add(v)
+    if jail:
+        out["prison years"] = jail
+    return out
+
+
+SUPPORT_ONLY = {"age", "money", "percent", "prison years"}
+
+
+def internal_conflicts(item, full_article=False):
+    """Pillar 1: does the headline match its own article? Each checkable fact in the headline
+    (a count, an age, a sum of money, a percentage, a prison term) is looked up in the summary
+    or, for audits, the full article. Supported if the same value appears. A conflict if the
+    body gives only different values of that kind and no update wording ("rose to", "now");
+    against a short summary, ages, sums, percentages and prison terms can only be supported,
+    since a summary often mentions a different person or figure.
+    Full-article audits also check that quotes in the headline appear in the article.
+    Returns (checkable, conflicts)."""
+    title, body = item.get("title") or "", item.get("text") or ""
+    if not title or not body:
         return False, []
-    th, tb = claims(item["title"]), claims(item["text"])
-    shared = set(th) & set(tb)
-    conflicts = []
-    if not shared:
-        return False, []
-    if UPDATE_RE.search(item["text"]):
-        return True, []
-    for u in shared:
-        if not set(th[u]) & set(tb[u]):
-            conflicts.append({"unit": u, "headline": th[u], "summary": tb[u]})
-    return True, conflicts
+    th, tb = facts(title), facts(body)
+    checkable, conflicts = False, []
+    updating = bool(UPDATE_RE.search(body))
+    for kind, vals in th.items():
+        if kind not in tb:
+            continue
+        hit = bool(vals & tb[kind])
+        if not full_article and kind in SUPPORT_ONLY and not hit:
+            continue        # a short summary may give a different person's age or another sum: not a conflict
+        checkable = True
+        if not hit and not updating:
+            conflicts.append({"unit": kind, "headline": sorted(vals),
+                              ("article" if full_article else "summary"): sorted(tb[kind])[:5]})
+    if full_article:
+        nb = _norm(body)
+        for q in QUOTE_RE.findall(title):
+            nq = _norm(q)
+            if len(nq) < 8 or " " not in nq:
+                continue
+            checkable = True
+            if nq not in nb:
+                conflicts.append({"unit": "quote", "headline": [q], "summary": ["not found in the article"]})
+    return checkable, conflicts
 
 
 # ---------------------------------------------------------------- local voices

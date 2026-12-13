@@ -120,7 +120,7 @@ def main(argv=None):
         except Exception:
             body = ""
         if len(body) > 200:
-            checkable, conflicts = text.internal_conflicts({"title": it["title"], "text": body})
+            checkable, conflicts = text.internal_conflicts({"title": it["title"], "text": body}, full_article=True)
             it["audit"] = {"checked": checkable, "conflicts": conflicts}
             audited += 1
     health.append({"source": "Random full-article audits", "ok": True, "count": f"{audited} of {tried} articles readable"})
