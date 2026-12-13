@@ -13,7 +13,7 @@ from pathlib import Path
 
 import hashlib
 
-from . import config, images, physical, pipeline, rules, site, sources, text, witness
+from . import config, images, physical, pipeline, places, rules, site, sources, text, witness
 
 
 def load_json(p, default):
@@ -89,6 +89,15 @@ def main(argv=None):
         for f in (D / "snapshots").glob("*.jsonl"):
             f.unlink()
         state["sources_version"] = config.SOURCES_VERSION
+
+    # events rework: give stored items a borough so existing events land on the map
+    if not state.get("placed_v1"):
+        for st in state["stories"].values():
+            for i in st["items"]:
+                if not i.get("place"):
+                    i["place"] = places.place_of((i.get("title") or "") + " " + (i.get("text") or ""))
+            st["place"] = pipeline.event_place(st)
+        state["placed_v1"] = True
 
     # 1. collect
     if a.offline:
