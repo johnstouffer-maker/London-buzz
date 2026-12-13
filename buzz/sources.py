@@ -94,6 +94,11 @@ def social_item(origin, author, url, uri, text, published, now, extra=None):
 # ---------------------------------------------------------------- RSS
 
 def parse_feed(raw):
+    for end in (b"</rss>", b"</feed>", b"</rdf:RDF>"):     # some feeds append junk after the document
+        k = raw.rfind(end)
+        if k != -1:
+            raw = raw[:k + len(end)]
+            break
     root = ET.fromstring(raw)
     out = []
     for el in root.iter():

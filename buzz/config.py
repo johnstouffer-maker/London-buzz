@@ -41,9 +41,7 @@ RSS_FEEDS = [
     {"outlet": "londonist", "local": True,  "url": "https://londonist.com/feed"},
     {"outlet": "cityam",    "local": True,  "url": "https://www.cityam.com/feed/"},
     # borough and south/north London local papers
-    {"outlet": "hackneycitizen",  "local": True, "url": "https://www.hackneycitizen.co.uk/feed/"},
-    {"outlet": "southwarknews",   "local": True, "url": "https://southwarknews.co.uk/feed/"},
-    {"outlet": "slp",             "local": True, "url": "https://www.londonnewsonline.co.uk/feed/"},
+    # (Hackney Citizen has no feed at /feed/; Southwark News and South London Press block automated readers)
     {"outlet": "enfielddispatch", "local": True, "url": "https://enfielddispatch.co.uk/feed/"},
     {"outlet": "brixtonbuzz",     "local": True, "url": "https://www.brixtonbuzz.com/feed/"},
     {"outlet": "ealingtimes",     "local": True, "url": "https://www.ealingtimes.co.uk/news/rss/"},
