@@ -142,6 +142,11 @@ def fetch_rss(now):
                                        e["published"], now, feed["local"], e["images"]))
                 kept += 1
             health.append({"source": name, "ok": True, "count": kept})
+        except urllib.error.HTTPError as ex:
+            if ex.code == 304:                          # "not modified": nothing new this hour
+                health.append({"source": name, "ok": True, "count": 0})
+            else:
+                health.append({"source": name, "ok": False, "error": str(ex)[:160]})
         except Exception as ex:
             health.append({"source": name, "ok": False, "error": str(ex)[:160]})
     return items, health

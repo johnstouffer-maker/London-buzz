@@ -92,7 +92,10 @@ def fetch(now, cursor, boroughs=()):
         raise RuntimeError("lastupdate.txt has no GKG file")
     latest = m.group(1)
     items, got, missing = [], 0, 0
-    for st in stamps_since(cursor, latest, config.GDELT_MAX_FILES):
+    due = stamps_since(cursor, latest, config.GDELT_MAX_FILES)
+    if not due:
+        return [], [{"source": "GDELT raw files", "ok": True, "count": "no new 15-minute file since the last run"}], cursor
+    for st in due:
         try:
             raw = sources.http(f"{BASE}{st}.gkg.csv.zip", timeout=90)
         except Exception:
