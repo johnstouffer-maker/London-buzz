@@ -198,6 +198,25 @@ class GdeltRawTest(unittest.TestCase):
         self.assertEqual(len(gdelt_raw.stamps_since(None, "20261213021500", 4)), 4)
 
 
+class TelegramTest(unittest.TestCase):
+    def test_parse_preview(self):
+        import re as _re
+        from buzz import sources
+        page = ('<div class="tgme_widget_message" data-post="LondonClub/101"><a class="tgme_widget_message_photo_wrap" '
+                'style="width:1px;background-image:url(\'https://cdn.example/p.jpg\')"></a>'
+                '<div class="tgme_widget_message_text js-message_text" dir="auto">Huge fire in Hackney tonight.<br/>'
+                'Crews on scene.</div><time datetime="2026-12-13T01:00:00+00:00" class="time">01:00</time></div>'
+                '<div class="tgme_widget_message" data-post="LondonClub/102"><div class="tgme_widget_message_text '
+                'js-message_text" dir="auto">Football scores from Madrid</div></div>')
+        items = sources.parse_telegram(page, "LondonClub", "2026-12-13T02:00:00+00:00", _re.compile(r"\b(london|hackney)\b", _re.I))
+        self.assertEqual(len(items), 1)
+        self.assertEqual(items[0]["title"], "Huge fire in Hackney tonight.")
+        self.assertEqual(items[0]["outlet"], "tg:londonclub")
+        self.assertEqual(items[0]["url"], "https://t.me/LondonClub/101")
+        self.assertEqual(items[0]["images"], ["https://cdn.example/p.jpg"])
+        self.assertEqual(items[0]["published"], "2026-12-13T01:00:00+00:00")
+
+
 class PipelineTest(unittest.TestCase):
     def simulate(self, hours, bundle_for_hour):
         d = Path(tempfile.mkdtemp())

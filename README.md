@@ -11,7 +11,7 @@ Standard-library Python only. No paid services, no AI calls.
 
 | Step | How |
 |---|---|
-| Collect | GDELT raw 15-minute GKG files (English articles whose places include London, with titles and images; the DOC API is only a fallback because it rate-limits GitHub), 14 RSS feeds (5 London outlets, 9 national ones filtered to London), Bluesky search, Mastodon `#london` on 4 instances |
+| Collect | GDELT raw 15-minute GKG files (English articles whose places include London, with titles and images; the DOC API is only a fallback because it rate-limits GitHub), 25 RSS feeds (London outlets, borough papers, and national ones filtered to London), 4 public Telegram channels via their free web preview (posts mentioning London; each channel is scored as its own source), Bluesky search, Mastodon `#london` on 4 instances |
 | Group | Items sharing names and keywords within 48 h become one story. Syndicated copies (same headline words) count once |
 | Buzz | Weighted z-score of outlets (0.35), distinct social voices (0.30), spread across platforms and local/national (0.20) and velocity (0.15), last 3 h vs a 7-day baseline. Until ~200 story-hours exist it uses fixed priors |
 | Alerts | London's overall volume z ≥ 3 vs its weekly hourly average (GDELT), or a story buzz ≥ 4 with at least 3 independent outlets. Max 3 per run, once per story |
@@ -43,7 +43,7 @@ They decide which stories count as "the other side's" for pillar 3 and nothing e
 - Pillar 3 measures *coverage* of the other side's corroborated stories, a proxy for "reports inconvenient facts". It can't tell yet whether the facts in those stories are framed fairly.
 - Grouping is keyword-based and will sometimes merge or split stories.
 - Social posts mentioning "London" are noisy; the local-voice score (first-hand phrases, borough names, London in bio) ranks them but doesn't filter them out.
-- Telegram is not in this slice (the concept doc has it second, once scoring works). The item format already supports another social source.
+- Telegram channels are a deliberate mix, including partisan ones; the pillars, not the list, are meant to sink propaganda. Edit `TELEGRAM_CHANNELS` in `config.py`.
 - The data branch is a single force-pushed commit: no history of past states.
 
 ## Setup (about 15 minutes)

@@ -327,7 +327,9 @@ def lean_of(outlet):
 
 def outlet_name(outlet):
     o = config.OUTLETS.get(outlet)
-    return o["name"] if o else outlet
+    if o:
+        return o["name"]
+    return f"Telegram: {outlet[3:]}" if outlet.startswith("tg:") else outlet
 
 
 def interval(success, n):

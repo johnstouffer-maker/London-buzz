@@ -20,6 +20,16 @@ OUTLETS = {
     "gbnews":      {"name": "GB News",          "lean": 1.0, "owner": "All Perspectives Ltd",  "domains": ["gbnews.com"]},
     "mylondon":    {"name": "MyLondon",         "lean": None, "owner": "Reach plc", "domains": ["mylondon.news"]},
     "londonist":   {"name": "Londonist",        "lean": None, "owner": "Londonist Ltd", "domains": ["londonist.com"]},
+    "cityam":      {"name": "City AM",          "lean": None, "owner": "City AM Ltd", "domains": ["cityam.com"]},
+    "hackneycitizen": {"name": "Hackney Citizen", "lean": None, "owner": "Hackney Citizen", "domains": ["hackneycitizen.co.uk"]},
+    "southwarknews": {"name": "Southwark News", "lean": None, "owner": "Southwark News", "domains": ["southwarknews.co.uk"]},
+    "slp":         {"name": "South London Press", "lean": None, "owner": "South London Press", "domains": ["londonnewsonline.co.uk"]},
+    "enfielddispatch": {"name": "Enfield Dispatch", "lean": None, "owner": "Social Spider CIC", "domains": ["enfielddispatch.co.uk"]},
+    "brixtonbuzz": {"name": "Brixton Buzz",     "lean": None, "owner": "Brixton Buzz", "domains": ["brixtonbuzz.com"]},
+    "ealingtimes": {"name": "Ealing Times",     "lean": None, "owner": "Newsquest", "domains": ["ealingtimes.co.uk"]},
+    "harrowtimes": {"name": "Harrow Times",     "lean": None, "owner": "Newsquest", "domains": ["harrowtimes.co.uk"]},
+    "localguardian": {"name": "Your Local Guardian (south-west London)", "lean": None, "owner": "Newsquest", "domains": ["yourlocalguardian.co.uk"]},
+    "hamhigh":     {"name": "Ham & High",       "lean": None, "owner": "Newsquest", "domains": ["hamhigh.co.uk"]},
 }
 
 RSS_FEEDS = [
@@ -29,6 +39,17 @@ RSS_FEEDS = [
     {"outlet": "mylondon",  "local": True,  "url": "https://www.mylondon.news/news/?service=rss"},
     {"outlet": "guardian",  "local": True,  "url": "https://www.theguardian.com/uk/london/rss"},
     {"outlet": "londonist", "local": True,  "url": "https://londonist.com/feed"},
+    {"outlet": "cityam",    "local": True,  "url": "https://www.cityam.com/feed/"},
+    # borough and south/north London local papers
+    {"outlet": "hackneycitizen",  "local": True, "url": "https://www.hackneycitizen.co.uk/feed/"},
+    {"outlet": "southwarknews",   "local": True, "url": "https://southwarknews.co.uk/feed/"},
+    {"outlet": "slp",             "local": True, "url": "https://www.londonnewsonline.co.uk/feed/"},
+    {"outlet": "enfielddispatch", "local": True, "url": "https://enfielddispatch.co.uk/feed/"},
+    {"outlet": "brixtonbuzz",     "local": True, "url": "https://www.brixtonbuzz.com/feed/"},
+    {"outlet": "ealingtimes",     "local": True, "url": "https://www.ealingtimes.co.uk/news/rss/"},
+    {"outlet": "harrowtimes",     "local": True, "url": "https://www.harrowtimes.co.uk/news/rss/"},
+    {"outlet": "localguardian",   "local": True, "url": "https://www.yourlocalguardian.co.uk/news/rss/"},
+    {"outlet": "hamhigh",         "local": True, "url": "https://www.hamhigh.co.uk/news/rss/"},
     # National, kept only when they mention London (gives pillar 3 a spread of leans)
     {"outlet": "bbc",         "local": False, "url": "https://feeds.bbci.co.uk/news/uk/rss.xml"},
     {"outlet": "guardian",    "local": False, "url": "https://www.theguardian.com/uk-news/rss"},
@@ -41,12 +62,16 @@ RSS_FEEDS = [
     {"outlet": "gbnews",      "local": False, "url": "https://www.gbnews.com/feeds/news.rss"},
 ]
 
-SOURCES_VERSION = 2               # bump when sources change: buzz and volume baselines restart
+SOURCES_VERSION = 3               # bump when sources change: buzz and volume baselines restart
 GDELT_RADIUS_KM = 35              # raw GKG files: places within this distance of central London count
 GDELT_MAX_FILES = 8               # 15-minute files per run (4 normally; catches up after a missed hour)
 GDELT_MAX_ITEMS = 400             # London articles kept per run (known outlets and .uk sites first)
 GDELT_QUERY = '"london" sourcelang:english sourcecountry:UK'
 BLUESKY_QUERY = "london"
+# Public Telegram channels, read from the free web preview (t.me/s/<name>); only posts that
+# mention London or a borough are kept. A mix on purpose: the pillars, not this list, are
+# meant to sink propaganda. Each channel is scored as its own source with no lean label.
+TELEGRAM_CHANNELS = ["LondonClub", "unitenews", "BritainChronicle", "UnityNewsNetwork"]
 MASTODON_INSTANCES = ["mastodon.social", "mastodon.online", "mas.to", "mastodon.org.uk"]
 MASTODON_TAGS = ["london"]
 

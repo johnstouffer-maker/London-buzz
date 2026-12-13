@@ -229,6 +229,52 @@ def _bsky_images(embed):
     return [i["fullsize"] for i in imgs if i.get("fullsize")][:2]
 
 
+# ---------------------------------------------------------------- Telegram
+
+TG_POST = re.compile(r'data-post="([^"/]+/\d+)"')
+TG_TEXT = re.compile(r'<div class="tgme_widget_message_text[^"]*"[^>]*>(.*?)</div>', re.S)
+TG_TIME = re.compile(r'<time[^>]*datetime="([^"]+)"')
+TG_IMG = re.compile(r"tgme_widget_message_photo_wrap[^>]*background-image:url\('([^']+)'\)")
+SENT_END = re.compile(r"(?<=[.!?])\s")
+
+
+def parse_telegram(html_text, channel, now, london_re):
+    """Posts from a t.me/s/<channel> preview page that mention London or a borough."""
+    items = []
+    chunks = TG_POST.split(html_text)
+    for k in range(1, len(chunks) - 1, 2):
+        post, body = chunks[k], chunks[k + 1]
+        m = TG_TEXT.search(body)
+        if not m:
+            continue
+        txt = strip_html(m.group(1).replace("<br/>", " ").replace("<br>", " "))
+        if not txt or not london_re.search(txt):
+            continue
+        parts = SENT_END.split(txt, 1)
+        title = parts[0][:160]
+        rest = parts[1] if len(parts) > 1 else ""
+        t = TG_TIME.search(body)
+        img = TG_IMG.search(body)
+        it = news_item("telegram", "tg:" + channel.lower(), f"https://t.me/{post}", title, rest,
+                       parse_time(t.group(1)) if t else now, now, False, [img.group(1)] if img else [])
+        items.append(it)
+    return items
+
+
+def fetch_telegram(now):
+    from . import text
+    london_re = re.compile(r"\b(london|" + "|".join(text.BOROUGHS) + r")\b", re.I)
+    items, health = [], []
+    for ch in config.TELEGRAM_CHANNELS:
+        try:
+            got = parse_telegram(http(f"https://t.me/s/{ch}").decode("utf-8", "replace"), ch, now, london_re)
+            items += got
+            health.append({"source": f"Telegram {ch}", "ok": True, "count": len(got)})
+        except Exception as ex:
+            health.append({"source": f"Telegram {ch}", "ok": False, "error": str(ex)[:160]})
+    return items, health
+
+
 # ---------------------------------------------------------------- Mastodon
 
 def fetch_mastodon(now):
@@ -282,7 +328,7 @@ def search_factchecks(query):
 def collect(now, since, gdelt_cursor=None):
     from . import gdelt_raw, text
     items, health, timeline = [], [], []
-    for fn in (fetch_rss, fetch_mastodon):
+    for fn in (fetch_rss, fetch_mastodon, fetch_telegram):
         i, h = fn(now)
         items += i
         health += h
