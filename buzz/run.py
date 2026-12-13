@@ -147,6 +147,8 @@ def main(argv=None):
 
     # 2. group into stories
     pipeline.assign(state, new, now)
+    pipeline.record_place_counts(state, new, now)
+    surprise = pipeline.place_surprise(state, now)
 
     # idea 4: lock every numeric claim with its timestamp in an append-only, hash-chained ledger
     rows, head = [], state.get("ledger_head", "")
@@ -186,7 +188,11 @@ def main(argv=None):
             continue                       # lone social chatter is not a story yet
         snaps.append(dict(sig, t=now, sid=sid))
         score, z = pipeline.buzz_score(sig, base)
-        ranked.append({"sid": sid, "buzz": score, "sig": sig, "z": z})
+        place = s.get("place")
+        pz = (surprise.get(place) or {}).get("z") if place else None
+        # an event in a borough that is unusually loud for this hour gets a lift
+        score = round(score + 0.5 * max(0.0, pz or 0.0), 2)
+        ranked.append({"sid": sid, "buzz": score, "sig": sig, "z": z, "place": place, "place_z": pz})
     ranked.sort(key=lambda r: -r["buzz"])
     append_jsonl(D / "snapshots" / f"{day}.jsonl", snaps)
 
@@ -197,8 +203,8 @@ def main(argv=None):
     feeds_ok = {h["source"]: h["ok"] for h in phys_health}
     for r in ranked[:40]:
         s = state["stories"][r["sid"]]
-        story_text = " ".join([s["title"]] + [i["title"] for i in s["items"] if i["kind"] == "news"][-10:])
-        s["phys"] = physical.check(story_text, phys_signals, feeds_ok)
+        story_text = " ".join([s["title"]] + [i["title"] or i.get("text", "")[:200] for i in s["items"]][-12:])
+        s["phys"] = physical.check(story_text, phys_signals, feeds_ok, s.get("place"))
         if s["phys"] and s["phys"]["status"] == "matched":
             s["phys_matched"] = True
 
@@ -254,6 +260,16 @@ def main(argv=None):
                 not state["region_alerted"] or pipeline.hours_between(state["region_alerted"], now) >= 6):
             alerts.append(("London is spiking", f"{region['count']} new items this hour vs ~{region['mean']:.0f} normal (z={region['z']})", "high"))
             state["region_alerted"] = now
+        pa = state.setdefault("place_alerted", {})
+        for p, r in sorted(surprise.items(), key=lambda kv: -(kv[1].get("z") or 0)):
+            if len(alerts) >= config.MAX_ALERTS_PER_RUN:
+                break
+            if r.get("z") is not None and r["z"] >= rules.jitter("place_alert", config.PLACE_ALERT_Z, now) \
+                    and r["count"] >= config.PLACE_ALERT_MIN_VOICES \
+                    and (p not in pa or pipeline.hours_between(pa[p], now) >= 6):
+                alerts.append((f"{p} is unusually loud",
+                               f"{r['count']} independent voices this hour vs ~{r['mean']:.1f} normal ({r['basis']})", "high"))
+                pa[p] = now
         for r in ranked:
             if len(alerts) >= config.MAX_ALERTS_PER_RUN:
                 break
@@ -261,7 +277,7 @@ def main(argv=None):
                     and r["sig"]["news_witnesses"] >= config.STORY_ALERT_MIN_OUTLETS \
                     and r["sid"] not in state["alerted"]:
                 s = state["stories"][r["sid"]]
-                alerts.append((f"Buzz {r['buzz']}: {s['title'][:90]}",
+                alerts.append((f"{r['place'] or 'London'}: {s['title'][:90]}",
                                f"{r['sig']['news_witnesses']} independent outlets, {r['sig']['social_witnesses']} independent social voices in {config.WINDOW_HOURS}h", "default"))
                 state["alerted"][r["sid"]] = now
         state["alerted"] = {k: v for k, v in state["alerted"].items() if k in state["stories"]}
@@ -276,7 +292,7 @@ def main(argv=None):
     out = D / "docs"
     out.mkdir(parents=True, exist_ok=True)
     view = site.build_view(state, ranked[:30], pillars, region, health, base_note, now, [t for t, _, _ in alerts],
-                           flags, len(closed))
+                           flags, len(closed), surprise)
     (out / "latest.json").write_text(json.dumps(view, indent=1))
     (out / "index.html").write_text(site.render(view))
     (D / "state.json").write_text(json.dumps(state, separators=(",", ":")))

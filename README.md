@@ -1,5 +1,11 @@
 # London buzz
 
+**Event-based since 2026-12-13.** The app ranks *events* (something happening in a borough,
+with locals reacting) rather than articles: local social voices lead, news confirms,
+each borough is scored against its own normal for that hour and day of the week, physical
+sensors corroborate, and the page shows a London map with pins (size = buzz, colour =
+confidence). Alerts fire once, when an event or borough first crosses its threshold.
+
 Step 3 of the news app concept: an hourly proof of concept for London, in English.
 Every hour it pulls London news and public posts, groups them into stories, ranks them
 by **buzz**, and ranks sources on each **factuality pillar** separately. It writes a static

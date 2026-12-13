@@ -27,9 +27,10 @@ def _km(lat, lon):
     return 6371 * 2 * math.asin(math.sqrt(h))
 
 
-def london_mentions(enhanced_locations):
-    """How many place mentions fall within GDELT_RADIUS_KM of central London."""
-    n = 0
+def london_mentions(enhanced_locations, want_spot=False):
+    """How many place mentions fall within GDELT_RADIUS_KM of central London (and, with
+    want_spot, the coordinates of the first one more specific than plain "London")."""
+    n, spot = 0, None
     for loc in (enhanced_locations or "").split(";"):
         f = loc.split("#")
         if len(f) < 7:
@@ -40,7 +41,9 @@ def london_mentions(enhanced_locations):
             continue
         if f[2] == "UK" and _km(lat, lon) <= config.GDELT_RADIUS_KM:
             n += 1
-    return n
+            if spot is None and not f[1].startswith("London,"):
+                spot = (lat, lon)
+    return (n, spot) if want_spot else n
 
 
 def parse_gkg(raw_zip, now, boroughs=()):
@@ -59,7 +62,7 @@ def parse_gkg(raw_zip, now, boroughs=()):
                 title = sources.strip_html(m.group(1)) if m else ""
                 if not title:
                     continue
-                places = london_mentions(f[10])
+                places, spot = london_mentions(f[10], want_spot=True)
                 in_title = LONDON_WORD.search(title) or any(re.search(r"\b" + b + r"\b", title, re.I) for b in boroughs)
                 if places == 0 or FINANCE.search(title):   # Ontario, or "London-listed" market news
                     continue
@@ -68,8 +71,11 @@ def parse_gkg(raw_zip, now, boroughs=()):
                 domain = f[3].lower()
                 pub = sources.parse_time(f[1][:8] + "T" + f[1][8:14] + "Z") if len(f[1]) >= 14 else now
                 img = [f[18]] if f[18].startswith("http") else []
-                out.append(sources.news_item("gdelt", sources.outlet_for_domain(domain), f[4], title, "",
-                                             pub, now, False, img))
+                it = sources.news_item("gdelt", sources.outlet_for_domain(domain), f[4], title, "",
+                                       pub, now, False, img)
+                if spot:
+                    it["lat"], it["lon"] = spot
+                out.append(it)
     return out
 
 

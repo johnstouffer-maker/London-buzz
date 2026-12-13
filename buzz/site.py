@@ -2,18 +2,18 @@
 import html
 from collections import Counter
 
-from . import config, pipeline, rules
+from . import config, pipeline, places, rules
 
 E = html.escape
 
 
-def build_view(state, ranked, pillars, region, health, base_note, now, alerts, flags=None, settled=0):
+def build_view(state, ranked, pillars, region, health, base_note, now, alerts, flags=None, settled=0, surprise=None):
     stories = []
     for r in ranked:
         s = state["stories"][r["sid"]]
         news = [i for i in s["items"] if i["kind"] == "news"]
         social = sorted((i for i in s["items"] if i["kind"] == "social"),
-                        key=lambda i: (-i.get("local_score", 0), i["t"]), reverse=False)
+                        key=lambda i: (-i.get("eye", i.get("local_score", 0)), i["t"]))
         rec = pipeline.summarize(s)
         checked = sum(o["checked"] for o in rec["outlets"].values())
         conflicts = sum(len(o["conflicts"]) for o in rec["outlets"].values())
@@ -28,7 +28,9 @@ def build_view(state, ranked, pillars, region, health, base_note, now, alerts, f
             "first": s["first"], "outlets": sorted({pipeline.outlet_name(i["outlet"]) for i in news}),
             "links": [{"outlet": pipeline.outlet_name(i["outlet"]), "title": i["title"], "url": i["url"]}
                       for i in sorted(news, key=lambda i: i["t"], reverse=True)[:6]],
-            "voices": [{"handle": i.get("handle", ""), "text": i["text"], "url": i["url"], "local": i.get("local_score", 0)}
+            "place": r.get("place"), "place_z": r.get("place_z"),
+            "voices": [{"handle": i.get("handle", ""), "text": i["text"], "url": i["url"],
+                        "local": i.get("eye", i.get("local_score", 0)), "photo": bool(i.get("images"))}
                        for i in social[:5]],
             "p1": {"checked": checked, "conflicts": conflicts},
             "p2": {"compared": len(agreement), "disagree": [a for a in agreement if not a["agree"]],
@@ -41,7 +43,7 @@ def build_view(state, ranked, pillars, region, health, base_note, now, alerts, f
     return {"generated": now, "runs": state.get("runs", 0), "baseline": base_note, "region": region,
             "stories": stories, "pillars": pillars, "health": health, "alerts": alerts,
             "story_count": len(state["stories"]), "flags": flags or {}, "settled_stories": settled,
-            "secret_seed": rules.has_secret_seed()}
+            "secret_seed": rules.has_secret_seed(), "places": surprise or {}}
 
 
 CSS = """
@@ -81,7 +83,7 @@ def _story(s):
     mix = ", ".join(f"{v} {k}" for k, v in sorted(s["p3_mix"].items()))
     links = "".join(f'<li><a href="{E(l["url"])}">{E(l["title"])}</a> <span class="meta">{E(l["outlet"])}</span></li>' for l in s["links"])
     voices = "".join(f'<div class="voice"><a href="{E(v["url"])}">@{E(v["handle"])}</a> '
-                     f'<span class="meta">local {v["local"]:.1f}</span><br>{E(v["text"])}</div>' for v in s["voices"])
+                     f'<span class="meta">eyewitness {v["local"]:.1f}{" · photo" if v.get("photo") else ""}</span><br>{E(v["text"])}</div>' for v in s["voices"])
     hot = " hot" if s["buzz"] >= config.STORY_ALERT_BUZZ else ""
     c = s["certainty"]
     cert = _pill(c["label"], {"low": "bad", "mid": "", "high": "good"}[c["level"]]) + "".join(_pill(n, "bad" if n.startswith(("photo warning", "possible coordination")) else "") for n in c["notes"])
@@ -90,11 +92,58 @@ def _story(s):
         f"physical check ({ph['category']}): {ph['status']}. {ph['evidence']}",
         "good" if ph["status"] == "matched" else "")
     flg = "".join(_pill("watch: " + f, "bad") for f in s.get("flags", []))
-    return f"""<div class="story"><span class="buzz{hot}">{s['buzz']:+.1f}</span><h3>{E(s['title'])}</h3>
+    where = E(s.get("place") or "London (no borough yet)")
+    if s.get("place_z") is not None:
+        where += f" <span class='meta'>· borough {s['place_z']:+.1f}σ vs its normal</span>"
+    return f"""<div class="story" id="{s['id']}"><span class="buzz{hot}">{s['buzz']:+.1f}</span><div class="meta"><b>{where}</b></div><h3>{E(s['title'])}</h3>
 <div>{cert}</div>
 <div class="meta">Last {config.WINDOW_HOURS}h: {sig['news_witnesses']} independent outlets, {sig['social_witnesses']} independent social voices (trust-weighted {sig['coverage']:.1f} / {sig['social']:.1f}) · spread {sig['spread']} · velocity {sig['velocity']:+.1f} · first seen {s['first'][11:16]} UTC</div>
 <div>{phys}{flg}{_pill('P1 ' + p1t, 'bad' if p1['conflicts'] else '')}{_pill('P2 ' + p2t, p2c)}{fcs}{_pill('P3 outlet mix: ' + (mix or 'n/a'))}</div>
-<details><summary>{len(s['links'])} articles, {len(s['voices'])} local voices</summary><ul>{links}</ul>{voices or '<div class="meta">No social posts matched yet.</div>'}</details></div>"""
+<details><summary>{len(s['voices'])} local voices, {len(s['links'])} articles</summary>{voices or '<div class="meta">No local posts matched yet.</div>'}<ul>{links}</ul></details></div>"""
+
+
+def _xy(lat, lon):
+    return 20 + (lon + 0.52) / 0.86 * 760, 20 + (51.70 - lat) / 0.40 * 520
+
+
+def _map(v):
+    """A plain SVG of London: borough rings for surprise, event pins for buzz and confidence."""
+    parts = ['<svg viewBox="0 0 800 560" style="width:100%;background:#fff;border:1px solid #e6e6e0;border-radius:8px">']
+    for name, (lat, lon) in places.BOROUGHS.items():
+        x, y = _xy(lat, lon)
+        z = (v.get("places", {}).get(name) or {}).get("z") or 0
+        r = 14 + 6 * max(0.0, min(z, 6))
+        col = "#b3261e" if z >= config.PLACE_ALERT_Z else "#999"
+        parts.append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{r:.0f}" fill="none" stroke="{col}" stroke-opacity=".5"/>'
+                     f'<text x="{x:.0f}" y="{y + r + 10:.0f}" font-size="9" text-anchor="middle" fill="#777">{E(name)}</text>')
+    colours = {"high": "#2e7d32", "mid": "#e0a100", "low": "#c62828"}
+    unplaced = 0
+    for s in v["stories"][:25]:
+        if s.get("place") in places.BOROUGHS:
+            lat, lon = places.BOROUGHS[s["place"]]
+            x, y = _xy(lat, lon)
+            h = sum(map(ord, s["id"]))                       # stable small offset so pins don't stack
+            x, y = x + (h % 13) - 6, y + (h * 7 % 13) - 6
+        else:
+            x, y = 770 - (unplaced % 3) * 22, 40 + (unplaced // 3) * 22
+            unplaced += 1
+        r = 4 + 4 * max(0.0, min(s["buzz"], 8))
+        parts.append(f'<a href="#{s["id"]}"><circle cx="{x:.0f}" cy="{y:.0f}" r="{r:.0f}" fill="{colours[s["certainty"]["level"]]}" '
+                     f'fill-opacity=".65"><title>{E(s["title"][:100])} ({s["buzz"]:+.1f})</title></circle></a>')
+    parts.append('<text x="770" y="24" font-size="9" text-anchor="middle" fill="#777">no borough</text></svg>')
+    return "".join(parts)
+
+
+def _readings(v):
+    rows = sorted((v.get("places") or {}).items(), key=lambda kv: -((kv[1].get("z") if kv[1].get("z") is not None else -99)))
+    if not rows:
+        return "<p class='meta'>No readings yet.</p>"
+    body = "".join(f"<tr><td>{E(p)}</td><td class='num'>{r['count']}</td><td class='num'>"
+                   f"{'' if r.get('mean') is None else r['mean']}</td><td class='num'>"
+                   f"{'' if r.get('z') is None else format(r['z'], '+.1f')}</td><td class='meta'>{E(r['basis'])}</td></tr>"
+                   for p, r in rows)
+    return ("<table><tr><th>Borough</th><th class='num'>Voices this hour</th><th class='num'>Normal</th>"
+            "<th class='num'>Surprise (σ)</th><th>Baseline</th></tr>" + body + "</table>")
 
 
 def _score(v, hi=None):
@@ -111,12 +160,9 @@ def render(v):
     else:
         rtxt = (f"London this hour: <b>{(region or {}).get('count', 0)}</b> new items. The London-wide spike alert "
                 f"switches on after {config.MIN_BASELINE_RUNS} hourly runs ({(region or {}).get('runs', 0)} so far).")
-    confirmed = [s for s in v["stories"] if s["certainty"]["news_witnesses"] > 0]
-    chatter = [s for s in v["stories"] if s["certainty"]["news_witnesses"] == 0][:8]
-    stories = "".join(_story(s) for s in confirmed) or "<p class='meta'>No active stories yet.</p>"
-    if chatter:
-        stories += ("<h2 id='chatter'>Social-only chatter (unconfirmed)</h2><p class='note'>Clusters of posts that no "
-                    "outlet has reported yet. Possibly early local news, often noise.</p>" + "".join(_story(s) for s in chatter))
+    stories = "".join(_story(s) for s in v["stories"]) or "<p class='meta'>No active events yet.</p>"
+    london_map = _map(v)
+    readings = _readings(v)
     p = v["pillars"]
     fl = v.get("flags", {})
 
@@ -141,12 +187,16 @@ def render(v):
     return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>London buzz</title><style>{CSS}</style></head><body><main>
 <h1>London buzz</h1><div class="meta">Updated {v['generated'][:16].replace('T', ' ')} UTC · run {v['runs']} · {v['story_count']} stories tracked · buzz baseline: {E(v['baseline'])}</div>
-<nav><a href="#stories">Stories</a><a href="#p1">Pillar 1</a><a href="#p2">Pillar 2</a><a href="#p3">Pillar 3</a><a href="#health">Sources</a></nav>
+<nav><a href="#map">Map</a><a href="#events">Events</a><a href="#readings">Boroughs</a><a href="#p1">Pillar 1</a><a href="#p2">Pillar 2</a><a href="#p3">Pillar 3</a><a href="#health">Sources</a></nav>
 <p>{rtxt}</p><div class="meta">Alerts sent this run:</div><ul>{alerts}</ul>
 
-<h2 id="stories">Stories by buzz</h2>
-<p class="note">Buzz is a weighted z-score of outlets (wire copies counted once), distinct social voices, spread and velocity over the last {config.WINDOW_HOURS} hours, against a {config.BASELINE_DAYS}-day baseline. Each pill under a story is one factuality pillar, shown separately on purpose.</p>
+<h2 id="map">London right now</h2>
+<p class="note">Each pin is an event: its size is buzz, its colour is confidence (green confirmed, amber partly, red unconfirmed). Grey rings are boroughs, and a ring grows when that borough is louder than its own normal for this hour and day of the week.</p>
+{london_map}
+<h2 id="events">Events by buzz</h2>
+<p class="note">An event is a group of posts and articles about one thing, in one borough, at one time. Buzz is led by local voices: independent accounts, weighted by trust and by eyewitness signs (first person, present tense, a photo, a named place). News coverage confirms, and counts less. Copies and coordinated posts count once. A borough that is unusually loud for this hour lifts its events. Each pill under an event is one factuality pillar, shown separately on purpose.</p>
 {stories}
+<h2 id="readings">Borough readings</h2>{readings}
 
 <h2 id="p1">Pillar 1: internal consistency</h2>
 <p class="note">Does an outlet contradict itself? Three rule-based checks: (a) facts in the headline (counts of dead, injured or arrested, ages, sums of money, percentages, prison terms) looked up in the summary; (b) random full-article audits of outlets picked secretly each day, where every headline fact and quote must appear in the article; (c) silent revisions, where an outlet's own number drops in a later article with no correction or update wording. Score is a cautious lower bound with the plausible range in brackets, so sources with few checks start low.</p>

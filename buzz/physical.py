@@ -5,6 +5,8 @@
   Met Office               weather warnings for London & South East England
   USGS                     earthquakes within 300 km
   NASA FIRMS               satellite fire hotspots over Greater London (free key)
+  TfL road disruptions     serious and severe road incidents, placed in a borough
+  London Air Quality Net.  boroughs with a moderate or worse pollution reading
 
 A story is only checked when it is about something one of these feeds can see. Crime
 and protests have no free real-time physical feed, so those stories show
@@ -17,7 +19,7 @@ import os
 import re
 import urllib.parse
 
-from . import config, sources
+from . import config, places, sources
 
 
 def firms_key():
@@ -33,6 +35,9 @@ CATEGORIES = {
     "flood": re.compile(r"\b(flood|flooding|flooded|burst water main)\b", re.I),
     "weather": re.compile(r"\b(storm \w+|gale|snow|ice warning|heatwave|thunderstorm|weather warning|amber warning|yellow warning|fog)\b", re.I),
     "quake": re.compile(r"\b(earthquake|tremor)\b", re.I),
+    "road": re.compile(r"\b(crash|collision|road closed|road closure|overturned|lorry|motorway|m25|a\d{1,4}|"
+                       r"traffic chaos|gridlock|burst water main|sinkhole)\b", re.I),
+    "air": re.compile(r"\b(air pollution|air quality|smog|toxic air|smoke over|plume)\b", re.I),
     "fire": re.compile(r"\b(fire|blaze|inferno|flames|firefighters|fire engines|wildfire|grass fire)\b", re.I),
 }
 LINES = ["bakerloo", "central", "circle", "district", "hammersmith", "jubilee", "metropolitan", "northern",
@@ -94,12 +99,47 @@ def fetch(now):
                     continue
                 t = f"{row['acq_date']}T{row['acq_time'].zfill(4)[:2]}:{row['acq_time'].zfill(4)[2:]}:00+00:00"
                 out.append({"source": "NASA FIRMS", "category": "fire", "t": t,
+                            "place": places.nearest(float(row["latitude"]), float(row["longitude"])),
                             "text": f"satellite hotspot at {float(row['latitude']):.3f}, {float(row['longitude']):.3f} "
                                     f"({row.get('satellite', '')} {t[11:16]} UTC, {row.get('frp', '?')} MW)"})
         return out
 
-    for name, fn in (("TfL line status", tfl), ("Environment Agency floods", ea),
-                     ("Met Office warnings", met), ("USGS earthquakes", usgs)):
+    def roads():
+        data = json.loads(sources.http("https://api.tfl.gov.uk/Road/all/Disruption?severities=Serious,Severe"))
+        out = []
+        for d in data if isinstance(data, list) else []:
+            place = None
+            try:
+                lon, lat = json.loads(d.get("point") or "null") or (None, None)
+                place = places.nearest(lat, lon) if lat else None
+            except (ValueError, TypeError):
+                pass
+            out.append({"source": "TfL roads", "category": "road", "place": place, "t": now,
+                        "text": f"{d.get('severity')}: {d.get('location') or ''} {d.get('comments') or ''}"[:300]})
+        return out
+
+    def air():
+        data = json.loads(sources.http("https://api.erg.ic.ac.uk/AirQuality/Hourly/MonitoringIndex/GroupName=London/Json"))
+        out = []
+        las = data.get("HourlyAirQualityIndex", {}).get("LocalAuthority", [])
+        for la in las if isinstance(las, list) else [las]:
+            sites = la.get("Site", [])
+            for site in sites if isinstance(sites, list) else [sites]:
+                species = site.get("Species", [])
+                for sp in species if isinstance(species, list) else [species]:
+                    try:
+                        idx = int(sp.get("@AirQualityIndex", 0))
+                    except ValueError:
+                        continue
+                    if idx >= 4:                         # 4+ = moderate or worse on the UK index (1-10)
+                        name = la.get("@LocalAuthorityName", "")
+                        out.append({"source": "London Air Quality Network", "category": "air", "t": now,
+                                    "place": places.place_of(name) or None,
+                                    "text": f"{name}: {sp.get('@SpeciesDescription')} index {idx} ({sp.get('@AirQualityBand')})"})
+        return out
+
+    for name, fn in (("TfL line status", tfl), ("TfL road disruptions", roads), ("Environment Agency floods", ea),
+                     ("Met Office warnings", met), ("USGS earthquakes", usgs), ("London air quality", air)):
         run(name, fn)
     if firms_key():
         run("NASA FIRMS fire hotspots", firms)
@@ -108,15 +148,17 @@ def fetch(now):
     return sig, health
 
 
-def check(story_text, signals, feeds_ok):
+def check(story_text, signals, feeds_ok, place=None):
     """Returns {category, status, evidence} or None if no physical feed covers this story.
-    status: 'matched' | 'no match' | 'feed down'."""
+    status: 'matched' | 'no match' | 'feed down'. For feeds that carry a location (roads,
+    fires, air quality), a signal in the event's own borough is required when we know it."""
     for cat, pat in CATEGORIES.items():
         if not pat.search(story_text):
             continue
         source_for = {"transport": "TfL line status", "flood": "Environment Agency floods",
                       "weather": "Met Office warnings", "quake": "USGS earthquakes",
-                      "fire": "NASA FIRMS fire hotspots"}[cat]
+                      "fire": "NASA FIRMS fire hotspots", "road": "TfL road disruptions",
+                      "air": "London air quality"}[cat]
         if not feeds_ok.get(source_for):
             return {"category": cat, "status": "feed down", "evidence": source_for + " unavailable this run"}
         cands = [s for s in signals if s["category"] == cat]
@@ -124,6 +166,8 @@ def check(story_text, signals, feeds_ok):
             named = [l for l in LINES if re.search(r"\b" + l + r"\b", story_text, re.I)]
             if named:
                 cands = [s for s in cands if any(re.search(r"\b" + l + r"\b", s["text"], re.I) for l in named)]
+        if place and cat in ("road", "fire", "air"):
+            cands = [s for s in cands if s.get("place") == place]
         if cands:
             return {"category": cat, "status": "matched", "evidence": f"{cands[0]['source']}: {cands[0]['text'][:140]}"}
         if cat == "fire":

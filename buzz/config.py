@@ -60,7 +60,7 @@ RSS_FEEDS = [
     {"outlet": "gbnews",      "local": False, "url": "https://www.gbnews.com/feeds/news.rss"},
 ]
 
-SOURCES_VERSION = 3               # bump when sources change: buzz and volume baselines restart
+SOURCES_VERSION = 4               # bump when sources change: buzz and volume baselines restart
 GDELT_RADIUS_KM = 35              # raw GKG files: places within this distance of central London count
 GDELT_MAX_FILES = 8               # 15-minute files per run (4 normally; catches up after a missed hour)
 GDELT_MAX_ITEMS = 400             # London articles kept per run (known outlets and .uk sites first)
@@ -75,7 +75,8 @@ MASTODON_TAGS = ["london"]
 
 # Buzz
 WINDOW_HOURS = 3
-BUZZ_WEIGHTS = {"coverage": 0.35, "social": 0.30, "spread": 0.20, "velocity": 0.15}
+# Events are led by local voices; news coverage confirms rather than drives the ranking.
+BUZZ_WEIGHTS = {"social": 0.45, "velocity": 0.20, "coverage": 0.20, "spread": 0.15}
 BASELINE_DAYS = 7
 MIN_BASELINE_SAMPLES = 200        # story-hours; below this or MIN_BASELINE_RUNS, use the priors below
 MIN_BASELINE_RUNS = 24
@@ -87,6 +88,8 @@ STORY_MAX_AGE_HOURS = 72          # older stories stop absorbing items, so a rec
 # Alerts
 STORY_ALERT_BUZZ = 2.5            # weighted z-score (inputs are trust-weighted witnesses)
 STORY_ALERT_MIN_OUTLETS = 4       # never alert on fewer independent owner groups than this (in the window)
+PLACE_ALERT_Z = 4.0               # a borough vs its own normal for this hour
+PLACE_ALERT_MIN_VOICES = 4        # ...and at least this many independent voices
 REGION_ALERT_Z = 3.0              # London's overall new-item volume vs its 7-day hourly baseline
 MAX_ALERTS_PER_RUN = 3
 

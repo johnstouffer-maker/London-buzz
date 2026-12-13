@@ -5,7 +5,7 @@ import re
 import statistics
 from collections import Counter, defaultdict
 
-from . import config, images, rules, text, witness
+from . import config, images, places, rules, text, witness
 
 
 def ts(s):
@@ -35,7 +35,7 @@ def compact(item, now):
         t = now
     c = {"id": item["id"], "kind": item["kind"], "origin": item["origin"], "outlet": item["outlet"],
          "author": item["author"], "t": t, "title": item["title"][:200], "url": item["url"],
-         "trust": item.get("trust", 0.2)}
+         "trust": item.get("trust", 0.2), "place": item.get("place")}
     if item.get("images"):
         c["images"] = item["images"][:2]
     if item["kind"] == "news":
@@ -52,12 +52,30 @@ def compact(item, now):
     else:
         c["text"] = item["text"][:280]
         c["local_score"] = text.local_score(item)
+        c["eye"] = eyewitness(item)
         c["handle"] = item.get("handle", "")
         c["acct_created"] = item.get("acct_created")
     return c
 
 
+def eyewitness(item):
+    """0..1: how much a post looks like it comes from someone there, now. First-hand wording,
+    a London place in the text or profile, an attached photo, a borough we could place it in."""
+    e = text.local_score(item)
+    if item.get("images"):
+        e += 0.2
+    if item.get("place"):
+        e += 0.1
+    return round(min(1.0, e), 2)
+
+
+def event_place(s):
+    c = Counter(i.get("place") for i in s["items"] if i.get("place"))
+    return c.most_common(1)[0][0] if c else None
+
+
 def assign(state, new_items, now):
+    """Group items into events: same place (when both are known), close in time, shared words."""
     stories = state["stories"]
     index = defaultdict(set)
     for sid, s in stories.items():
@@ -66,7 +84,10 @@ def assign(state, new_items, now):
             for tok, _ in Counter(s["feat"]).most_common(30):
                 index[tok].add(sid)
     for item in sorted(new_items, key=lambda i: i["published"]):
+        item["place"] = places.place_for_item(item)
         f = text.features(item)
+        if item["place"]:
+            f.add("E:place:" + item["place"].lower())   # the place counts like a shared name
         if len(f) < 2:
             continue
         cand = Counter()
@@ -77,6 +98,9 @@ def assign(state, new_items, now):
         for sid, shared in cand.items():
             if shared < 2:
                 continue
+            sp = stories[sid].get("place")
+            if item["place"] and sp and sp != item["place"]:
+                continue                                  # a different borough is a different event
             top = set(t for t, _ in Counter(stories[sid]["feat"]).most_common(30))
             sh = f & top
             if not (any(t.startswith("E:") for t in sh) or len(sh) >= 3):
@@ -95,6 +119,7 @@ def assign(state, new_items, now):
                                  "items": [], "fc": None, "fc_checked": None}
         s["items"].append(c)
         item["_sid"] = best
+        s["place"] = event_place(s)
         s["last"] = max(s["last"], c["t"])
         s["first"] = min(s["first"], c["t"])
         for tok in f:
@@ -120,8 +145,11 @@ def signals(s, now, start_h, end_h):
     nc, sc = witness.clusters(news, now), witness.clusters(social, now)
     origins = {i["origin"] for i in win}
     both = any(i.get("local") for i in news) and any(not i.get("local") for i in news)
+    # local voices: each independent voice weighted by trust and by how much it looks like an
+    # eyewitness (first person, present tense, photo, placed in a borough)
+    local = sum(c["weight"] * (0.5 + max(i.get("eye", 0) for i in c["items"])) for c in sc)
     return {"coverage": round(sum(c["weight"] for c in nc) / 0.6, 3),      # a trusted outlet ~ 1
-            "social": round(sum(c["weight"] for c in sc) / 0.4, 3),        # an established account ~ 1
+            "social": round(local / 0.4, 3),                                # an established local eyewitness ~ 1.5
             "spread": len(origins) + (1 if both else 0),
             "news_witnesses": len(nc), "social_witnesses": len(sc),
             "coordinated": sum(c["authors"] for c in sc if c["coordinated"])}
@@ -493,3 +521,62 @@ def factcheck_query(s):
     ents = [t[2:] for t in top if t.startswith("E:")][:3]
     words = [t for t in top if not t.startswith("E:")][:3]
     return " ".join(ents + words)
+
+
+# ---------------------------------------------------------------- surprise per place
+
+def record_place_counts(state, new_items, now):
+    """Per run, how many independent voices (authors or outlets) spoke about each borough.
+    Kept for 8 weeks so each borough gets its own hour-of-week baseline."""
+    by_place = defaultdict(list)
+    recent = (ts(now) - dt.timedelta(hours=2)).isoformat()
+    for it in new_items:
+        if it.get("place") and it["published"] >= recent:
+            by_place[it["place"]].append(it)
+    # independent voices: copies, same-owner outlets and coordinated posts count once
+    voices = {p: len(witness.clusters([dict(i, kind=i.get("kind", "social"), outlet=i.get("outlet", ""),
+                                                   title=i.get("title", ""), text=i.get("text", ""))
+                                              for i in its], now))
+              for p, its in by_place.items()}
+    runs = state.setdefault("place_runs", [])
+    counts = state.setdefault("place_counts", {})
+    runs.append(now)
+    for p in places.BOROUGHS:
+        counts.setdefault(p, [0] * (len(runs) - 1)).append(voices.get(p, 0))
+    keep = 24 * 7 * 8
+    if len(runs) > keep:
+        del runs[:-keep]
+        for p in counts:
+            del counts[p][:-keep]
+
+
+def place_surprise(state, now):
+    """Each borough's latest count against its own normal: same hour of the week if we have 3+
+    weeks of it, else the same hour of day over the last 2 weeks, else every hour of the last
+    week. The spread is floored (Poisson-like) so a quiet borough going from 0 to 1 isn't a quake."""
+    runs = state.get("place_runs", [])
+    out = {}
+    if len(runs) < 2:
+        return out
+    t_now = ts(runs[-1])
+    how = [(ts(r).weekday() * 24 + ts(r).hour) for r in runs]
+    hod = [ts(r).hour for r in runs]
+    for p, series in state.get("place_counts", {}).items():
+        cur = series[-1]
+        past = list(zip(runs[:-1], how[:-1], hod[:-1], series[:-1]))
+        same_how = [c for r, w, h, c in past if w == how[-1]]
+        same_hod = [c for r, w, h, c in past if h == hod[-1] and (t_now - ts(r)).days < 14]
+        week = [c for r, w, h, c in past if (t_now - ts(r)).days < 7]
+        if len(same_how) >= 3:
+            sample, basis = same_how, "same hour of the week"
+        elif len(same_hod) >= 5:
+            sample, basis = same_hod, "same hour of day, last 2 weeks"
+        elif len(week) >= config.MIN_BASELINE_RUNS:
+            sample, basis = week, "all hours, last week"
+        else:
+            out[p] = {"count": cur, "z": None, "basis": f"warming up ({len(week)} of {config.MIN_BASELINE_RUNS} runs)"}
+            continue
+        mean = statistics.fmean(sample)
+        sd = max(statistics.pstdev(sample), math.sqrt(mean) + 1.0)
+        out[p] = {"count": cur, "mean": round(mean, 2), "z": round((cur - mean) / sd, 2), "basis": basis}
+    return out

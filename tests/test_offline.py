@@ -159,6 +159,29 @@ class ImageTest(unittest.TestCase):
         self.assertTrue(any("content credentials Valid" in g for g in r["good"]))
 
 
+class PlaceTest(unittest.TestCase):
+    def test_surprise_per_borough(self):
+        state = {}
+        t = dt.datetime(2026, 12, 1, tzinfo=dt.timezone.utc)
+        for h in range(24 * 7):          # a week: Hackney usually has 1 voice an hour, Croydon 6
+            now = iso(t + dt.timedelta(hours=h))
+            items = [{"place": "Hackney", "author": "a", "published": now},
+                     *[{"place": "Croydon", "author": f"c{k}", "published": now} for k in range(6)]]
+            pipeline.record_place_counts(state, items, now)
+        now = iso(t + dt.timedelta(hours=24 * 7))
+        items = [*[{"place": "Hackney", "author": f"h{k}", "published": now} for k in range(8)],
+                 *[{"place": "Croydon", "author": f"c{k}", "published": now} for k in range(8)]]
+        pipeline.record_place_counts(state, items, now)
+        s = pipeline.place_surprise(state, now)
+        self.assertGreater(s["Hackney"]["z"], 3)          # quiet borough, 8x its normal: a quake
+        self.assertLess(s["Croydon"]["z"], 1)             # busy borough, slightly up: not much
+
+    def test_places(self):
+        from buzz import places
+        self.assertEqual(places.place_of("Stabbing near Elephant and Castle station"), "Southwark")
+        self.assertIsNone(places.place_of("Fulham FC beat Chelsea 2-1 in the Premier League"))
+
+
 class GdeltRawTest(unittest.TestCase):
     def test_parse_gkg(self):
         import io
@@ -273,6 +296,9 @@ class PipelineTest(unittest.TestCase):
         self.assertEqual(top["signals"]["social_witnesses"], 1)
         self.assertTrue(any("coordination" in n for n in top["certainty"]["notes"]))
         self.assertIn("confirmed by", top["certainty"]["label"])
+        self.assertEqual(top["place"], "Hackney")
+        self.assertGreater(top["voices"][0]["local"], 0.5)          # "I can see smoke from my window"
+        self.assertIn("<svg", (d / "docs" / "index.html").read_text())
         self.assertTrue(top["voices"])
         self.assertTrue(top["p2"]["disagree"])
         p1 = {r["outlet"]: r for r in view["pillars"]["p1"]}
