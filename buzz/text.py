@@ -169,6 +169,7 @@ def facts(text):
     return out
 
 
+P1_VERSION = 2
 SUPPORT_ONLY = {"age", "money", "percent", "prison years"}
 
 

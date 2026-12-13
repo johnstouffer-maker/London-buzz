@@ -72,6 +72,14 @@ def main(argv=None):
     state = load_json(D / "state.json", {"seen": {}, "stories": {}, "alerted": {}, "next_id": 0,
                                           "region_alerted": None, "timeline": [], "runs": 0})
 
+    # re-run pillar 1 on stored articles when its rules change (P1_VERSION in text.py)
+    if state.get("p1_version") != text.P1_VERSION:
+        for st in state["stories"].values():
+            for i in st["items"]:
+                if i["kind"] == "news" and i.get("text"):
+                    i["checkable"], i["conflicts"] = text.internal_conflicts({"title": i["title"], "text": i["text"]})
+        state["p1_version"] = text.P1_VERSION
+
     # 1. collect
     if a.offline:
         bundle = load_json(a.offline, {})
