@@ -159,6 +159,45 @@ class ImageTest(unittest.TestCase):
         self.assertTrue(any("content credentials Valid" in g for g in r["good"]))
 
 
+class GdeltRawTest(unittest.TestCase):
+    def test_parse_gkg(self):
+        import io
+        import zipfile
+        from buzz import gdelt_raw
+
+        def row(url, domain, title, locs):
+            f = [""] * 27
+            f[1], f[2], f[3], f[4] = "20261213021500", "1", domain, url
+            f[9] = ";".join(l.split("#", 4)[0] + "#" + l.split("#")[1] for l in locs) or ""
+            f[10] = ";".join(locs)
+            f[18] = "https://img.example/x.jpg"
+            f[26] = f"<PAGE_TITLE>{title}</PAGE_TITLE>"
+            return "\t".join(f)
+        ldn = "4#London, London, City of, United Kingdom#UK#UKH9#12345#51.5#-0.12#-2601889#100"
+        ont = "4#London, Ontario, Canada#CA#CA08#0#42.98#-81.24#-123#50"
+        rows = [row("https://bbc.co.uk/a", "bbc.co.uk", "Tube strike hits London commuters", [ldn]),
+                row("https://x.com/b", "x.com", "Shares rise in London-listed miners", [ldn]),     # passing mention
+                row("https://y.ca/c", "y.ca", "London Knights win again", [ont]),                  # wrong London
+                row("https://z.co.uk/d", "z.co.uk", "Hackney council approves new homes", [ldn, ldn])]
+        buf = io.BytesIO()
+        with zipfile.ZipFile(buf, "w") as z:
+            z.writestr("x.gkg.csv", "\n".join(rows) + "\n")
+        items = gdelt_raw.parse_gkg(buf.getvalue(), "2026-12-13T02:30:00+00:00", text.BOROUGHS)
+        urls = [i["url"] for i in items]
+        self.assertIn("https://bbc.co.uk/a", urls)
+        self.assertIn("https://z.co.uk/d", urls)
+        self.assertNotIn("https://y.ca/c", urls)
+        self.assertNotIn("https://x.com/b", urls)
+        self.assertEqual(items[0]["outlet"], "bbc")
+        self.assertEqual(items[0]["published"], "2026-12-13T02:15:00+00:00")
+
+    def test_stamps(self):
+        from buzz import gdelt_raw
+        self.assertEqual(gdelt_raw.stamps_since("20261213013000", "20261213021500", 8),
+                         ["20261213014500", "20261213020000", "20261213021500"])
+        self.assertEqual(len(gdelt_raw.stamps_since(None, "20261213021500", 4)), 4)
+
+
 class PipelineTest(unittest.TestCase):
     def simulate(self, hours, bundle_for_hour):
         d = Path(tempfile.mkdtemp())

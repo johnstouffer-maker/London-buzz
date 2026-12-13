@@ -41,6 +41,10 @@ RSS_FEEDS = [
     {"outlet": "gbnews",      "local": False, "url": "https://www.gbnews.com/feeds/news.rss"},
 ]
 
+SOURCES_VERSION = 2               # bump when sources change: buzz and volume baselines restart
+GDELT_RADIUS_KM = 35              # raw GKG files: places within this distance of central London count
+GDELT_MAX_FILES = 8               # 15-minute files per run (4 normally; catches up after a missed hour)
+GDELT_MAX_ITEMS = 400             # London articles kept per run (known outlets and .uk sites first)
 GDELT_QUERY = '"london" sourcelang:english sourcecountry:UK'
 BLUESKY_QUERY = "london"
 MASTODON_INSTANCES = ["mastodon.social", "mastodon.online", "mas.to", "mastodon.org.uk"]

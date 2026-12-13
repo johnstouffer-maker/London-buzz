@@ -163,7 +163,7 @@ def _gdelt(params):
         raise RuntimeError("GDELT returned non-JSON: " + raw[:120].decode("utf-8", "replace"))
 
 
-def fetch_gdelt(now):
+def fetch_gdelt(now, timeline_too=True):
     items, health, timeline = [], [], []
     try:
         data = _gdelt({"query": config.GDELT_QUERY, "mode": "ArtList", "format": "json",
@@ -176,6 +176,8 @@ def fetch_gdelt(now):
         health.append({"source": "GDELT articles", "ok": True, "count": len(items)})
     except Exception as ex:
         health.append({"source": "GDELT articles", "ok": False, "error": str(ex)[:160]})
+    if not timeline_too:
+        return items, health, timeline
     time.sleep(6)  # GDELT asks for one request every 5 seconds
     try:
         data = _gdelt({"query": config.GDELT_QUERY, "mode": "TimelineVolRaw", "format": "json",
@@ -277,19 +279,29 @@ def search_factchecks(query):
     return out
 
 
-def collect(now, since):
-    items, health = [], []
+def collect(now, since, gdelt_cursor=None):
+    from . import gdelt_raw, text
+    items, health, timeline = [], [], []
     for fn in (fetch_rss, fetch_mastodon):
         i, h = fn(now)
         items += i
         health += h
-    i, h, timeline = fetch_gdelt(now)
-    items += i
-    health += h
+    try:
+        i, h, gdelt_cursor = gdelt_raw.fetch(now, gdelt_cursor, text.BOROUGHS)
+        items += i
+        health += h
+        raw_ok = h[0]["ok"]
+    except Exception as ex:
+        health.append({"source": "GDELT raw files", "ok": False, "error": str(ex)[:160]})
+        raw_ok = False
+    if not raw_ok:                                   # fall back to the (often rate-limited) search API
+        i, h, timeline = fetch_gdelt(now, timeline_too=False)
+        items += i
+        health += h
     i, h = fetch_bluesky(now, since)
     items += i
     health += h
-    return items, health, timeline
+    return items, health, timeline, gdelt_cursor
 
 
 PARA = re.compile(r"<p[^>]*>(.*?)</p>", re.S | re.I)

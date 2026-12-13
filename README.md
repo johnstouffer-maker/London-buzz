@@ -11,7 +11,7 @@ Standard-library Python only. No paid services, no AI calls.
 
 | Step | How |
 |---|---|
-| Collect | GDELT DOC API (UK outlets mentioning London, plus a 7-day hourly volume timeline), 14 RSS feeds (5 London outlets, 9 national ones filtered to London), Bluesky search, Mastodon `#london` on 4 instances |
+| Collect | GDELT raw 15-minute GKG files (English articles whose places include London, with titles and images; the DOC API is only a fallback because it rate-limits GitHub), 14 RSS feeds (5 London outlets, 9 national ones filtered to London), Bluesky search, Mastodon `#london` on 4 instances |
 | Group | Items sharing names and keywords within 48 h become one story. Syndicated copies (same headline words) count once |
 | Buzz | Weighted z-score of outlets (0.35), distinct social voices (0.30), spread across platforms and local/national (0.20) and velocity (0.15), last 3 h vs a 7-day baseline. Until ~200 story-hours exist it uses fixed priors |
 | Alerts | London's overall volume z ≥ 3 vs its weekly hourly average (GDELT), or a story buzz ≥ 4 with at least 3 independent outlets. Max 3 per run, once per story |

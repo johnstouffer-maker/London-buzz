@@ -83,6 +83,13 @@ def main(argv=None):
                     i["checkable"], i["conflicts"] = text.internal_conflicts({"title": i["title"], "text": body})
         state["p1_version"] = text.P1_VERSION
 
+    # when the mix of sources changes, old volume baselines no longer compare: start them again
+    if state.get("sources_version") != config.SOURCES_VERSION:
+        state["volume"] = []
+        for f in (D / "snapshots").glob("*.jsonl"):
+            f.unlink()
+        state["sources_version"] = config.SOURCES_VERSION
+
     # 1. collect
     if a.offline:
         bundle = load_json(a.offline, {})
@@ -94,7 +101,7 @@ def main(argv=None):
         get_article = lambda url: articles.get(url, "")  # noqa: E731
     else:
         since = (now_dt - dt.timedelta(hours=2)).astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-        items, health, timeline = sources.collect(now, since)
+        items, health, timeline, state["gdelt_cursor"] = sources.collect(now, since, state.get("gdelt_cursor"))
         phys_signals, phys_health = physical.fetch(now)
         get_article = sources.fetch_article_text
         get_image = None
