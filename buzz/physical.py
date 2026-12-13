@@ -119,7 +119,8 @@ def fetch(now):
         return out
 
     def air():
-        data = json.loads(sources.http("https://api.erg.ic.ac.uk/AirQuality/Hourly/MonitoringIndex/GroupName=London/Json"))
+        data = json.loads(sources.http("https://api.erg.ic.ac.uk/AirQuality/Hourly/MonitoringIndex/GroupName=London/Json",
+                                       timeout=60))
         out = []
         las = data.get("HourlyAirQualityIndex", {}).get("LocalAuthority", [])
         for la in las if isinstance(las, list) else [las]:

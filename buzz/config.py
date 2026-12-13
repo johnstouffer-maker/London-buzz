@@ -66,6 +66,16 @@ GDELT_MAX_FILES = 8               # 15-minute files per run (4 normally; catches
 GDELT_MAX_ITEMS = 400             # London articles kept per run (known outlets and .uk sites first)
 GDELT_QUERY = '"london" sourcelang:english sourcecountry:UK'
 BLUESKY_QUERY = "london"
+# Local voices: one search per borough or busy neighbourhood each hour. Names that are also
+# places elsewhere (Camden NJ, Richmond VA...) are searched together with "london".
+BLUESKY_PLACE_QUERIES = [
+    "Hackney", "Croydon", "Lambeth", "Southwark", "Islington", "Lewisham", "Wandsworth", "Haringey",
+    "Hounslow", "Hillingdon", "Havering", "Redbridge", "Newham", "Bexley", "Bromley", "Enfield", "Ealing",
+    "Brixton", "Peckham", "Shoreditch", "Walthamstow", "Tower Hamlets", "Waltham Forest", "Dagenham",
+    "Camden london", "Westminster london", "Greenwich london", "Richmond london", "Kingston london",
+    "Sutton london", "Harrow london", "Barnet london", "Brent london", "Merton london", "Kensington london",
+    "Hammersmith", "Stratford london", "Wimbledon london", "City of London",
+]
 # Public Telegram channels, read from the free web preview (t.me/s/<name>); only posts that
 # mention London or a borough are kept. A mix on purpose: the pillars, not this list, are
 # meant to sink propaganda. Each channel is scored as its own source with no lean label.

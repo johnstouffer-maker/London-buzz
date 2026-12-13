@@ -206,7 +206,6 @@ def fetch_gdelt(now, timeline_too=True):
 
 def fetch_bluesky(now, since):
     handle, pw = os.environ.get("BSKY_HANDLE"), os.environ.get("BSKY_APP_PASSWORD")
-    q = {"q": config.BLUESKY_QUERY, "limit": "100", "sort": "latest", "lang": "en", "since": since}
     try:
         if handle and pw:
             sess = json.loads(http("https://bsky.social/xrpc/com.atproto.server.createSession",
@@ -215,9 +214,21 @@ def fetch_bluesky(now, since):
             base, hdr = "https://bsky.social/xrpc/", {"Authorization": "Bearer " + sess["accessJwt"]}
         else:
             base, hdr = "https://api.bsky.app/xrpc/", {}
-        data = json.loads(http(base + "app.bsky.feed.searchPosts?" + urllib.parse.urlencode(q), hdr))
+        posts, failed = {}, 0
+        for query in [config.BLUESKY_QUERY] + config.BLUESKY_PLACE_QUERIES:
+            q = {"q": query, "limit": "100" if query == config.BLUESKY_QUERY else "40",
+                 "sort": "latest", "lang": "en", "since": since}
+            try:
+                data = json.loads(http(base + "app.bsky.feed.searchPosts?" + urllib.parse.urlencode(q), hdr))
+            except Exception:
+                failed += 1
+                continue
+            for p in data.get("posts", []):
+                posts[p["uri"]] = p
+        if failed and not posts:
+            raise RuntimeError(f"all {failed} searches failed")
         items = []
-        for p in data.get("posts", []):
+        for p in posts.values():
             rec, author = p.get("record", {}), p.get("author", {})
             rkey = p["uri"].rsplit("/", 1)[-1]
             url = f"https://bsky.app/profile/{author.get('handle')}/post/{rkey}"
@@ -226,7 +237,8 @@ def fetch_bluesky(now, since):
                                      {"handle": author.get("handle", ""), "images": _bsky_images(p.get("embed")),
                                       "acct_created": parse_time(author.get("createdAt")),
                                       "engagement": p.get("likeCount", 0) + p.get("repostCount", 0)}))
-        return items, [{"source": "Bluesky" + ("" if handle else " (no login)"), "ok": True, "count": len(items)}]
+        return items, [{"source": "Bluesky" + ("" if handle else " (no login)"), "ok": True,
+                        "count": f"{len(items)} posts from {1 + len(config.BLUESKY_PLACE_QUERIES) - failed} searches"}]
     except Exception as ex:
         hint = "" if handle else " (set BSKY_HANDLE and BSKY_APP_PASSWORD)"
         return [], [{"source": "Bluesky", "ok": False, "error": str(ex)[:140] + hint}]
