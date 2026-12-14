@@ -74,8 +74,34 @@ def event_place(s):
     return c.most_common(1)[0][0] if c else None
 
 
+# Place names say where, not what: two posts that both mention Hackney are not one story.
+PLACE_TOKENS = {"E:" + n.lower() for n in places.LOOKUP} | \
+    {text.stem(n) for n in places.LOOKUP if " " not in n}
+
+
+def topical(f):
+    """The words of a feature set that say what happened (place names and the place tag removed)."""
+    return {t for t in f if not t.startswith("E:place:") and t not in PLACE_TOKENS}
+
+
+def item_features(c):
+    """Topical features of a stored item (older items did not keep them)."""
+    if "f" in c:
+        return set(c["f"])
+    return topical(text.features({"title": c.get("title") or "", "text": c.get("text") or ""}))
+
+
+def related(fa, fb):
+    """Do two items tell the same story? At least two shared topic words, one of them a name
+    (person, group, venue), or three shared topic words."""
+    sh = fa & fb
+    return len(sh) >= 2 and (any(t.startswith("E:") for t in sh) or len(sh) >= 3)
+
+
 def assign(state, new_items, now):
-    """Group items into events: same place (when both are known), close in time, shared words."""
+    """Group items into events. Place and time only narrow the search: an item joins an event
+    only if it shares topic words with the event as a whole AND with at least one item in it,
+    so unrelated posts from the same borough stay apart."""
     stories = state["stories"]
     index = defaultdict(set)
     for sid, s in stories.items():
@@ -85,9 +111,7 @@ def assign(state, new_items, now):
                 index[tok].add(sid)
     for item in sorted(new_items, key=lambda i: i["published"]):
         item["place"] = places.place_for_item(item)
-        f = text.features(item)
-        if item["place"]:
-            f.add("E:place:" + item["place"].lower())   # the place counts like a shared name
+        f = topical(text.features(item))
         if len(f) < 2:
             continue
         cand = Counter()
@@ -103,13 +127,16 @@ def assign(state, new_items, now):
                 continue                                  # a different borough is a different event
             top = set(t for t, _ in Counter(stories[sid]["feat"]).most_common(30))
             sh = f & top
-            if not (any(t.startswith("E:") for t in sh) or len(sh) >= 3):
+            if not related(f, top):
                 continue
+            if not any(related(f, item_features(i)) for i in stories[sid]["items"][-40:]):
+                continue                                  # matches the pile, but no single item in it
             score = len(sh) / len(f)
             if score > best_score:
                 best, best_score = sid, score
         threshold = 0.25 if item["kind"] == "social" else 0.3
         c = compact(item, now)
+        c["f"] = sorted(f)[:40]
         if best and best_score >= threshold:
             s = stories[best]
         else:
@@ -130,6 +157,49 @@ def assign(state, new_items, now):
             s["title"] = item["title"]
         for tok, _ in Counter(s["feat"]).most_common(30):
             index[tok].add(best)
+
+
+def split_unrelated(state):
+    """One-off repair for events grouped by the old, looser rule: inside each event, items that
+    are not linked by shared topic words (directly or through other items) become their own
+    events. The biggest group keeps the event's id, alerts and checks."""
+    for sid in list(state["stories"]):
+        s = state["stories"][sid]
+        items = s["items"]
+        if len(items) < 2:
+            continue
+        feats = [item_features(i) for i in items]
+        parent = list(range(len(items)))
+
+        def root(k):
+            while parent[k] != k:
+                parent[k] = parent[parent[k]]
+                k = parent[k]
+            return k
+        for a in range(len(items)):
+            for b in range(a + 1, len(items)):
+                if related(feats[a], feats[b]):
+                    parent[root(a)] = root(b)
+        groups = defaultdict(list)
+        for k in range(len(items)):
+            groups[root(k)].append(k)
+        if len(groups) == 1:
+            continue
+        ordered = sorted(groups.values(), key=lambda g: (-len(g), g[0]))
+        for n, g in enumerate(ordered):
+            if n == 0:
+                tgt = s
+            else:
+                state["next_id"] += 1
+                nid = f"s{state['next_id']}"
+                tgt = state["stories"][nid] = {"id": nid, "title": "", "fc": None, "fc_checked": None}
+            tgt["items"] = [items[k] for k in g]
+            tgt["feat"] = dict(Counter(t for k in g for t in feats[k]))
+            tgt["first"] = min(i["t"] for i in tgt["items"])
+            tgt["last"] = max(i["t"] for i in tgt["items"])
+            tgt["place"] = event_place(tgt)
+            news = [i for i in tgt["items"] if i["kind"] == "news" and i.get("title")]
+            tgt["title"] = news[0]["title"] if news else ""
 
 
 # ---------------------------------------------------------------- buzz

@@ -99,6 +99,11 @@ def main(argv=None):
             st["place"] = pipeline.event_place(st)
         state["placed_v1"] = True
 
+    # stricter grouping: split events that the old rule glued together by place alone
+    if not state.get("split_v1"):
+        pipeline.split_unrelated(state)
+        state["split_v1"] = True
+
     # 1. collect
     if a.offline:
         bundle = load_json(a.offline, {})

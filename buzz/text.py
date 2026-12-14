@@ -13,7 +13,13 @@ latest update updates video watch read people year years day days week weeks tod
 told after amid one two three first last could get got make made back like time just been being still
 london londoner londoners londons uk britain british england english city capital mr mrs ms
 breaking exclusive inside revealed reveals report reports how why what more here
+next weekend sure around everything something anything nothing everyone someone anyone think thing
+things really great good nice neat lovely love lol yes yeah well going want need know see look looking
+way lot bit even much many tonight tomorrow morning evening night soon ever never always maybe
 """.split())
+
+# "I'm", "don't", "we'll": chat glue, never a topic or a name.
+CONTRACTION_RE = re.compile(r"^[a-z]+'(?:m|ll|ve|d|re|t)$|^[a-z]+n't$")
 
 GENERIC_CAPS = {"The", "A", "An", "In", "On", "At", "For", "And", "But", "This", "That", "It", "He",
                 "She", "They", "We", "I", "You", "His", "Her", "Their", "Our", "Why", "How", "What",
@@ -45,6 +51,8 @@ def entities(text):
         sentence_start = not before or before[-1] in ".!?:\"'"
         if sentence_start and " " not in m and m.lower() in COMMON_LOWER:
             continue                      # "Details on ..." is not a name
+        if " " not in m and (CONTRACTION_RE.match(m.lower()) or m.lower() in STOP):
+            continue                      # "I'm", "I'll", "Next": not names anywhere in a sentence
         words = [w for w in m.split() if w not in GENERIC_CAPS]
         if words:
             out.add("E:" + " ".join(words).lower())
@@ -52,7 +60,8 @@ def entities(text):
 
 
 def keywords(text):
-    return {stem(w) for w in WORD_RE.findall(text or "") if w.lower() not in STOP and len(w) > 2} - {""}
+    return {stem(w) for w in WORD_RE.findall(text or "")
+            if w.lower() not in STOP and len(w) > 2 and not CONTRACTION_RE.match(w.lower())} - {""}
 
 
 def features(item):

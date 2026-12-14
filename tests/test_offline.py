@@ -181,6 +181,31 @@ class PlaceTest(unittest.TestCase):
         self.assertEqual(places.place_of("Stabbing near Elephant and Castle station"), "Southwark")
         self.assertIsNone(places.place_of("Fulham FC beat Chelsea 2-1 in the Premier League"))
 
+    def test_same_borough_unrelated_posts_stay_apart(self):
+        now = dt.datetime(2026, 12, 14, 20, tzinfo=dt.timezone.utc)
+        state = {"stories": {}, "next_id": 0}
+        posts = [
+            post("a", "Next week I'm planning a bit of walk around Clapton in Hackney - I'll be sure to assess things on my trek!", now),
+            post("b", "I'll have migrated North for the winter but if you are in London this weekend, there are "
+                      "some great lineups for standup gigs at EartH. All proceeds to Hackney foodbank.", now),
+            post("c", "I'm picking my copy up when I get to London next week!", now),
+            post("d", "Standup comedy at EartH in Hackney tonight raising money for the Hackney foodbank", now),
+            post("e", "Off to the EartH standup night for the foodbank in Dalston", now),
+        ]
+        pipeline.assign(state, posts, iso(now))
+        by_author = {i["author"]: sid for sid, s in state["stories"].items() for i in s["items"]}
+        self.assertNotEqual(by_author["a"], by_author["b"])    # walk vs fundraiser: same borough only
+        self.assertNotEqual(by_author["a"], by_author["c"])    # "I'm", "next week": chat glue
+        self.assertEqual(by_author["b"], by_author["d"])       # the fundraiser posts still group
+        self.assertEqual(by_author["d"], by_author["e"])
+        # the one-off repair splits an event glued together by the old rule
+        glued = {"stories": {"s1": {"id": "s1", "title": "", "items": [
+            dict(i, f=None) for s in state["stories"].values() for i in s["items"]]}}, "next_id": 9}
+        for i in glued["stories"]["s1"]["items"]:
+            del i["f"]
+        pipeline.split_unrelated(glued)
+        self.assertEqual(len(glued["stories"]), 3)
+
 
 class GdeltRawTest(unittest.TestCase):
     def test_parse_gkg(self):
