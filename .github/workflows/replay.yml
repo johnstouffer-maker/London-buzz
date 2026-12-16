@@ -1,0 +1,37 @@
+name: replay
+
+# Offline comparison of event grouping on saved data. Runs only on this test branch, never
+# touches the data branch or the live page, and commits its results back to this branch.
+on:
+  push:
+    branches: ["claude/project-thread-nl2vda"]
+    paths: ["replay/*.py", ".github/workflows/replay.yml"]
+
+permissions:
+  contents: write
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Install (free, small)
+        run: python3 -m pip install --quiet --user fastembed wordfreq numpy
+
+      - name: Build London place list from OpenStreetMap (once)
+        run: test -f replay/london_places.json || python3 -m replay.gazetteer replay/london_places.json
+
+      - name: Load saved data (read-only)
+        run: git clone --depth 1 --branch data "https://github.com/${{ github.repository }}.git" /tmp/data
+
+      - name: Replay
+        run: python3 -m replay.run --data /tmp/data --day 2026-12-14,2026-12-15 --out replay/out
+
+      - name: Save results to this branch
+        run: |
+          git add replay/out replay/london_places.json
+          git -c user.name="london-buzz bot" -c user.email="actions@users.noreply.github.com" \
+            commit -qm "Replay results" || exit 0
+          git push -q origin HEAD:${{ github.ref_name }}
