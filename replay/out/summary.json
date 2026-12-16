@@ -1,0 +1,38 @@
+{
+ "day": "2026-12-14,2026-12-15",
+ "items": 7075,
+ "social": 3900,
+ "news": 3175,
+ "place_list": "OpenStreetMap place list (42582 names)",
+ "similarity": "all-MiniLM-L6-v2 sentence embeddings",
+ "new_placed_items": 1206,
+ "new_unplaced_items": 5869,
+ "old": {
+  "grouping": "today's keyword grouping",
+  "events": 3043,
+  "events_with_2plus_voices": 537,
+  "largest": 42,
+  "voices_histogram": {
+   "1": 2506,
+   "2": 315,
+   "3": 101,
+   "4": 40,
+   "5": 27,
+   "6+": 54
+  }
+ },
+ "new": {
+  "grouping": "places-first grouping",
+  "events": 819,
+  "events_with_2plus_voices": 110,
+  "largest": 6,
+  "voices_histogram": {
+   "1": 709,
+   "2": 74,
+   "3": 20,
+   "4": 5,
+   "5": 5,
+   "6+": 6
+  }
+ }
+}
