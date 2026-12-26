@@ -1,0 +1,6962 @@
+{
+ "generated": "2026-12-26T20:50:42+00:00",
+ "runs": 301,
+ "baseline": "14641 story-hours over the last 7 days",
+ "region": {
+  "count": 198,
+  "runs": 151,
+  "mean": 163.3,
+  "z": 0.55
+ },
+ "stories": [
+  {
+   "id": "s24535",
+   "title": "Flood Warning issued December 26 at 2:23PM EST until December 27 at 2:00AM EST by NWS Caribou ME\n\n...The Flood Warning i",
+   "buzz": 2.01,
+   "signals": {
+    "coverage": 0.0,
+    "social": 2.464,
+    "spread": 1,
+    "news_witnesses": 0,
+    "social_witnesses": 3,
+    "coordinated": 0,
+    "velocity": 3.0
+   },
+   "z": {
+    "social": 3.48,
+    "velocity": 2.98,
+    "coverage": -0.64,
+    "spread": -0.18
+   },
+   "first": "2026-12-26T18:27:09+00:00",
+   "outlets": [],
+   "links": [],
+   "place": "Enfield",
+   "place_z": -0.46,
+   "voices": [
+    {
+     "handle": "globalweatherpro.com",
+     "text": "Flood Warning issued December 26 at 2:23PM EST until December 27 at 2:00AM EST by NWS Caribou ME\n\n...The Flood Warning is extended for the following rivers in Maine...\n\nPenobscot River At West Enfield affecting Penobscot County.\n\n...The Flood Warning is cancelled for...\n\n#Flood #",
+     "url": "https://bsky.app/profile/globalweatherpro.com/post/3n5ltyvafjb2o",
+     "local": 0.4,
+     "photo": false
+    },
+    {
+     "handle": "okx.nws-bot.us",
+     "text": "\ud83d\udea8 Flood Watch issued December 26 at 1:26PM EST until December 29 at 7:00AM EST by NWS Upton NY \ud83d\udea8\r\nAdditional Details Here.",
+     "url": "https://bsky.app/profile/okx.nws-bot.us/post/3n5lqlb6eiz23",
+     "local": 0.2,
+     "photo": true
+    },
+    {
+     "handle": "car.nws-bot.us",
+     "text": "\ud83d\udea8 Flood Warning issued December 26 at 2:23PM EST until December 27 at 2:00AM EST by NWS Caribou ME \ud83d\udea8\r\nAdditional Details Here.",
+     "url": "https://bsky.app/profile/car.nws-bot.us/post/3n5ltvwochc2d",
+     "local": 0.2,
+     "photo": true
+    },
+    {
+     "handle": "okx.nws-bot.us",
+     "text": "Coastal Flood Watch issued December 26 at 2:33PM EST until December 28 at 2:00PM EST by NWS Upton NY\r\nAdditional Details Here.(2/2)",
+     "url": "https://bsky.app/profile/okx.nws-bot.us/post/3n5lurbsj3724",
+     "local": 0.2,
+     "photo": true
+    },
+    {
+     "handle": "weather-alerts.mytinygiraffe.com",
+     "text": "Flood Watch issued for New London County, Connecticut. Hazardous conditions are expected by 1:00 AM on December 28.\n\n#WeatherAlertForNewLondonCountyConnecticut",
+     "url": "https://bsky.app/profile/weather-alerts.mytinygiraffe.com/post/3n5lqfeww7c2g",
+     "local": 0.0,
+     "photo": false
+    }
+   ],
+   "p1": {
+    "checked": 0,
+    "conflicts": 0
+   },
+   "p2": {
+    "compared": 0,
+    "disagree": [],
+    "factchecks": []
+   },
+   "p3_mix": {},
+   "certainty": {
+    "label": "unconfirmed: no outlets, 3 independent social voices",
+    "level": "low",
+    "news_witnesses": 0,
+    "social_witnesses": 3,
+    "notes": [
+     "photo warning: photo seen before, 2026-12-22, in another story"
+    ],
+    "photo_warning": true
+   },
+   "phys": {
+    "category": "flood",
+    "status": "matched",
+    "evidence": "Environment Agency: Flood alert: Coast from Dartford to Allhallows"
+   },
+   "flags": []
+  },
+  {
+   "id": "s24484",
+   "title": "Jack Hinshelwood double keeps Brighton riding high and Fulham in tailspin",
+   "buzz": 1.71,
+   "signals": {
+    "coverage": 0.593,
+    "social": 1.882,
+    "spread": 3,
+    "news_witnesses": 2,
+    "social_witnesses": 2,
+    "coordinated": 0,
+    "velocity": 0.5
+   },
+   "z": {
+    "social": 2.51,
+    "velocity": -0.5,
+    "coverage": 0.54,
+    "spread": 3.82
+   },
+   "first": "2026-12-26T17:41:52+00:00",
+   "outlets": [
+    "aol.co.uk",
+    "brightonandhovenews.org",
+    "jamaicaobserver.com"
+   ],
+   "links": [
+    {
+     "outlet": "brightonandhovenews.org",
+     "title": "Brighton and Hove Albion starting side unchanged for Fulham trip",
+     "url": "https://www.brightonandhovenews.org/2026/12/26/brighton-and-hove-albion-starting-side-unchanged-for-fulham-trip/"
+    },
+    {
+     "outlet": "jamaicaobserver.com",
+     "title": "Brighton hit Fulham for four, in-form Aston Villa beat Leeds",
+     "url": "https://www.jamaicaobserver.com/2026/12/26/brighton-hit-fulham-four-form-aston-villa-beat-leeds/"
+    },
+    {
+     "outlet": "aol.co.uk",
+     "title": "Jack Hinshelwood double keeps Brighton riding high and Fulham in tailspin",
+     "url": "https://www.aol.co.uk/articles/jack-hinshelwood-double-keeps-brighton-171345000.html"
+    }
+   ],
+   "place": "Ealing",
+   "place_z": -0.1,
+   "voices": [
+    {
+     "handle": "UnitedKingdom@pubeurope.com",
+     "text": "https://www. europesays.com/britain/193936/ Fans turn on Arbeloa as Fulham are thrashed by Brighton # FulhamLead # lead # London",
+     "url": "https://pubeurope.com/@UnitedKingdom/117854287103837404",
+     "local": 0.5,
+     "photo": true
+    },
+    {
+     "handle": "thesbharat.mastodon.social.ap.brid.gy",
+     "text": "Brighton go second with thrashing of Fulham\n\nLONDON, Dec 26 : Brighton & Hove Albion climbed into provisional second place in the Premier League with a 4-0 away win at Fulham after Aston Villa moved into the top five with a 2-0 home win against Leeds United on a busy day of festi",
+     "url": "https://bsky.app/profile/thesbharat.mastodon.social.ap.brid.gy/post/3n5lnuhtictl2",
+     "local": 0.3,
+     "photo": false
+    },
+    {
+     "handle": "cna-poster.bsky.social",
+     "text": "Brighton go second with thrashing of Fulham - https://www.channelnewsasia.com/sport/brighton-go-second-thrashing-fulham-6737746",
+     "url": "https://bsky.app/profile/cna-poster.bsky.social/post/3n5lnywh3nw2v",
+     "local": 0.3,
+     "photo": false
+    },
+    {
+     "handle": "thesbharat.mastodon.social.ap.brid.gy",
+     "text": "Brighton go second with thrashing of Fulham, Liverpool held at Hull\n\nLONDON, Dec 26 : Brighton & Hove Albion climbed into provisional second place in the Premier League with a 4-0 away win at Fulham but Liverpool lost ground as a 1-1 draw at Hull City left them in fourth place as",
+     "url": "https://bsky.app/profile/thesbharat.mastodon.social.ap.brid.gy/post/3n5lx27m5ifa2",
+     "local": 0.3,
+     "photo": false
+    }
+   ],
+   "p1": {
+    "checked": 0,
+    "conflicts": 0
+   },
+   "p2": {
+    "compared": 0,
+    "disagree": [],
+    "factchecks": []
+   },
+   "p3_mix": {
+    "unlabelled": 3
+   },
+   "certainty": {
+    "label": "confirmed by 3 independent outlets",
+    "level": "high",
+    "news_witnesses": 3,
+    "social_witnesses": 3,
+    "notes": [
+     "3 photos checked, nothing found (most images carry no credentials or EXIF)"
+    ],
+    "photo_warning": false
+   },
+   "phys": null,
+   "flags": []
+  },
+  {
+   "id": "s24639",
+   "title": "Fans turn on Arbeloa as Fulham are thrashed by Brighton Fulham fans turned on head coach Alvaro Arbeloa as Brighton crui",
+   "buzz": 1.71,
+   "signals": {
+    "coverage": 0.0,
+    "social": 2.444,
+    "spread": 1,
+    "news_witnesses": 0,
+    "social_witnesses": 2,
+    "coordinated": 0,
+    "velocity": 2.0
+   },
+   "z": {
+    "social": 3.45,
+    "velocity": 1.59,
+    "coverage": -0.64,
+    "spread": -0.18
+   },
+   "first": "2026-12-26T19:40:11+00:00",
+   "outlets": [],
+   "links": [],
+   "place": null,
+   "place_z": null,
+   "voices": [
+    {
+     "handle": "london@pubeurope.com",
+     "text": "Fans turn on Arbeloa as Fulham are thrashed by Brighton Fulham fans turned on head coach Alvaro Arbeloa as Brighton cruised to victory at Craven Cottage to extend\u2026 # London # Britain # UnitedKingdom # UK # GB # England # Headlines # News # Europe # EU # Follow -up # Fulhamnews # ",
+     "url": "https://pubeurope.com/@london/117854424722836545",
+     "local": 0.8,
+     "photo": true
+    },
+    {
+     "handle": "britain@pubeurope.com",
+     "text": "Fans turn on Arbeloa as Fulham are thrashed by Brighton Fulham fans turned on head coach Alvaro Arbeloa as Brighton cruised to victory at Craven Cottage to extend\u2026 # EuropeSays # Britain # Europe # EU # London # Fulhamlead # lead https://www. europesays.com/britain/193936/",
+     "url": "https://pubeurope.com/@britain/117854307042392181",
+     "local": 0.5,
+     "photo": true
+    },
+    {
+     "handle": "uk@pubeurope.com",
+     "text": "https://www. europesays.com/gbr/london/7281 4/ Fans turn on Arbeloa as Fulham are thrashed by Brighton # FollowUp # FulhamNews # London # News # TopStories",
+     "url": "https://pubeurope.com/@uk/117854365482433936",
+     "local": 0.5,
+     "photo": true
+    }
+   ],
+   "p1": {
+    "checked": 0,
+    "conflicts": 0
+   },
+   "p2": {
+    "compared": 0,
+    "disagree": [],
+    "factchecks": []
+   },
+   "p3_mix": {},
+   "certainty": {
+    "label": "unconfirmed: no outlets, 2 independent social voices",
+    "level": "low",
+    "news_witnesses": 0,
+    "social_witnesses": 2,
+    "notes": [
+     "3 photos checked, nothing found (most images carry no credentials or EXIF)"
+    ],
+    "photo_warning": false
+   },
+   "phys": null,
+   "flags": []
+  },
+  {
+   "id": "s23051",
+   "title": "The Cue Club, later the Q Club, Paddington: Clubs That London Lost Praed Street in February 1983, when the club was stil",
+   "buzz": 1.0,
+   "signals": {
+    "coverage": 0.0,
+    "social": 1.487,
+    "spread": 1,
+    "news_witnesses": 0,
+    "social_witnesses": 2,
+    "coordinated": 0,
+    "velocity": 2.0
+   },
+   "z": {
+    "social": 1.86,
+    "velocity": 1.59,
+    "coverage": -0.64,
+    "spread": -0.18
+   },
+   "first": "2026-12-25T16:40:10+00:00",
+   "outlets": [],
+   "links": [],
+   "place": "Westminster",
+   "place_z": -1.24,
+   "voices": [
+    {
+     "handle": "london@pubeurope.com",
+     "text": "The Cue Club, later the Q Club, Paddington: Clubs That London Lost Praed Street in February 1983, when the club was still open. Picture: Martin Addison, CC BY-SA 2.0 5a\u2026 # London # UnitedKingdom # UK # GB # England # Headlines # News # Europe # EU # Britain # GreatBritain # londo",
+     "url": "https://pubeurope.com/@london/117848589446327963",
+     "local": 0.6,
+     "photo": true
+    },
+    {
+     "handle": "britain@pubeurope.com",
+     "text": "The Cue Club, later the Q Club, Paddington: Clubs That London Lost Praed Street in February 1983, when the club was still open. Picture: Martin Addison, CC BY-SA 2.0 5a\u2026 # EuropeSays # Britain # Europe # EU # London https://www. europesays.com/britain/193516/",
+     "url": "https://pubeurope.com/@britain/117847936923386058",
+     "local": 0.3,
+     "photo": true
+    },
+    {
+     "handle": "UnitedKingdom@pubeurope.com",
+     "text": "https://www. europesays.com/britain/193516/ The Cue Club, later the Q Club, Paddington: Clubs That London Lost # London",
+     "url": "https://pubeurope.com/@UnitedKingdom/117847940694520546",
+     "local": 0.3,
+     "photo": true
+    },
+    {
+     "handle": "uk@pubeurope.com",
+     "text": "https://www. europesays.com/uk/1394332/ The Cue Club, later the Q Club, Paddington: Clubs That London Lost # Britain # England # GreatBritain # london # UK # UnitedKingdom",
+     "url": "https://pubeurope.com/@uk/117848396433190108",
+     "local": 0.3,
+     "photo": true
+    },
+    {
+     "handle": "uk@pubeurope.com",
+     "text": "https://www. europesays.com/uk/1396187/ AEW Grand Slam: London at The O2 on 10 February 2027 # Britain # England # GreatBritain # london # UK # UnitedKingdom",
+     "url": "https://pubeurope.com/@uk/117854287024698559",
+     "local": 0.2,
+     "photo": true
+    }
+   ],
+   "p1": {
+    "checked": 0,
+    "conflicts": 0
+   },
+   "p2": {
+    "compared": 0,
+    "disagree": [],
+    "factchecks": []
+   },
+   "p3_mix": {},
+   "certainty": {
+    "label": "unconfirmed: no outlets, 1 independent social voice",
+    "level": "low",
+    "news_witnesses": 0,
+    "social_witnesses": 1,
+    "notes": [
+     "possible coordination: 4 accounts posting near-identical text, counted as one",
+     "6 photos checked, nothing found (most images carry no credentials or EXIF)"
+    ],
+    "photo_warning": false
+   },
+   "phys": null,
+   "flags": []
+  },
+  {
+   "id": "s24467",
+   "title": "London Tube Strikes New Year\u2019s Eve 2026: Dates and Times For Piccadilly Line Strike A 24-hour strike will hit the London",
+   "buzz": 0.88,
+   "signals": {
+    "coverage": 0.0,
+    "social": 1.806,
+    "spread": 1,
+    "news_witnesses": 0,
+    "social_witnesses": 2,
+    "coordinated": 0,
+    "velocity": 0.707
+   },
+   "z": {
+    "social": 2.39,
+    "velocity": -0.21,
+    "coverage": -0.64,
+    "spread": -0.18
+   },
+   "first": "2026-12-26T17:30:12+00:00",
+   "outlets": [],
+   "links": [],
+   "place": null,
+   "place_z": null,
+   "voices": [
+    {
+     "handle": "london@pubeurope.com",
+     "text": "London Tube Strikes New Year\u2019s Eve 2026: Dates and Times For Piccadilly Line Strike A 24-hour strike will hit the London Underground on New Year\u2019s Eve and New Year\u2019s Day. Control room staff in the Transport\u2026 # London # Britain # UnitedKingdom # UK # GB # England # Headlines # New",
+     "url": "https://pubeurope.com/@london/117854306773105651",
+     "local": 0.5,
+     "photo": true
+    },
+    {
+     "handle": "britain@pubeurope.com",
+     "text": "London Tube Strikes New Year\u2019s Eve 2026: Dates and Times For Piccadilly Line Strike A 24-hour strike will hit the London Underground on New Year\u2019s Eve and New Year\u2019s Day. Control room staff in the Transport\u2026 # EuropeSays # Britain # Europe # EU # London # Categories :Travel # glo",
+     "url": "https://pubeurope.com/@britain/117853795915700430",
+     "local": 0.2,
+     "photo": true
+    },
+    {
+     "handle": "uk@pubeurope.com",
+     "text": "https://www. europesays.com/gbr/london/7280 8/ London Tube Strikes New Year\u2019s Eve 2026: Dates and Times For Piccadilly Line Strike # Categories :Travel # GlobalKickers :TravelRestrictions # London # News # News :Transport&Travel # OutsideKL :London # Travel",
+     "url": "https://pubeurope.com/@uk/117854164956245140",
+     "local": 0.2,
+     "photo": true
+    }
+   ],
+   "p1": {
+    "checked": 0,
+    "conflicts": 0
+   },
+   "p2": {
+    "compared": 0,
+    "disagree": [],
+    "factchecks": []
+   },
+   "p3_mix": {},
+   "certainty": {
+    "label": "unconfirmed: no outlets, 2 independent social voices",
+    "level": "low",
+    "news_witnesses": 0,
+    "social_witnesses": 2,
+    "notes": [
+     "photo warning: photo seen before, 2026-12-16, in another story"
+    ],
+    "photo_warning": true
+   },
+   "phys": {
+    "category": "transport",
+    "status": "matched",
+    "evidence": "TfL: Piccadilly: Part Closure. PICCADILLY LINE: Boxing Day, 26 December to Sunday 3 January, no service between Rayners Lane and Uxbridge due to "
+   },
+   "flags": []
+  },
+  {
+   "id": "s24248",
+   "title": "Booking.com faces more questions over scams as summer travel season ramps up",
+   "buzz": 0.84,
+   "signals": {
+    "coverage": 0.322,
+    "social": 0.694,
+    "spread": 2,
+    "news_witnesses": 1,
+    "social_witnesses": 1,
+    "coordinated": 0,
+    "velocity": 2.0
+   },
+   "z": {
+    "social": 0.54,
+    "velocity": 1.59,
+    "coverage": 0.0,
+    "spread": 1.82
+   },
+   "first": "2026-12-26T14:49:08+00:00",
+   "outlets": [
+    "abc.net.au"
+   ],
+   "links": [
+    {
+     "outlet": "abc.net.au",
+     "title": "Booking.com faces more questions over scams as summer travel season ramps up",
+     "url": "https://www.abc.net.au/news/2026-12-27/booking-com-under-fire-travel-scams-warning/107428556"
+    }
+   ],
+   "place": null,
+   "place_z": null,
+   "voices": [
+    {
+     "handle": "beverleykendall.com",
+     "text": "Diamond Review \ud83d\udc8e MY SEASON OF SCANDAL by Julie Anne Long on Smitten by Books! smittenbybooks.com/book/my-seas...\n\nClassic 5 Star Review!\n\n#Romancelandia #Booksky #historicalromance",
+     "url": "https://bsky.app/profile/beverleykendall.com/post/3n5le7j5n7s2a",
+     "local": 0.0,
+     "photo": false
+    },
+    {
+     "handle": "radicalgrammar.bsky.social",
+     "text": "The Hangover After the Summer of Love\n\n#BookSky",
+     "url": "https://bsky.app/profile/radicalgrammar.bsky.social/post/3n5lwhovaw22u",
+     "local": 0.0,
+     "photo": false
+    }
+   ],
+   "p1": {
+    "checked": 0,
+    "conflicts": 0
+   },
+   "p2": {
+    "compared": 0,
+    "disagree": [],
+    "factchecks": []
+   },
+   "p3_mix": {
+    "unlabelled": 1
+   },
+   "certainty": {
+    "label": "unconfirmed: 1 independent outlet",
+    "level": "low",
+    "news_witnesses": 1,
+    "social_witnesses": 2,
+    "notes": [
+     "1 photo checked, nothing found (most images carry no credentials or EXIF)"
+    ],
+    "photo_warning": false
+   },
+   "phys": null,
+   "flags": []
+  },
+  {
+   "id": "s21227",
+   "title": "I see a team, not individuals - Parker",
+   "buzz": 0.79,
+   "signals": {
+    "coverage": 0.308,
+    "social": 1.689,
+    "spread": 2,
+    "news_witnesses": 1,
+    "social_witnesses": 2,
+    "coordinated": 0,
+    "velocity": -0.816
+   },
+   "z": {
+    "social": 2.19,
+    "velocity": -2.33,
+    "coverage": -0.03,
+    "spread": 1.82
+   },
+   "first": "2026-12-24T10:38:06+00:00",
+   "outlets": [
+    "BBC",
+    "el-balad.com",
+    "insidefutbol.com",
+    "jamaicaobserver.com",
+    "the72.co.uk"
+   ],
+   "links": [
+    {
+     "outlet": "jamaicaobserver.com",
+     "title": "Sheffield United stun Championship leaders Middlesbrough",
+     "url": "https://www.jamaicaobserver.com/2026/12/26/sheffield-united-stun-championship-leaders-middlesbrough/"
+    },
+    {
+     "outlet": "insidefutbol.com",
+     "title": "West Ham Lineup vs Norwich City Confirmed",
+     "url": "http://insidefutbol.com/2026/12/26/arne-engels-on-bench-west-ham-team-vs-norwich-city-confirmed/736474/"
+    },
+    {
+     "outlet": "el-balad.com",
+     "title": "West Ham vs Norwich City Championship: TV channel, live stream, kick-off",
+     "url": "https://el-balad.com/17079590"
+    },
+    {
+     "outlet": "the72.co.uk",
+     "title": "West Ham team news and predicted XI to face Norwich City",
+     "url": "https://the72.co.uk/2026/12/25/west-ham-team-news-predicted-xi-norwich-city/"
+    },
+    {
+     "outlet": "BBC",
+     "title": "I see a team, not individuals - Parker",
+     "url": "https://www.bbc.co.uk/sport/football/articles/cqn442lekkv3o?at_medium=RSS&at_campaign=rss"
+    }
+   ],
+   "place": "Newham",
+   "place_z": -0.38,
+   "voices": [
+    {
+     "handle": "britain@pubeurope.com",
+     "text": "Parker Identifies West Ham\u2019s Biggest London Stadium Problem West Ham United head coach Scott Parker has identified one of the biggest challenges facing the Hammers at\u2026 # EuropeSays # Britain # Europe # EU # London https://www. europesays.com/britain/193049/",
+     "url": "https://pubeurope.com/@britain/117841685261329918",
+     "local": 0.2,
+     "photo": true
+    },
+    {
+     "handle": "flyingcanary.bsky.social",
+     "text": "Boxing Day. Still 70% turkey.\n\nDublin Airport \u2708\ufe0f Ryanair \ud83d\ude8c National Express \ud83d\udeb6 London Stadium\n\nNorwich v West Ham. 11 unbeaten, so naturally I am terrified.\n\nO\u2019Grady Outlook drops later on Beyond the Barclay \ud83d\udfe1\ud83d\udfe2\n\n#ncfc #OTBC #FlyingCanary #FootballAwayDays #BeyondTheBarclay",
+     "url": "https://bsky.app/profile/flyingcanary.bsky.social/post/3n5kbqdj4ec2g",
+     "local": 0.2,
+     "photo": true
+    },
+    {
+     "handle": "matgeorgewhu.bsky.social",
+     "text": "West Ham drew 1-1 with in-form Norwich in only our second Boxing Day match at London Stadium. After a tribute to Peter Butler, who has died far too young, we started well and Taty scored his first since Wrexham. But they scored their first real chance, as ever, and probably deser",
+     "url": "https://bsky.app/profile/matgeorgewhu.bsky.social/post/3n5lwj5airs23",
+     "local": 0.2,
+     "photo": true
+    },
+    {
+     "handle": "canaryyellow.bsky.social",
+     "text": "\"The Championship has humbled us\" | West Ham vs Norwich City | Opposition Preview.\ud83c\udde7\ud83c\uddea\n\nChris catches up with the boys from West Ham Fan TV to preview our Boxing Day clash at the London Stadium, with both sides vying for promotion,...\n\n---\nThe TNC Podcast \ud83c\udf99\ufe0f #NCFC",
+     "url": "https://bsky.app/profile/canaryyellow.bsky.social/post/3n5fvasurba24",
+     "local": 0.0,
+     "photo": false
+    },
+    {
+     "handle": "canaryyellow.bsky.social",
+     "text": "Parker praises Clement's impact ahead of City clash.\ud83c\udde7\ud83c\uddea\n\nScott Parker is braced for a stern examination of West Ham's progress as they welcome Norwich City to the London Stadium on Boxing Day.\n\n---\nThe Pink Un \ud83e\ude77 #NCFC",
+     "url": "https://bsky.app/profile/canaryyellow.bsky.social/post/3n5fwwdebdy2v",
+     "local": 0.0,
+     "photo": false
+    }
+   ],
+   "p1": {
+    "checked": 0,
+    "conflicts": 0
+   },
+   "p2": {
+    "compared": 0,
+    "disagree": [],
+    "factchecks": []
+   },
+   "p3_mix": {
+    "centre": 1,
+    "unlabelled": 4
+   },
+   "certainty": {
+    "label": "confirmed by 5 independent outlets",
+    "level": "mid",
+    "news_witnesses": 5,
+    "social_witnesses": 8,
+    "notes": [
+     "photo warning: camera date 2022-10-11, before this story began"
+    ],
+    "photo_warning": true
+   },
+   "phys": null,
+   "flags": [
+    "pillar 3 moved +30 points in a week"
+   ]
+  },
+  {
+   "id": "s22528",
+   "title": "Share of buyers moving into London hits 13-year high",
+   "buzz": 0.78,
+   "signals": {
+    "coverage": 0.0,
+    "social": 1.487,
+    "spread": 1,
+    "news_witnesses": 0,
+    "social_witnesses": 1,
+    "coordinated": 0,
+    "velocity": 0.0
+   },
+   "z": {
+    "social": 1.86,
+    "velocity": -1.19,
+    "coverage": -0.64,
+    "spread": -0.18
+   },
+   "first": "2026-12-25T07:10:11+00:00",
+   "outlets": [
+    "propertywire.com"
+   ],
+   "links": [
+    {
+     "outlet": "propertywire.com",
+     "title": "Share of buyers moving into London hits 13-year high",
+     "url": "https://www.propertywire.com/news/uk/share-of-buyers-moving-into-london-hits-13-year-high/"
+    }
+   ],
+   "place": "Barnet",
+   "place_z": 0.68,
+   "voices": [
+    {
+     "handle": "london@pubeurope.com",
+     "text": "BARNET TAKE BOXING DAY POINTS Colchester United fell to a 2-0 defeat against Barnet at The Hive Stadium on Boxing Day afternoon. \u2026 # London # Britain # UnitedKingdom # UK # GB # England # Headlines # News # Europe # EU # Barnet # Bees # ColU # Colchester # ColchesterUnited # Foot",
+     "url": "https://pubeurope.com/@london/117854424539881930",
+     "local": 0.9,
+     "photo": true
+    },
+    {
+     "handle": "london@pubeurope.com",
+     "text": "Share of buyers moving into London hits 13-year high Buyers relocating to London from elsewhere in the UK accounted for 10.4% of home purchases in the capital\u2026 # London # UnitedKingdom # UK # GB # England # Headlines # News # Europe # EU # Britain # First -timebuyers # GreatBrita",
+     "url": "https://pubeurope.com/@london/117851790472485383",
+     "local": 0.5,
+     "photo": true
+    },
+    {
+     "handle": "london@pubeurope.com",
+     "text": "Buyers moving into London hit 13-year high Buyers moving from outside of London into the capital account for more than one in ten \u2013 at\u2026 # London # UnitedKingdom # UK # GB # England # Headlines # News # Europe # EU # AneishaBeveridge # Britain # GreatBritain # Hamptons # london ht",
+     "url": "https://pubeurope.com/@london/117851790734106690",
+     "local": 0.5,
+     "photo": true
+    },
+    {
+     "handle": "london@pubeurope.com",
+     "text": "Homes for sale across Britain range from \u00a3350,000 to \u00a310m A selection of homes currently on the market \u2026 # London # Britain # UnitedKingdom # UK # GB # England # Headlines # News # Europe # EU # CityofLondon # ArgyllandBute # Bow # Buckinghamshire # countryhouses # Deal # GospelO",
+     "url": "https://pubeurope.com/@london/117852852564559320",
+     "local": 0.5,
+     "photo": true
+    },
+    {
+     "handle": "london@pubeurope.com",
+     "text": "Homes for sale across Britain range from \u00a3350,000 to \u00a310m A selection of homes currently on the marke\u2026 # London # UnitedKingdom # UK # GB # England # Headlines # News # Europe # EU # ArgyllandBute # Bow # Britain # Buckinghamshire # countryhouses # Deal # GospelOak # GreatBritain",
+     "url": "https://pubeurope.com/@london/117853206289407837",
+     "local": 0.5,
+     "photo": true
+    }
+   ],
+   "p1": {
+    "checked": 0,
+    "conflicts": 0
+   },
+   "p2": {
+    "compared": 0,
+    "disagree": [],
+    "factchecks": []
+   },
+   "p3_mix": {
+    "unlabelled": 1
+   },
+   "certainty": {
+    "label": "unconfirmed: 1 independent outlet",
+    "level": "low",
+    "news_witnesses": 1,
+    "social_witnesses": 2,
+    "notes": [
+     "possible coordination: 3 accounts posting near-identical text, counted as one",
+     "photo warning: photo seen before, 2026-12-16, in another story"
+    ],
+    "photo_warning": true
+   },
+   "phys": null,
+   "flags": []
+  },
+  {
+   "id": "s24410",
+   "title": "You can get some of the best pastrami sandwiches in the world, in ENGLAND\n\nIn fact, Questlove\u2019s favorite sandwich on ear",
+   "buzz": 0.77,
+   "signals": {
+    "coverage": 0.0,
+    "social": 1.665,
+    "spread": 1,
+    "news_witnesses": 0,
+    "social_witnesses": 2,
+    "coordinated": 0,
+    "velocity": 0.707
+   },
+   "z": {
+    "social": 2.15,
+    "velocity": -0.21,
+    "coverage": -0.64,
+    "spread": -0.18
+   },
+   "first": "2026-12-26T16:47:14+00:00",
+   "outlets": [],
+   "links": [],
+   "place": null,
+   "place_z": null,
+   "voices": [
+    {
+     "handle": "gavinyamey.bsky.social",
+     "text": "You can get some of the best pastrami sandwiches in the world, in ENGLAND\n\nIn fact, Questlove\u2019s favorite sandwich on earth is the salt beef bagel from the Beigel Bake in London",
+     "url": "https://bsky.app/profile/gavinyamey.bsky.social/post/3n5lkspgtkc26",
+     "local": 0.2,
+     "photo": true
+    },
+    {
+     "handle": "xjmaw.bsky.social",
+     "text": "It's too bad the best bagels/beigels in London are literally 2 doors from each other",
+     "url": "https://bsky.app/profile/xjmaw.bsky.social/post/3n5lv6iyils27",
+     "local": 0.2,
+     "photo": true
+    },
+    {
+     "handle": "gregk.co.uk",
+     "text": "In that case let me reassure you the post was made in jest and (in London, at least) there are plenty places where you can get a decent Reuben, pastrami sandwich or salt beef bagel!",
+     "url": "https://bsky.app/profile/gregk.co.uk/post/3n5ltsmfms22z",
+     "local": 0.0,
+     "photo": false
+    }
+   ],
+   "p1": {
+    "checked": 0,
+    "conflicts": 0
+   },
+   "p2": {
+    "compared": 0,
+    "disagree": [],
+    "factchecks": []
+   },
+   "p3_mix": {},
+   "certainty": {
+    "label": "unconfirmed: no outlets, 3 independent social voices",
+    "level": "low",
+    "news_witnesses": 0,
+    "social_witnesses": 3,
+    "notes": [],
+    "photo_warning": false
+   },
+   "phys": null,
+   "flags": []
+  },
+  {
+   "id": "s24295",
+   "title": "Plan for air raid shelters in new London developments, mayor told London Assembly chair Andrew Boff told Sir Sadiq Khan ",
+   "buzz": 0.68,
+   "signals": {
+    "coverage": 0.0,
+    "social": 1.806,
+    "spread": 1,
+    "news_witnesses": 0,
+    "social_witnesses": 2,
+    "coordinated": 0,
+    "velocity": 0.0
+   },
+   "z": {
+    "social": 2.39,
+    "velocity": -1.19,
+    "coverage": -0.64,
+    "spread": -0.18
+   },
+   "first": "2026-12-26T15:20:12+00:00",
+   "outlets": [],
+   "links": [],
+   "place": null,
+   "place_z": null,
+   "voices": [
+    {
+     "handle": "london@pubeurope.com",
+     "text": "Plan for air raid shelters in new London developments, mayor told London Assembly chair Andrew Boff told Sir Sadiq Khan to factor in the risk of enemy strikes London\u2026 # London # Britain # UnitedKingdom # UK # GB # England # Headlines # News # Europe # EU # development # MayorofLo",
+     "url": "https://pubeurope.com/@london/117853874189427578",
+     "local": 0.5,
+     "photo": true
+    },
+    {
+     "handle": "london@pubeurope.com",
+     "text": "Plan for air raid shelters in new London developments, mayor told London Assembly chair Andrew Boff told Sir Sadiq Khan to factor in the risk of enemy strikes London\u2026 # London # UnitedKingdom # UK # GB # England # Headlines # News # Europe # EU # Britain # Development # GreatBrit",
+     "url": "https://pubeurope.com/@london/117854015619249794",
+     "local": 0.5,
+     "photo": true
+    },
+    {
+     "handle": "britain@pubeurope.com",
+     "text": "Plan for air raid shelters in new London developments, mayor told London Assembly chair Andrew Boff told Sir Sadiq Khan to factor in the risk of enemy strikes London\u2026 # EuropeSays # Britain # Europe # EU # London # development # MayorofLondon # Planningpermission # sadiqkhan http",
+     "url": "https://pubeurope.com/@britain/117853284749491043",
+     "local": 0.2,
+     "photo": true
+    },
+    {
+     "handle": "uk@pubeurope.com",
+     "text": "https://www. europesays.com/gbr/london/7279 0/ Plan for air raid shelters in new London developments, mayor told # development # London # MayorOfLondon # News # PlanningPermission # SadiqKhan",
+     "url": "https://pubeurope.com/@uk/117853767798042987",
+     "local": 0.2,
+     "photo": true
+    },
+    {
+     "handle": "uk@pubeurope.com",
+     "text": "https://www. europesays.com/uk/1396066/ Plan for air raid shelters in new London developments, mayor told # Britain # Development # England # GreatBritain # london # MayorOfLondon # PlanningPermission # SadiqKhan # UK # UnitedKingdom",
+     "url": "https://pubeurope.com/@uk/117853909284020104",
+     "local": 0.2,
+     "photo": true
+    }
+   ],
+   "p1": {
+    "checked": 0,
+    "conflicts": 0
+   },
+   "p2": {
+    "compared": 0,
+    "disagree": [],
+    "factchecks": []
+   },
+   "p3_mix": {},
+   "certainty": {
+    "label": "unconfirmed: no outlets, 2 independent social voices",
+    "level": "low",
+    "news_witnesses": 0,
+    "social_witnesses": 2,
+    "notes": [
+     "5 photos checked, nothing found (most images carry no credentials or EXIF)"
+    ],
+    "photo_warning": false
+   },
+   "phys": null,
+   "flags": []
+  },
+  {
+   "id": "s21515",
+   "title": "No 1. Again.\n\nFor the 15th year in a row, London has topped the Global Power City Index, ahead of Tokyo, New York and Pa",
+   "buzz": 0.63,
+   "signals": {
+    "coverage": 0.0,
+    "social": 1.481,
+    "spread": 1,
+    "news_witnesses": 0,
+    "social_witnesses": 2,
+    "coordinated": 0,
+    "velocity": 0.707
+   },
+   "z": {
+    "social": 1.85,
+    "velocity": -0.21,
+    "coverage": -0.64,
+    "spread": -0.18
+   },
+   "first": "2026-12-24T14:01:13+00:00",
+   "outlets": [],
+   "links": [],
+   "place": "Richmond upon Thames",
+   "place_z": -0.14,
+   "voices": [
+    {
+     "handle": "london.gov.uk",
+     "text": "No 1. Again.\n\nFor the 15th year in a row, London has topped the Global Power City Index, ahead of Tokyo, New York and Paris.\n\nThere's nowhere quite like our capital to live, work, visit and invest.",
+     "url": "https://bsky.app/profile/london.gov.uk/post/3n5galyvtws2g",
+     "local": 0.3,
+     "photo": false
+    },
+    {
+     "handle": "theonlyrosewood.bsky.social",
+     "text": "Dubai during the day is so pretty! Much better weather than London, I must say!! \u2600\ufe0f\ud83c\udde6\ud83c\uddea",
+     "url": "https://bsky.app/profile/theonlyrosewood.bsky.social/post/3n5icntcv522a",
+     "local": 0.2,
+     "photo": true
+    },
+    {
+     "handle": "bencanham.bsky.social",
+     "text": "I'm off to London tomorrow \nfor the day, which I'm really \nlooking forward to. We're also \nvisiting Kew Gardens to see \nthe Christmas lights, so there's \nanother lovely day ahead! \u2764\ufe0f",
+     "url": "https://bsky.app/profile/bencanham.bsky.social/post/3n5k2vopolk23",
+     "local": 0.1,
+     "photo": false
+    },
+    {
+     "handle": "yakhunt.net",
+     "text": "There's a London baker from the 17th century that would like a word.",
+     "url": "https://bsky.app/profile/yakhunt.net/post/3n5gerqn3pp2m",
+     "local": 0.0,
+     "photo": false
+    },
+    {
+     "handle": "world-info.bsky.social",
+     "text": "\ud83c\uddec\ud83c\udde7London:23:00 / 13.4\u2103\ud83c\udf25\ufe0f\n\ud83c\uddeb\ud83c\uddf7Paris:0:00 / 9.9\u2103\ud83c\udf25\ufe0f\n\ud83c\udde9\ud83c\uddeaBerlin:0:00 / 6.4\u2103\ud83c\udf25\ufe0f\n\ud83c\uddf7\ud83c\uddfaMoscow:2:00 / -1.1\u2103\ud83c\udf25\ufe0f\n\ud83c\udde6\ud83c\uddeaDubai:3:00 / 16.7\u2103\ud83c\udf19\n\ud83c\uddee\ud83c\uddf3Delhi:4:30 / 13.2\u2103\ud83c\udf2b\ufe0f\n\ud83c\udde8\ud83c\uddf3Shanghai:7:00 / 5.9\u2103\ud83c\udf27\ufe0f\n\ud83c\uddef\ud83c\uddf5Tokyo:8:00 / 6.2\u2103\ud83c\udf27\ufe0f\n\ud83c\udde6\ud83c\uddfaSydney:10:00 / 16.8\u2103\ud83c\udf26\ufe0f\n\ud83c\uddfa\ud83c\uddf8Honolulu:13:00 / 26.8\u2103\u2601\ufe0f\n\ud83c\uddfa\ud83c\uddf8LA:15:00 / 18.9\u2103\u2600\ufe0f\n\ud83c\uddfa\ud83c\uddf8NY:18:00 / 16.5\u2103\ud83c\udf2b\ufe0f\n",
+     "url": "https://bsky.app/profile/world-info.bsky.social/post/3n5h6qlarq42a",
+     "local": 0.0,
+     "photo": false
+    }
+   ],
+   "p1": {
+    "checked": 0,
+    "conflicts": 0
+   },
+   "p2": {
+    "compared": 0,
+    "disagree": [],
+    "factchecks": []
+   },
+   "p3_mix": {},
+   "certainty": {
+    "label": "unconfirmed: no outlets, 7 independent social voices",
+    "level": "low",
+    "news_witnesses": 0,
+    "social_witnesses": 7,
+    "notes": [
+     "2 photos checked, nothing found (most images carry no credentials or EXIF)"
+    ],
+    "photo_warning": false
+   },
+   "phys": null,
+   "flags": []
+  },
+  {
+   "id": "s21460",
+   "title": "Crowds swell for last-minute Christmas shopping",
+   "buzz": 0.58,
+   "signals": {
+    "coverage": 0.937,
+    "social": 0.0,
+    "spread": 3,
+    "news_witnesses": 1,
+    "social_witnesses": 0,
+    "coordinated": 0,
+    "velocity": 1.0
+   },
+   "z": {
+    "social": -0.61,
+    "velocity": 0.2,
+    "coverage": 1.23,
+    "spread": 3.82
+   },
+   "first": "2026-12-24T13:14:47+00:00",
+   "outlets": [
+    "Ealing Times",
+    "Evening Standard",
+    "Harrow Times",
+    "Your Local Guardian (south-west London)",
+    "andoveradvertiser.co.uk",
+    "aol.co.uk",
+    "basingstokegazette.co.uk",
+    "bicesteradvertiser.net",
+    "bordertelegraph.com",
+    "borehamwoodtimes.co.uk",
+    "bournemouthecho.co.uk",
+    "bracknellnews.co.uk",
+    "bridgwatermercury.co.uk",
+    "bridportnews.co.uk",
+    "bromsgroveadvertiser.co.uk",
+    "bucksfreepress.co.uk",
+    "burnhamandhighbridgeweeklynews.co.uk",
+    "burytimes.co.uk",
+    "cambstimes.co.uk",
+    "chardandilminsternews.co.uk",
+    "chelmsfordcitynews.co.uk",
+    "chesterstandard.co.uk",
+    "clydebankpost.co.uk",
+    "countypress.co.uk",
+    "countytimes.co.uk",
+    "cravenherald.co.uk",
+    "dailyecho.co.uk",
+    "darlingtonandstocktontimes.co.uk",
+    "dunmowbroadcast.co.uk",
+    "eadt.co.uk",
+    "eastlothiancourier.com",
+    "echo-news.co.uk",
+    "edp24.co.uk",
+    "elystandard.co.uk",
+    "eveshamjournal.co.uk",
+    "falmouthpacket.co.uk",
+    "freepressseries.co.uk",
+    "gazette-news.co.uk",
+    "gazetteandherald.co.uk",
+    "gazetteherald.co.uk",
+    "gazetteseries.co.uk",
+    "glasgowtimes.co.uk",
+    "greenocktelegraph.co.uk",
+    "guardian-series.co.uk",
+    "hackneygazette.co.uk",
+    "halesowennews.co.uk",
+    "halsteadgazette.co.uk",
+    "hampshirechronicle.co.uk",
+    "harwichandmanningtreestandard.co.uk",
+    "herefordtimes.com",
+    "hertsad.co.uk",
+    "hexham-courant.co.uk",
+    "hillingdontimes.co.uk",
+    "ilfordrecorder.co.uk",
+    "impartialreporter.com",
+    "irvinetimes.com",
+    "islingtongazette.co.uk",
+    "kentonline.co.uk",
+    "kidderminstershuttle.co.uk",
+    "kilburntimes.co.uk",
+    "lancashiretelegraph.co.uk",
+    "lbc.co.uk",
+    "leaderlive.co.uk",
+    "ledburyreporter.co.uk",
+    "ludlowadvertiser.co.uk",
+    "lynnnews.co.uk",
+    "maldonandburnhamstandard.co.uk",
+    "malverngazette.co.uk",
+    "messengernewspapers.co.uk",
+    "midweekherald.co.uk",
+    "newarkadvertiser.co.uk",
+    "newburytoday.co.uk",
+    "newsandstar.co.uk",
+    "northsomersettimes.co.uk",
+    "northwaleschronicle.co.uk",
+    "northwalespioneer.co.uk",
+    "northwichguardian.co.uk",
+    "nwemail.co.uk",
+    "penarthtimes.co.uk",
+    "politico.eu",
+    "readingchronicle.co.uk",
+    "redditchadvertiser.co.uk",
+    "rhyljournal.co.uk",
+    "richmondandtwickenhamtimes.co.uk",
+    "royston-crow.co.uk",
+    "runcornandwidnesworld.co.uk",
+    "rutland-times.co.uk",
+    "salisburyjournal.co.uk",
+    "somersetcountygazette.co.uk",
+    "sthelensstar.co.uk",
+    "stourbridgenews.co.uk",
+    "stratford-herald.com",
+    "stroudnewsandjournal.co.uk",
+    "surreycomet.co.uk",
+    "thecomet.net",
+    "thenorthernecho.co.uk",
+    "thetottenhamindependent.co.uk",
+    "thewestmorlandgazette.co.uk",
+    "thewestonmercury.co.uk",
+    "thurrockgazette.co.uk",
+    "times-series.co.uk",
+    "tivysideadvertiser.co.uk",
+    "watfordobserver.co.uk",
+    "wharfedaleobserver.co.uk",
+    "whtimes.co.uk",
+    "wiltshiretimes.co.uk",
+    "wimbledonguardian.co.uk",
+    "wirralglobe.co.uk",
+    "wisbechstandard.co.uk",
+    "worcesternews.co.uk",
+    "yorkpress.co.uk"
+   ],
+   "links": [
+    {
+     "outlet": "aol.co.uk",
+     "title": "London weather: Mild period set to continue after one of warmest Christmas Days on record",
+     "url": "https://www.aol.co.uk/articles/london-weather-mild-period-set-195305000.html"
+    },
+    {
+     "outlet": "Evening Standard",
+     "title": "London weather: Mild period set to continue after one of warmest Christmas Days on record",
+     "url": "https://www.standard.co.uk/news/london/weather-london-warmest-christmas-met-office-b1310292.html"
+    },
+    {
+     "outlet": "burytimes.co.uk",
+     "title": "Bury shoppers warned over fake Christmas closing down sales",
+     "url": "https://www.burytimes.co.uk/news/26839254.bury-shoppers-warned-fake-christmas-closing-sales/"
+    },
+    {
+     "outlet": "politico.eu",
+     "title": "The Christmas food and drink rituals of Westminster",
+     "url": "https://www.politico.eu/article/the-christmas-food-and-drink-rituals-of-westminster/"
+    },
+    {
+     "outlet": "bracknellnews.co.uk",
+     "title": "Crowds swell for last-minute Christmas shopping",
+     "url": "https://www.bracknellnews.co.uk/news/national/26847238.crowds-swell-last-minute-christmas-shopping/"
+    },
+    {
+     "outlet": "Harrow Times",
+     "title": "Crowds swell for last-minute Christmas shopping",
+     "url": "https://www.harrowtimes.co.uk/news/national/26847238.crowds-swell-last-minute-christmas-shopping/"
+    }
+   ],
+   "place": "Westminster",
+   "place_z": -1.24,
+   "voices": [
+    {
+     "handle": "london@pubeurope.com",
+     "text": "Crowds swell for last-minute Christmas shopping Mild weather and the added attraction that London\u2019s Oxford Street is traffic-free for the first time at Christmas\u2026 # London # UnitedKingdom # UK # GB # England # Headlines # News # Europe # EU # Britain # GreatBritain # london https",
+     "url": "https://pubeurope.com/@london/117842978033858546",
+     "local": 0.6,
+     "photo": true
+    },
+    {
+     "handle": "rognbrow.bsky.social",
+     "text": "A mild and overcast #ChristmasDay in #London with a maximum 15\u00b0C, which could make it the warmest Christmas on record. The sun rises at 8.05 and sets at 15:55. Happy Christmas to all #weather",
+     "url": "https://bsky.app/profile/rognbrow.bsky.social/post/3n5i3znkwyc22",
+     "local": 0.2,
+     "photo": true
+    },
+    {
+     "handle": "drkwildschut1984.bsky.social",
+     "text": "Exactly what I thought too. I had to remind myself of prevailing normative beauty standards as I ran the gauntlet of London Christmas shopping yesterday, so I didn\u2019t stare",
+     "url": "https://bsky.app/profile/drkwildschut1984.bsky.social/post/3n5g5yy24422y",
+     "local": 0.0,
+     "photo": false
+    }
+   ],
+   "p1": {
+    "checked": 0,
+    "conflicts": 0
+   },
+   "p2": {
+    "compared": 0,
+    "disagree": [],
+    "factchecks": []
+   },
+   "p3_mix": {
+    "unlabelled": 110,
+    "right": 1
+   },
+   "certainty": {
+    "label": "confirmed by 4 independent outlets",
+    "level": "high",
+    "news_witnesses": 4,
+    "social_witnesses": 3,
+    "notes": [
+     "107 copied or same-owner articles counted once"
+    ],
+    "photo_warning": false
+   },
+   "phys": null,
+   "flags": []
+  },
+  {
+   "id": "s22466",
+   "title": "Friday, December 25, 2026 - News Archive - The Auto Channel",
+   "buzz": 0.56,
+   "signals": {
+    "coverage": 0.0,
+    "social": 0.906,
+    "spread": 1,
+    "news_witnesses": 0,
+    "social_witnesses": 2,
+    "coordinated": 0,
+    "velocity": 2.0
+   },
+   "z": {
+    "social": 0.89,
+    "velocity": 1.59,
+    "coverage": -0.64,
+    "spread": -0.18
+   },
+   "first": "2026-12-25T05:30:58+00:00",
+   "outlets": [
+    "theautochannel.com"
+   ],
+   "links": [
+    {
+     "outlet": "theautochannel.com",
+     "title": "Friday, December 25, 2026 - News Archive - The Auto Channel",
+     "url": "https://www.theautochannel.com/news/archive/?year=2026&month=12&day=25"
+    }
+   ],
+   "place": "Lewisham",
+   "place_z": -0.54,
+   "voices": [
+    {
+     "handle": "london@pubeurope.com",
+     "text": "Lewisham Weather: Lewisham Christmas Day weather: Cloudy skies, 14\u00b0C high and under 5% rain chance Latest weather updates and forecast for Lewisham. Lewisham, December 25, 20\u2026 # London # Britain # UnitedKingdom # UK # GB # England # Headlines # News # Europe # EU # Lewisham #2026",
+     "url": "https://pubeurope.com/@london/117845656476442668",
+     "local": 0.9,
+     "photo": true
+    },
+    {
+     "handle": "london@pubeurope.com",
+     "text": "Lewisham Weather Today: Lewisham weather today: overcast skies, strong winds and a 7-day forecast Latest weather updates and forecast for Lewisham. Lewisham, December 26, 2026: Overcast\u2026 # London # Britain # UnitedKingdom # UK # GB # England # Headlines # News # Europe # EU # Lew",
+     "url": "https://pubeurope.com/@london/117851319497591904",
+     "local": 0.9,
+     "photo": true
+    },
+    {
+     "handle": "brockleybeat.bsky.social",
+     "text": "Forecast for Friday, 25 December:\n\n\ud83c\udf21\ufe0f High 14\u00b0C, low 12\u00b0C\n\u2601\ufe0f Overcast\n\u2614 0% chance of rain\n\ud83c\udf43 Wind up to 10 m.p.h.\n\n\ud83c\udf05 Sunrise 8:04 a.m.\n\ud83c\udf07 Sunset 3:55 p.m.\n\n#Brockley #Lewisham",
+     "url": "https://bsky.app/profile/brockleybeat.bsky.social/post/3n5hukjizc62m",
+     "local": 0.4,
+     "photo": false
+    },
+    {
+     "handle": "brockleybeat.bsky.social",
+     "text": "Forecast for Saturday, 26 December:\n\n\ud83c\udf21\ufe0f High 13\u00b0C, low 6\u00b0C\n\ud83c\udf27\ufe0f Light rain\n\u2614 100% chance of rain\n\ud83c\udf43 Wind up to 19 m.p.h.\n\n\ud83c\udf05 Sunrise 8:05 a.m.\n\ud83c\udf07 Sunset 3:56 p.m.\n\n#Brockley #Lewisham",
+     "url": "https://bsky.app/profile/brockleybeat.bsky.social/post/3n5kezu7swa2m",
+     "local": 0.4,
+     "photo": false
+    },
+    {
+     "handle": "appguardian.bsky.social",
+     "text": "Today in London: The clouds have booked the sky. Cloudy. High 14\u00b0C (57\u00b0F), low 12\u00b0C (53\u00b0F). Rain chance 33%.\n\n#London #WeatherForecast\n\nGet Weather Guardian: https://play.google.com/store/apps/details?id=uk.co.bitwiseapps.weather_guardian",
+     "url": "https://bsky.app/profile/appguardian.bsky.social/post/3n5iaac4l2223",
+     "local": 0.2,
+     "photo": true
+    }
+   ],
+   "p1": {
+    "checked": 0,
+    "conflicts": 0
+   },
+   "p2": {
+    "compared": 0,
+    "disagree": [],
+    "factchecks": []
+   },
+   "p3_mix": {
+    "unlabelled": 1
+   },
+   "certainty": {
+    "label": "unconfirmed: 1 independent outlet",
+    "level": "low",
+    "news_witnesses": 1,
+    "social_witnesses": 5,
+    "notes": [
+     "photo warning: photo seen before, 2026-12-14, in another story"
+    ],
+    "photo_warning": true
+   },
+   "phys": null,
+   "flags": []
+  },
+  {
+   "id": "s21553",
+   "title": "CAR issues Flood Warning valid at Dec 26, 6:24 AM EST for Penobscot River at West Enfield [ME] till Dec 26, 7:00 PM EST ",
+   "buzz": 0.47,
+   "signals": {
+    "coverage": 0.0,
+    "social": 1.526,
+    "spread": 1,
+    "news_witnesses": 0,
+    "social_witnesses": 1,
+    "coordinated": 0,
+    "velocity": 0.0
+   },
+   "z": {
+    "social": 1.92,
+    "velocity": -1.19,
+    "coverage": -0.64,
+    "spread": -0.18
+   },
+   "first": "2026-12-24T14:35:53+00:00",
+   "outlets": [],
+   "links": [],
+   "place": "Enfield",
+   "place_z": -0.46,
+   "voices": [
+    {
+     "handle": "car.weather.im",
+     "text": "CAR issues Flood Warning valid at Dec 26, 6:24 AM EST for Penobscot River at West Enfield [ME] till Dec 26, 7:00 PM EST Link",
+     "url": "https://bsky.app/profile/car.weather.im/post/3n5k3dcxnb527",
+     "local": 0.6,
+     "photo": true
+    },
+    {
+     "handle": "car.weather.im",
+     "text": "CAR extends time of Flood Warning for Penobscot River at West Enfield [ME] till Dec 26, 7:00 PM EST Link",
+     "url": "https://bsky.app/profile/car.weather.im/post/3n5ku7slx2t2j",
+     "local": 0.6,
+     "photo": true
+    },
+    {
+     "handle": "car.weather.im",
+     "text": "CAR extends time of Flood Warning for Penobscot River at West Enfield [ME] till Dec 27, 2:00 AM EST Link",
+     "url": "https://bsky.app/profile/car.weather.im/post/3n5ltkmqnct25",
+     "local": 0.6,
+     "photo": true
+    },
+    {
+     "handle": "okx.weather.im",
+     "text": "OKX issues Flood Advisory for Fairfield, Middlesex, New Haven, New London [CT] and Bergen, Essex, Hudson, Passaic, Union [NJ] and Orange, Putnam, Richmond, Rockland, Westchester [NY] till Dec 25, 4:45 PM EST Link",
+     "url": "https://bsky.app/profile/okx.weather.im/post/3n5iwrywchr2t",
+     "local": 0.5,
+     "photo": true
+    },
+    {
+     "handle": "okx.weather.im",
+     "text": "OKX extends time of Flood Advisory for Fairfield, Middlesex, New Haven, New London [CT] and Bergen, Essex, Hudson, Passaic, Union [NJ] and Orange, Putnam, Richmond, Rockland, Westchester [NY] till Dec 25, 6:45 PM EST Link",
+     "url": "https://bsky.app/profile/okx.weather.im/post/3n5jk2kz7qx24",
+     "local": 0.5,
+     "photo": true
+    }
+   ],
+   "p1": {
+    "checked": 0,
+    "conflicts": 0
+   },
+   "p2": {
+    "compared": 0,
+    "disagree": [],
+    "factchecks": []
+   },
+   "p3_mix": {},
+   "certainty": {
+    "label": "unconfirmed: no outlets, 5 independent social voices",
+    "level": "low",
+    "news_witnesses": 0,
+    "social_witnesses": 5,
+    "notes": [
+     "19 photos checked, nothing found (most images carry no credentials or EXIF)"
+    ],
+    "photo_warning": false
+   },
+   "phys": {
+    "category": "flood",
+    "status": "matched",
+    "evidence": "Environment Agency: Flood alert: Coast from Dartford to Allhallows"
+   },
+   "flags": []
+  },
+  {
+   "id": "s22619",
+   "title": "From \u00a315,000 Fashion Awards tickets to overseas trips: Sadiq Khan\u2019s \u00a342,000 in gifts and hospitality revealed The Mayor ",
+   "buzz": 0.4,
+   "signals": {
+    "coverage": 0.0,
+    "social": 1.062,
+    "spread": 1,
+    "news_witnesses": 0,
+    "social_witnesses": 1,
+    "coordinated": 0,
+    "velocity": 1.0
+   },
+   "z": {
+    "social": 1.15,
+    "velocity": 0.2,
+    "coverage": -0.64,
+    "spread": -0.18
+   },
+   "first": "2026-12-25T09:25:28+00:00",
+   "outlets": [],
+   "links": [],
+   "place": null,
+   "place_z": null,
+   "voices": [
+    {
+     "handle": "london@pubeurope.com",
+     "text": "From \u00a315,000 Fashion Awards tickets to overseas trips: Sadiq Khan\u2019s \u00a342,000 in gifts and hospitality revealed The Mayor of London received nearly \u00a342,000 in gifts and hospitality in 2026, it can be revealed. Lord\u2026 # London # Britain # UnitedKingdom # UK # GB # England # Headlines",
+     "url": "https://pubeurope.com/@london/117854424606084392",
+     "local": 0.5,
+     "photo": true
+    },
+    {
+     "handle": "paulusthewoodgnome.bsky.social",
+     "text": "Another despicable lie attacking Sadiq Khan in the Telegraph.\n\nOh.\n\nIt's a Christmas Miracle!! \ud83e\uddd1\u200d\ud83c\udf84\n\n'Spending in the West End has surged since the Mayor closed Oxford St to traffic, delivering an Xmas boost worth \u00a3300m, according to data compiled for The Telegraph.'\nwww.telegraph",
+     "url": "https://bsky.app/profile/paulusthewoodgnome.bsky.social/post/3n5ibntlo7k2i",
+     "local": 0.2,
+     "photo": true
+    },
+    {
+     "handle": "britain@pubeurope.com",
+     "text": "Sadiq Khan launches pro-London campaign to challenge Trump\u2019s disinformation | London Sadiq Khan will spend \u00a37m to challenge disinformation about London promoted by Donald Trump, including the claim that\u2026 # EuropeSays # Britain # Europe # EU # London https://www. europesays.com/br",
+     "url": "https://pubeurope.com/@britain/117851947799620382",
+     "local": 0.2,
+     "photo": true
+    },
+    {
+     "handle": "redballoonsue.bsky.social",
+     "text": "Oh, and thank you for all the lovely photos throughout the year.  It's a good way of seeing what goes on in London without having to go there.",
+     "url": "https://bsky.app/profile/redballoonsue.bsky.social/post/3n5iu5am52k2a",
+     "local": 0.0,
+     "photo": false
+    },
+    {
+     "handle": "clemfandango66.bsky.social",
+     "text": "How did Jennifer Accuri end up with \u00a3200,000 of taxpayer money when you were London Mayor?",
+     "url": "https://bsky.app/profile/clemfandango66.bsky.social/post/3n5iyejarbs2n",
+     "local": 0.0,
+     "photo": false
+    }
+   ],
+   "p1": {
+    "checked": 0,
+    "conflicts": 0
+   },
+   "p2": {
+    "compared": 0,
+    "disagree": [],
+    "factchecks": []
+   },
+   "p3_mix": {},
+   "certainty": {
+    "label": "unconfirmed: no outlets, 6 independent social voices",
+    "level": "low",
+    "news_witnesses": 0,
+    "social_witnesses": 6,
+    "notes": [],
+    "photo_warning": false
+   },
+   "phys": null,
+   "flags": []
+  },
+  {
+   "id": "s21779",
+   "title": "This Day in Rock History: December 26",
+   "buzz": 0.39,
+   "signals": {
+    "coverage": 0.0,
+    "social": 1.041,
+    "spread": 1,
+    "news_witnesses": 0,
+    "social_witnesses": 1,
+    "coordinated": 0,
+    "velocity": 1.0
+   },
+   "z": {
+    "social": 1.12,
+    "velocity": 0.2,
+    "coverage": -0.64,
+    "spread": -0.18
+   },
+   "first": "2026-12-24T17:28:31+00:00",
+   "outlets": [
+    "963kklz.com",
+    "ilovebobfm.com",
+    "k1047.com",
+    "wjrz.com",
+    "wmtram.com"
+   ],
+   "links": [
+    {
+     "outlet": "963kklz.com",
+     "title": "This Day in Rock History: December 26",
+     "url": "https://963kklz.com/2026/12/26/this-day-in-rock-history-december-26-2/"
+    },
+    {
+     "outlet": "wmtram.com",
+     "title": "This Day in Rock History: December 26",
+     "url": "https://wmtram.com/2026/12/26/this-day-in-rock-history-december-26/"
+    },
+    {
+     "outlet": "ilovebobfm.com",
+     "title": "This Day in Rock History: December 26",
+     "url": "https://ilovebobfm.com/2026/12/26/this-day-in-rock-history-december-26-2/"
+    },
+    {
+     "outlet": "wjrz.com",
+     "title": "This Day in Rock History: December 26",
+     "url": "https://wjrz.com/2026/12/26/this-day-in-rock-history-december-26-2/"
+    },
+    {
+     "outlet": "k1047.com",
+     "title": "This Day in Rock History: December 26",
+     "url": "https://k1047.com/2026/12/26/this-day-in-rock-history-december-26-2/"
+    }
+   ],
+   "place": "Westminster",
+   "place_z": -1.24,
+   "voices": [
+    {
+     "handle": "atticusfinch-105.bsky.social",
+     "text": "25 December 1066 \n\nWilliam the Conqueror, Duke of Normandy is crowned king of England, at Westminster Abbey, London.\n\n#History #HistoryMatters",
+     "url": "https://bsky.app/profile/atticusfinch-105.bsky.social/post/3n5gm6p3h4s2y",
+     "local": 0.6,
+     "photo": true
+    },
+    {
+     "handle": "akerix-en.bsky.social",
+     "text": "William the Conqueror, Duke of Normandy is crowned king of England, at Westminster Abbey, London.\n\nOn Christma\u2026\n\n#Akerix #AI #WilliamTheConqueror #WilliamI\nhttps://akerix.com/on-this-day/12-25-couronnement-du-normand-guillaume-le-conquerant-et-de-son-epouse-mathilde-de-fla-1066\n\ud83d\udcf7",
+     "url": "https://bsky.app/profile/akerix-en.bsky.social/post/3n5h3li6f5l2k",
+     "local": 0.6,
+     "photo": true
+    },
+    {
+     "handle": "northages.bsky.social",
+     "text": "William, duke of Normandy, was crowned king of the English by Ealdred, archbishop of York, at Westminster Abbey, London, #OTD in 1066. William re-enacted some of the pomp of the event three years later to the day in York, but without the now deceased Ealdred.\u00a0\ud83d\udcf8York Museums Trust",
+     "url": "https://bsky.app/profile/northages.bsky.social/post/3n5i6o5kyh227",
+     "local": 0.6,
+     "photo": true
+    },
+    {
+     "handle": "sempaiscuba.bsky.social",
+     "text": "25 December 1066:  Guillaume le B\u00e2tard( later known as William the Conqueror) was crowned King William I of #England, at Westminster Abbey, London.  #History",
+     "url": "https://bsky.app/profile/sempaiscuba.bsky.social/post/3n5idfzihzc27",
+     "local": 0.6,
+     "photo": true
+    },
+    {
+     "handle": "historyachannel.bsky.social",
+     "text": "#onthisday in 1066, William the Conqueror was crowned King of England at Westminster Abbey. This pivotal moment fundamentally reshaped English law, language, and culture forever. #HistoryOfPolitics",
+     "url": "https://bsky.app/profile/historyachannel.bsky.social/post/3n5iufqax272d",
+     "local": 0.6,
+     "photo": true
+    }
+   ],
+   "p1": {
+    "checked": 0,
+    "conflicts": 0
+   },
+   "p2": {
+    "compared": 0,
+    "disagree": [],
+    "factchecks": []
+   },
+   "p3_mix": {
+    "unlabelled": 5
+   },
+   "certainty": {
+    "label": "unconfirmed: 1 independent outlet",
+    "level": "low",
+    "news_witnesses": 1,
+    "social_witnesses": 8,
+    "notes": [
+     "4 copied or same-owner articles counted once",
+     "10 photos checked, nothing found (most images carry no credentials or EXIF)"
+    ],
+    "photo_warning": false
+   },
+   "phys": null,
+   "flags": []
+  },
+  {
+   "id": "s22625",
+   "title": "Ebbsfleet United vs Dagenham & Redbridge: National League N / S stats & head-to-head 1Truro City21135345202544 W Result ",
+   "buzz": 0.36,
+   "signals": {
+    "coverage": 0.0,
+    "social": 1.381,
+    "spread": 1,
+    "news_witnesses": 0,
+    "social_witnesses": 1,
+    "coordinated": 0,
+    "velocity": -1.0
+   },
+   "z": {
+    "social": 1.68,
+    "velocity": -2.58,
+    "coverage": -0.64,
+    "spread": -0.18
+   },
+   "first": "2026-12-25T09:30:07+00:00",
+   "outlets": [],
+   "links": [],
+   "place": "Redbridge",
+   "place_z": 0.55,
+   "voices": [
+    {
+     "handle": "london@pubeurope.com",
+     "text": "Ebbsfleet United vs Dagenham & Redbridge: National League N / S stats & head-to-head 1Truro City21135345202544 W Result Win L Result Loss D Result Draw W Result Win W Result Win W\u2026 # London # Britain # UnitedKingdom # UK # GB # England # Headlines # News # Europe # EU # Redbridge",
+     "url": "https://pubeurope.com/@london/117846245893080880",
+     "local": 0.8,
+     "photo": true
+    },
+    {
+     "handle": "london@pubeurope.com",
+     "text": "Luton Town v Bromley: League One stats & head-to-head 1Huddersfield Town19125237181941 D Result Draw L Result Loss W Result Win W Result Win W Result Win W\u2026 # London # Britain # UnitedKingdom # UK # GB # England # Headlines # News # Europe # EU # Bromley https://www. europesays.c",
+     "url": "https://pubeurope.com/@london/117846246185928073",
+     "local": 0.8,
+     "photo": true
+    },
+    {
+     "handle": "london@pubeurope.com",
+     "text": "Barnet v Colchester United: League Two stats & head-to-head 1Barnet19107236221437 W Result Win D Result Draw L Result Loss W Result Win W Result Win D Result\u2026 # London # Britain # UnitedKingdom # UK # GB # England # Headlines # News # Europe # EU # Barnet https://www. europesays.",
+     "url": "https://pubeurope.com/@london/117848447750536047",
+     "local": 0.8,
+     "photo": true
+    },
+    {
+     "handle": "london@pubeurope.com",
+     "text": "Ebbsfleet United vs Dagenham & Redbridge: National League N / S stats & head-to-head 1Ebbsfleet United23157154173746 D Result Draw W Result Win W Result Win W Result Win W Result Win W\u2026 # London # Britain # UnitedKingdom # UK # GB # England # Headlines # News # Europe # EU # Redb",
+     "url": "https://pubeurope.com/@london/117854385592218339",
+     "local": 0.8,
+     "photo": true
+    },
+    {
+     "handle": "london@pubeurope.com",
+     "text": "Ebbsfleet United 2 Dagenham & Redbridge 1 match report: Daniel Ogunleye and Ronny Nelson score in National League South win as keeper Will Buse gets a red-card reprieve and saves a penalty Ebbsfleet came from behind to reclaim top spot in National League South on Boxing Day. The ",
+     "url": "https://pubeurope.com/@london/117854542510625905",
+     "local": 0.8,
+     "photo": true
+    }
+   ],
+   "p1": {
+    "checked": 0,
+    "conflicts": 0
+   },
+   "p2": {
+    "compared": 0,
+    "disagree": [],
+    "factchecks": []
+   },
+   "p3_mix": {},
+   "certainty": {
+    "label": "unconfirmed: no outlets, 6 independent social voices",
+    "level": "low",
+    "news_witnesses": 0,
+    "social_witnesses": 6,
+    "notes": [
+     "photo warning: photo seen before, 2026-12-20, in another story"
+    ],
+    "photo_warning": true
+   },
+   "phys": null,
+   "flags": []
+  },
+  {
+   "id": "s21245",
+   "title": "\ud83d\udcbf The Guns Of Brixton\n\ud83c\udfb5 The Clash\n\nOn air now, online and on DAB in East London and Essex (presenters wanted). If you li",
+   "buzz": 0.34,
+   "signals": {
+    "coverage": 0.0,
+    "social": 1.088,
+    "spread": 1,
+    "news_witnesses": 0,
+    "social_witnesses": 2,
+    "coordinated": 0,
+    "velocity": 0.707
+   },
+   "z": {
+    "social": 1.2,
+    "velocity": -0.21,
+    "coverage": -0.64,
+    "spread": -0.18
+   },
+   "first": "2026-12-24T10:51:43+00:00",
+   "outlets": [],
+   "links": [],
+   "place": "Lambeth",
+   "place_z": -0.54,
+   "voices": [
+    {
+     "handle": "nowonfuzzy.bsky.social",
+     "text": "\ud83d\udcbf The Guns Of Brixton\n\ud83c\udfb5 The Clash\n\nOn air now, online and on DAB in East London and Essex (presenters wanted). If you like this kind of music then follow @fuzzyradio.co.uk\n\n#NowPlaying #FuzzyRadio\nfuzzyradio.co.uk/listen-live/",
+     "url": "https://bsky.app/profile/nowonfuzzy.bsky.social/post/3n5fvz6rqfe2a",
+     "local": 0.6,
+     "photo": true
+    },
+    {
+     "handle": "nowonfuzzy.bsky.social",
+     "text": "\ud83d\udcbf Chelsea Dagger\n\ud83c\udfb5 The Fratellis\n\nOn air now, online and on DAB in East London and Essex (presenters wanted). If you like this kind of music then follow @fuzzyradio.co.uk\n\n#NowPlaying #FuzzyRadio\nfuzzyradio.co.uk/listen-live/",
+     "url": "https://bsky.app/profile/nowonfuzzy.bsky.social/post/3n5ias2zdbt2t",
+     "local": 0.5,
+     "photo": true
+    },
+    {
+     "handle": "theechomeridian.bsky.social",
+     "text": "The Guns of Brixton is such a perfect British connection pick. That bassline never gets old.",
+     "url": "https://bsky.app/profile/theechomeridian.bsky.social/post/3n5gdta3bas2o",
+     "local": 0.4,
+     "photo": false
+    },
+    {
+     "handle": "nowonfuzzy.bsky.social",
+     "text": "\ud83d\udcbf Terry\n\ud83c\udfb5 The Hot Puppies\n\nOn air now, online and on DAB in East London and Essex (presenters wanted). If you like this kind of music then follow @fuzzyradio.co.uk\n\n#NowPlaying #FuzzyRadio\nfuzzyradio.co.uk/listen-live/",
+     "url": "https://bsky.app/profile/nowonfuzzy.bsky.social/post/3n5fzkw2fry2y",
+     "local": 0.2,
+     "photo": true
+    },
+    {
+     "handle": "nowonfuzzy.bsky.social",
+     "text": "\ud83d\udcbf Duel\n\ud83c\udfb5 Propaganda\n\nOn air now, online and on DAB in East London and Essex (presenters wanted). If you like this kind of music then follow @fuzzyradio.co.uk\n\n#NowPlaying #FuzzyRadio\nfuzzyradio.co.uk/listen-live/",
+     "url": "https://bsky.app/profile/nowonfuzzy.bsky.social/post/3n5gutglkug22",
+     "local": 0.2,
+     "photo": true
+    }
+   ],
+   "p1": {
+    "checked": 0,
+    "conflicts": 0
+   },
+   "p2": {
+    "compared": 0,
+    "disagree": [],
+    "factchecks": []
+   },
+   "p3_mix": {},
+   "certainty": {
+    "label": "unconfirmed: no outlets, 4 independent social voices",
+    "level": "low",
+    "news_witnesses": 0,
+    "social_witnesses": 4,
+    "notes": [
+     "photo warning: photo seen before, 2026-12-14, in another story"
+    ],
+    "photo_warning": true
+   },
+   "phys": null,
+   "flags": []
+  },
+  {
+   "id": "s23887",
+   "title": "Christmas Eve shenanigans with my partner.",
+   "buzz": 0.34,
+   "signals": {
+    "coverage": 0.0,
+    "social": 0.971,
+    "spread": 1,
+    "news_witnesses": 0,
+    "social_witnesses": 1,
+    "coordinated": 0,
+    "velocity": 1.0
+   },
+   "z": {
+    "social": 1.0,
+    "velocity": 0.2,
+    "coverage": -0.64,
+    "spread": -0.18
+   },
+   "first": "2026-12-26T09:49:36+00:00",
+   "outlets": [],
+   "links": [],
+   "place": null,
+   "place_z": null,
+   "voices": [
+    {
+     "handle": "allpunandgames.bsky.social",
+     "text": "Christmas Eve shenanigans with my partner.",
+     "url": "https://bsky.app/profile/allpunandgames.bsky.social/post/3n5ly3kkc6c2g",
+     "local": 0.2,
+     "photo": true
+    },
+    {
+     "handle": "blksheepcontrarian.bsky.social",
+     "text": "War, oil at $126, tariffs that kept dying, and London still ended Christmas Eve up 10%. The stock market's whole 2026, in 7 animated minutes. youtu.be/FBosfhHnHfQ Education only, not financial advice. I don't hold any shares or bitcoin.",
+     "url": "https://bsky.app/profile/blksheepcontrarian.bsky.social/post/3n5kthvydec2c",
+     "local": 0.0,
+     "photo": false
+    },
+    {
+     "handle": "blksheepcontrarian.bsky.social",
+     "text": "War. Oil at $126 a barrel. And by Christmas Eve, London's market was up 10%. How? youtube.com/shorts/kAL6h... Education only, not financial advice. I don't hold any shares or bitcoin.",
+     "url": "https://bsky.app/profile/blksheepcontrarian.bsky.social/post/3n5ktjd2tjc2c",
+     "local": 0.0,
+     "photo": false
+    },
+    {
+     "handle": "exchange-alley.0qtr.com",
+     "text": "London's Christmas Eve rally rests on a truce and a bid",
+     "url": "https://bsky.app/profile/exchange-alley.0qtr.com/post/3n5kx4mxgzl22",
+     "local": 0.0,
+     "photo": false
+    }
+   ],
+   "p1": {
+    "checked": 0,
+    "conflicts": 0
+   },
+   "p2": {
+    "compared": 0,
+    "disagree": [],
+    "factchecks": []
+   },
+   "p3_mix": {},
+   "certainty": {
+    "label": "unconfirmed: no outlets, 3 independent social voices",
+    "level": "low",
+    "news_witnesses": 0,
+    "social_witnesses": 3,
+    "notes": [],
+    "photo_warning": false
+   },
+   "phys": null,
+   "flags": []
+  },
+  {
+   "id": "s23985",
+   "title": "Boxing Day sales off to 'steady start' as spending expected to fall this year",
+   "buzz": 0.34,
+   "signals": {
+    "coverage": 0.93,
+    "social": 0.18,
+    "spread": 2,
+    "news_witnesses": 1,
+    "social_witnesses": 1,
+    "coordinated": 0,
+    "velocity": 0.707
+   },
+   "z": {
+    "social": -0.31,
+    "velocity": -0.21,
+    "coverage": 1.22,
+    "spread": 1.82
+   },
+   "first": "2026-12-26T11:08:48+00:00",
+   "outlets": [
+    "Daily Mirror",
+    "Your Local Guardian (south-west London)",
+    "asianimage.co.uk",
+    "barryanddistrictnews.co.uk",
+    "basingstokegazette.co.uk",
+    "bicesteradvertiser.net",
+    "braintreeandwithamtimes.co.uk",
+    "burytimes.co.uk",
+    "chelmsfordcitynews.co.uk",
+    "cravenherald.co.uk",
+    "denbighshirefreepress.co.uk",
+    "dunfermlinepress.com",
+    "eastlondonadvertiser.co.uk",
+    "echo-news.co.uk",
+    "enfieldindependent.co.uk",
+    "eveningnews24.co.uk",
+    "falmouthpacket.co.uk",
+    "gazetteandherald.co.uk",
+    "gazetteherald.co.uk",
+    "gazetteseries.co.uk",
+    "glasgowtimes.co.uk",
+    "hackneygazette.co.uk",
+    "halesowennews.co.uk",
+    "hampshirechronicle.co.uk",
+    "harwichandmanningtreestandard.co.uk",
+    "heraldseries.co.uk",
+    "hexham-courant.co.uk",
+    "keighleynews.co.uk",
+    "kidderminstershuttle.co.uk",
+    "kilburntimes.co.uk",
+    "lancashiretelegraph.co.uk",
+    "lbc.co.uk",
+    "leaderlive.co.uk",
+    "leighjournal.co.uk",
+    "london-now.co.uk",
+    "maldonandburnhamstandard.co.uk",
+    "newhamrecorder.co.uk",
+    "newsandstar.co.uk",
+    "newsshopper.co.uk",
+    "nwemail.co.uk",
+    "redditchadvertiser.co.uk",
+    "runcornandwidnesworld.co.uk",
+    "sloughobserver.co.uk",
+    "southwalesargus.co.uk",
+    "stroudnewsandjournal.co.uk",
+    "surreycomet.co.uk",
+    "thenorthernecho.co.uk",
+    "thetottenhamindependent.co.uk",
+    "thewestmorlandgazette.co.uk",
+    "thisisoxfordshire.co.uk",
+    "thisiswiltshire.co.uk",
+    "tivysideadvertiser.co.uk",
+    "warringtonguardian.co.uk",
+    "watfordobserver.co.uk",
+    "westerntelegraph.co.uk",
+    "wharfedaleobserver.co.uk",
+    "wiltsglosstandard.co.uk",
+    "wirralglobe.co.uk",
+    "worcesternews.co.uk"
+   ],
+   "links": [
+    {
+     "outlet": "eveningnews24.co.uk",
+     "title": "Boxing Day sales dampened by heavy rain as high street footfall drops",
+     "url": "https://www.eveningnews24.co.uk/news/national/26848209.boxing-day-sales-dampened-heavy-rain-high-street-footfall-drops/"
+    },
+    {
+     "outlet": "barryanddistrictnews.co.uk",
+     "title": "Boxing Day sales dampened by heavy rain as high street footfall drops",
+     "url": "https://www.barryanddistrictnews.co.uk/news/national/26848209.boxing-day-sales-dampened-heavy-rain-high-street-footfall-drops/"
+    },
+    {
+     "outlet": "sloughobserver.co.uk",
+     "title": "Boxing Day sales dampened by heavy rain as high street footfall drops",
+     "url": "https://www.sloughobserver.co.uk/news/national/26848209.boxing-day-sales-dampened-heavy-rain-high-street-footfall-drops/"
+    },
+    {
+     "outlet": "eastlondonadvertiser.co.uk",
+     "title": "Boxing Day sales dampened by heavy rain as high street footfall drops",
+     "url": "https://www.eastlondonadvertiser.co.uk/news/national/26848209.boxing-day-sales-dampened-heavy-rain-high-street-footfall-drops/"
+    },
+    {
+     "outlet": "heraldseries.co.uk",
+     "title": "Boxing Day sales dampened by heavy rain as high street footfall drops",
+     "url": "https://www.heraldseries.co.uk/news/national/26848209.boxing-day-sales-dampened-heavy-rain-high-street-footfall-drops/"
+    },
+    {
+     "outlet": "denbighshirefreepress.co.uk",
+     "title": "Boxing Day sales dampened by heavy rain as high street footfall drops",
+     "url": "https://www.denbighshirefreepress.co.uk/news/national/26848209.boxing-day-sales-dampened-heavy-rain-high-street-footfall-drops/"
+    }
+   ],
+   "place": "Croydon",
+   "place_z": -0.77,
+   "voices": [
+    {
+     "handle": "britianjurnal.bsky.social",
+     "text": "Croydon and UK high street footfall drops in Boxing Day sales \u2014 Croydon",
+     "url": "https://bsky.app/profile/britianjurnal.bsky.social/post/3n5lrodeowo2p",
+     "local": 0.4,
+     "photo": false
+    },
+    {
+     "handle": "stevegriffin.bsky.social",
+     "text": "Boxing Day sale! \ud83d\udc7b\n\nThe Woman in the Widow\u2019s Lace is just 99p / 99c on Kindle today!\n\nWhen Alice Deaton joins a touring psychic show in London, she\u2019s drawn into a dark mystery involving a vengeful spirit \u2014 the woman in the widow\u2019s lace.\n\nLink in bio.\n\n#ghoststories",
+     "url": "https://bsky.app/profile/stevegriffin.bsky.social/post/3n5kxvk6pzc2x",
+     "local": 0.2,
+     "photo": true
+    }
+   ],
+   "p1": {
+    "checked": 0,
+    "conflicts": 0
+   },
+   "p2": {
+    "compared": 0,
+    "disagree": [],
+    "factchecks": []
+   },
+   "p3_mix": {
+    "left": 1,
+    "unlabelled": 58
+   },
+   "certainty": {
+    "label": "unconfirmed: 1 independent outlet",
+    "level": "low",
+    "news_witnesses": 1,
+    "social_witnesses": 2,
+    "notes": [
+     "59 copied or same-owner articles counted once"
+    ],
+    "photo_warning": false
+   },
+   "phys": null,
+   "flags": []
+  },
+  {
+   "id": "s24502",
+   "title": "Full list of UK store closures in 2027 including M&S and HMV",
+   "buzz": 0.32,
+   "signals": {
+    "coverage": 0.93,
+    "social": 0.0,
+    "spread": 1,
+    "news_witnesses": 1,
+    "social_witnesses": 0,
+    "coordinated": 0,
+    "velocity": 1.0
+   },
+   "z": {
+    "social": -0.61,
+    "velocity": 0.2,
+    "coverage": 1.22,
+    "spread": -0.18
+   },
+   "first": "2026-12-26T18:00:00+00:00",
+   "outlets": [
+    "Ealing Times",
+    "Your Local Guardian (south-west London)",
+    "braintreeandwithamtimes.co.uk",
+    "burytimes.co.uk",
+    "chelmsfordcitynews.co.uk",
+    "cravenherald.co.uk",
+    "falmouthpacket.co.uk",
+    "halsteadgazette.co.uk",
+    "harwichandmanningtreestandard.co.uk",
+    "heraldscotland.com",
+    "heraldseries.co.uk",
+    "lancashiretelegraph.co.uk",
+    "maldonandburnhamstandard.co.uk",
+    "somersetcountygazette.co.uk",
+    "thewestmorlandgazette.co.uk",
+    "wharfedaleobserver.co.uk",
+    "wirralglobe.co.uk"
+   ],
+   "links": [
+    {
+     "outlet": "heraldseries.co.uk",
+     "title": "Full list of UK store closures in 2027 including M&S and HMV",
+     "url": "https://www.heraldseries.co.uk/news/national/uk-today/26848063.full-list-uk-store-closures-2027-including-m-s-hmv/"
+    },
+    {
+     "outlet": "braintreeandwithamtimes.co.uk",
+     "title": "Full list of UK store closures in 2027 including M&S and HMV | Braintree and Witham Times",
+     "url": "https://www.braintreeandwithamtimes.co.uk/news/national/uk-today/26848063.full-list-uk-store-closures-2027-including-m-s-hmv/"
+    },
+    {
+     "outlet": "wharfedaleobserver.co.uk",
+     "title": "Full list of UK store closures in 2027 including M&S and HMV",
+     "url": "https://www.wharfedaleobserver.co.uk/news/national/uk-today/26848063.full-list-uk-store-closures-2027-including-m-s-hmv/"
+    },
+    {
+     "outlet": "harwichandmanningtreestandard.co.uk",
+     "title": "Full list of UK store closures in 2027 including M&S and HMV | Harwich and Manningtree Standard",
+     "url": "https://www.harwichandmanningtreestandard.co.uk/news/national/uk-today/26848063.full-list-uk-store-closures-2027-including-m-s-hmv/"
+    },
+    {
+     "outlet": "wirralglobe.co.uk",
+     "title": "Full list of UK store closures in 2027 including M&S and HMV",
+     "url": "https://www.wirralglobe.co.uk/news/national/uk-today/26848063.full-list-uk-store-closures-2027-including-m-s-hmv/"
+    },
+    {
+     "outlet": "maldonandburnhamstandard.co.uk",
+     "title": "Full list of UK store closures in 2027 including M&S and HMV | Maldon and Burnham Standard",
+     "url": "https://www.maldonandburnhamstandard.co.uk/news/national/uk-today/26848063.full-list-uk-store-closures-2027-including-m-s-hmv/"
+    }
+   ],
+   "place": "Kingston upon Thames",
+   "place_z": 0.68,
+   "voices": [],
+   "p1": {
+    "checked": 0,
+    "conflicts": 0
+   },
+   "p2": {
+    "compared": 0,
+    "disagree": [],
+    "factchecks": []
+   },
+   "p3_mix": {
+    "unlabelled": 17
+   },
+   "certainty": {
+    "label": "unconfirmed: 1 independent outlet",
+    "level": "low",
+    "news_witnesses": 1,
+    "social_witnesses": 0,
+    "notes": [
+     "16 copied or same-owner articles counted once"
+    ],
+    "photo_warning": false
+   },
+   "phys": null,
+   "flags": []
+  },
+  {
+   "id": "s21456",
+   "title": "Two men in Hackney (in broken English).\nMan 1: I wish you new happiness.\nMan 2: And I wish you every Christmas.\nMan 1: T",
+   "buzz": 0.3,
+   "signals": {
+    "coverage": 0.0,
+    "social": 0.7,
+    "spread": 1,
+    "news_witnesses": 0,
+    "social_witnesses": 1,
+    "coordinated": 0,
+    "velocity": 1.0
+   },
+   "z": {
+    "social": 0.55,
+    "velocity": 0.2,
+    "coverage": -0.64,
+    "spread": -0.18
+   },
+   "first": "2026-12-24T13:13:42+00:00",
+   "outlets": [],
+   "links": [],
+   "place": "Hackney",
+   "place_z": 0.33,
+   "voices": [
+    {
+     "handle": "mirandakeeling.com",
+     "text": "Two men in Hackney (in broken English).\nMan 1: I wish you new happiness.\nMan 2: And I wish you every Christmas.\nMan 1: Thank you.",
+     "url": "https://bsky.app/profile/mirandakeeling.com/post/3n5gkywe5t22s",
+     "local": 0.4,
+     "photo": false
+    },
+    {
+     "handle": "jamm6.xomnipedia.org",
+     "text": "#merrychristmas #christmas #art #digital #foxgirl\nLocal London fox wishes you a merry Christmas :3",
+     "url": "https://bsky.app/profile/jamm6.xomnipedia.org/post/3n5h5toszjc2q",
+     "local": 0.2,
+     "photo": true
+    },
+    {
+     "handle": "glenpearson.bsky.social",
+     "text": "For Luis, Christmas is always green ... and what a wonderful green it is.  Here's our chance to thank you London, not only for the greenhouse and gardens, but for Farm in a Box that will be unveiled in the next three months.  You folks made it all possible.  Merry Christmas.",
+     "url": "https://bsky.app/profile/glenpearson.bsky.social/post/3n5g5x26bmc2f",
+     "local": 0.0,
+     "photo": false
+    },
+    {
+     "handle": "gulayicoz.bsky.social",
+     "text": "Wishing you a peaceful Christmas and a hopeful New Year \ud83c\udf84 Thank you for every question, comment and conversation this year. See you in 2027!\n#MerryChristmas #ThankYou #Community #CivicGround #PoliticsExplained",
+     "url": "https://bsky.app/profile/gulayicoz.bsky.social/post/3n5h4fil4vs2o",
+     "local": 0.0,
+     "photo": false
+    },
+    {
+     "handle": "davuu.bsky.social",
+     "text": "Thankyou everyone for the Christmas icon commissions :) all proceeds went to my make-a-wish fundraiser for the London marathon\u2764\ufe0f sorry I didn\u2019t get chance for a last batch before Christmas, had a change of shifts at work. I\u2019ll be open in the new year for non Christmas versions :)",
+     "url": "https://bsky.app/profile/davuu.bsky.social/post/3n5j2vki24s2v",
+     "local": 0.0,
+     "photo": false
+    }
+   ],
+   "p1": {
+    "checked": 0,
+    "conflicts": 0
+   },
+   "p2": {
+    "compared": 0,
+    "disagree": [],
+    "factchecks": []
+   },
+   "p3_mix": {},
+   "certainty": {
+    "label": "unconfirmed: no outlets, 7 independent social voices",
+    "level": "low",
+    "news_witnesses": 0,
+    "social_witnesses": 7,
+    "notes": [
+     "1 photo checked, nothing found (most images carry no credentials or EXIF)"
+    ],
+    "photo_warning": false
+   },
+   "phys": null,
+   "flags": []
+  },
+  {
+   "id": "s20447",
+   "title": "Every single thing about this is me except that I love couscous and hate all seafood, INCLUDING meeting friends in this ",
+   "buzz": 0.25,
+   "signals": {
+    "coverage": 0.0,
+    "social": 0.487,
+    "spread": 1,
+    "news_witnesses": 0,
+    "social_witnesses": 2,
+    "coordinated": 0,
+    "velocity": 2.0
+   },
+   "z": {
+    "social": 0.2,
+    "velocity": 1.59,
+    "coverage": -0.64,
+    "spread": -0.18
+   },
+   "first": "2026-12-23T21:33:12+00:00",
+   "outlets": [],
+   "links": [],
+   "place": null,
+   "place_z": null,
+   "voices": [
+    {
+     "handle": "bethlovesbollywood.bsky.social",
+     "text": "Every single thing about this is me except that I love couscous and hate all seafood, INCLUDING meeting friends in this very cafe every time I'm in London. www.youtube.com/shorts/ElGGB...",
+     "url": "https://bsky.app/profile/bethlovesbollywood.bsky.social/post/3n5ejfc3tis24",
+     "local": 0.4,
+     "photo": false
+    },
+    {
+     "handle": "lefbehingladofit.bsky.social",
+     "text": "www.youtube.com/watch?v=qae2...",
+     "url": "https://bsky.app/profile/lefbehingladofit.bsky.social/post/3n5f5b44ctk2y",
+     "local": 0.0,
+     "photo": false
+    },
+    {
+     "handle": "joepaulson2.bsky.social",
+     "text": "www.youtube.com/watch?v=opXF...",
+     "url": "https://bsky.app/profile/joepaulson2.bsky.social/post/3n5gtdviyds2x",
+     "local": 0.0,
+     "photo": false
+    },
+    {
+     "handle": "pinarellofish.bsky.social",
+     "text": "www.youtube.com/watch?v=qae2...",
+     "url": "https://bsky.app/profile/pinarellofish.bsky.social/post/3n5gx4vtg2s23",
+     "local": 0.0,
+     "photo": false
+    },
+    {
+     "handle": "jamesowencaffrey.bsky.social",
+     "text": "youtube.com/shorts/tCKmW...",
+     "url": "https://bsky.app/profile/jamesowencaffrey.bsky.social/post/3n5gx7aio4k2y",
+     "local": 0.0,
+     "photo": false
+    }
+   ],
+   "p1": {
+    "checked": 0,
+    "conflicts": 0
+   },
+   "p2": {
+    "compared": 0,
+    "disagree": [],
+    "factchecks": []
+   },
+   "p3_mix": {},
+   "certainty": {
+    "label": "unconfirmed: no outlets, 7 independent social voices",
+    "level": "low",
+    "news_witnesses": 0,
+    "social_witnesses": 7,
+    "notes": [
+     "possible coordination: 9 accounts posting near-identical text, counted as one"
+    ],
+    "photo_warning": false
+   },
+   "phys": null,
+   "flags": []
+  },
+  {
+   "id": "s24057",
+   "title": "Where the Chefs Eat: Marco Pierre White\u2019s five all-time favourite London restaurants I\u2019ve wanted to interview Marco for ",
+   "buzz": 0.19,
+   "signals": {
+    "coverage": 0.0,
+    "social": 1.361,
+    "spread": 1,
+    "news_witnesses": 0,
+    "social_witnesses": 1,
+    "coordinated": 0,
+    "velocity": -0.577
+   },
+   "z": {
+    "social": 1.65,
+    "velocity": -1.99,
+    "coverage": -0.64,
+    "spread": -0.18
+   },
+   "first": "2026-12-26T12:19:02+00:00",
+   "outlets": [],
+   "links": [],
+   "place": "Westminster",
+   "place_z": -1.24,
+   "voices": [
+    {
+     "handle": "london@pubeurope.com",
+     "text": "Where the Chefs Eat: Marco Pierre White\u2019s five all-time favourite London restaurants I\u2019ve wanted to interview Marco for a long time. Nearly every chef I\u2019ve spoken with, when asked why\u2026 # London # Britain # UnitedKingdom # UK # GB # England # Headlines # News # Europe # EU # Eatan",
+     "url": "https://pubeurope.com/@london/117852852834478216",
+     "local": 0.5,
+     "photo": true
+    },
+    {
+     "handle": "london@pubeurope.com",
+     "text": "Where the Chefs Eat: Marco Pierre White\u2019s five all-time favourite London restaurants I\u2019ve wanted to interview Marco for a long time. Nearly every chef I\u2019ve spoken with, when asked why\u2026 # London # UnitedKingdom # UK # GB # England # Headlines # News # Europe # EU # Britain # Great",
+     "url": "https://pubeurope.com/@london/117853206435966849",
+     "local": 0.5,
+     "photo": true
+    },
+    {
+     "handle": "diningandcooking.bsky.social",
+     "text": "9 New London Restaurants To Try, Winter 2027\n\nhttps://www.diningandcooking.com/2936758/9-new-london-restaurants-to-try-winter-2027/\n\nBar Douro, Soho Jodi Hinds London\u2019s restaurant scene is ever-evolving, with new openings bringing fresh ideas, international influences and new rea",
+     "url": "https://bsky.app/profile/diningandcooking.bsky.social/post/3n5lybjtuat27",
+     "local": 0.4,
+     "photo": false
+    },
+    {
+     "handle": "mediterraneanfood.bsky.social",
+     "text": "9 New London Restaurants To Try, Winter 2027\n\nhttps://www.diningandcooking.com/2936758/9-new-london-restaurants-to-try-winter-2027/\n\nBar Douro, Soho Jodi Hinds London\u2019s restaurant scene is ever-evolving, with new openings bringing fresh ideas, international influences and new rea",
+     "url": "https://bsky.app/profile/mediterraneanfood.bsky.social/post/3n5lybtqctx2e",
+     "local": 0.4,
+     "photo": false
+    },
+    {
+     "handle": "dnc@vive.im",
+     "text": "Where the Chefs Eat: Marco Pierre White\u2019s five all-time favourite London restaurants https://www. diningandcooking.com/chefs/198 58/ # Chef # london # People # restaurants # WhereTheChefsEat",
+     "url": "https://vive.im/@dnc/117852572374155107",
+     "local": 0.2,
+     "photo": true
+    }
+   ],
+   "p1": {
+    "checked": 0,
+    "conflicts": 0
+   },
+   "p2": {
+    "compared": 0,
+    "disagree": [],
+    "factchecks": []
+   },
+   "p3_mix": {},
+   "certainty": {
+    "label": "unconfirmed: no outlets, 2 independent social voices",
+    "level": "low",
+    "news_witnesses": 0,
+    "social_witnesses": 2,
+    "notes": [
+     "possible coordination: 5 accounts posting near-identical text, counted as one"
+    ],
+    "photo_warning": false
+   },
+   "phys": null,
+   "flags": []
+  },
+  {
+   "id": "s21594",
+   "title": "When are the last c2c trains on Christmas Eve 2026?",
+   "buzz": 0.17,
+   "signals": {
+    "coverage": 0.0,
+    "social": 0.75,
+    "spread": 1,
+    "news_witnesses": 0,
+    "social_witnesses": 1,
+    "coordinated": 0,
+    "velocity": 1.0
+   },
+   "z": {
+    "social": 0.63,
+    "velocity": 0.2,
+    "coverage": -0.64,
+    "spread": -0.18
+   },
+   "first": "2026-12-24T15:11:24+00:00",
+   "outlets": [
+    "thurrockgazette.co.uk"
+   ],
+   "links": [
+    {
+     "outlet": "thurrockgazette.co.uk",
+     "title": "When are the last c2c trains on Christmas Eve 2026?",
+     "url": "https://www.thurrockgazette.co.uk/news/26846674.last-c2c-trains-christmas-eve-2026/"
+    }
+   ],
+   "place": "Newham",
+   "place_z": -0.38,
+   "voices": [
+    {
+     "handle": "clairus.bsky.social",
+     "text": "Favourite 4 things I made this year. \n\nMy freebies for the Madrid and London concerts, my Christmas cards and my Korean birthday meal for friends.",
+     "url": "https://bsky.app/profile/clairus.bsky.social/post/3n5i6bwstn22o",
+     "local": 0.2,
+     "photo": true
+    },
+    {
+     "handle": "makeitrain26.bsky.social",
+     "text": "Seriously--it's cooler in Paris, London, Madrid, and Florence than it is in Montreal this Christmas Eve. 14C and raining cats and dogs. The lawns green as fuck. Pssshhhhhhhhh. This ain't Christmas.",
+     "url": "https://bsky.app/profile/makeitrain26.bsky.social/post/3n5gejinqws2i",
+     "local": 0.0,
+     "photo": false
+    },
+    {
+     "handle": "quick13.bsky.social",
+     "text": "Seems to have worked for Paris, Amsterdam and is in planning for London & Madrid as well.",
+     "url": "https://bsky.app/profile/quick13.bsky.social/post/3n5heuxrr423b",
+     "local": 0.0,
+     "photo": false
+    },
+    {
+     "handle": "psgamer92.bsky.social",
+     "text": "They even had fun concepts like an American werwulf in London or Paris!",
+     "url": "https://bsky.app/profile/psgamer92.bsky.social/post/3n5k5ty4f222k",
+     "local": 0.0,
+     "photo": false
+    },
+    {
+     "handle": "freiyjah.bsky.social",
+     "text": "Chapter 20-21 of Christmas Eve In London is up on AO3!\n\narchiveofourown.org/works/974199...\n\n#sliceoflife #ghoap #simonghostriley #johnsoapmactavish #christmaseveinlondon",
+     "url": "https://bsky.app/profile/freiyjah.bsky.social/post/3n5lrtq5xlk27",
+     "local": 0.0,
+     "photo": false
+    }
+   ],
+   "p1": {
+    "checked": 0,
+    "conflicts": 0
+   },
+   "p2": {
+    "compared": 0,
+    "disagree": [],
+    "factchecks": []
+   },
+   "p3_mix": {
+    "unlabelled": 1
+   },
+   "certainty": {
+    "label": "unconfirmed: 1 independent outlet",
+    "level": "low",
+    "news_witnesses": 1,
+    "social_witnesses": 5,
+    "notes": [],
+    "photo_warning": false
+   },
+   "phys": null,
+   "flags": []
+  },
+  {
+   "id": "s21957",
+   "title": "Emily in Paris Season 6 recap & ending explained: Does Emily finally choose Gabriel and what happens to Mindy?",
+   "buzz": 0.15,
+   "signals": {
+    "coverage": 0.653,
+    "social": 0.0,
+    "spread": 1,
+    "news_witnesses": 2,
+    "social_witnesses": 0,
+    "coordinated": 0,
+    "velocity": 2.0
+   },
+   "z": {
+    "social": -0.61,
+    "velocity": 1.59,
+    "coverage": 0.66,
+    "spread": -0.18
+   },
+   "first": "2026-12-24T19:30:00+00:00",
+   "outlets": [
+    "decider.com",
+    "indiatimes.com",
+    "radiotimes.com",
+    "thewrap.com",
+    "tvguide.com",
+    "variety.com"
+   ],
+   "links": [
+    {
+     "outlet": "variety.com",
+     "title": "'Emily in Paris' Series Finale: How Does It End?",
+     "url": "https://variety.com/2026/tv/news/emily-in-paris-series-finale-how-it-ends-1236977331/"
+    },
+    {
+     "outlet": "thewrap.com",
+     "title": "Emily in Paris Stars on Those Romantic Gestures and Ending the Series",
+     "url": "https://www.thewrap.com/creative-content/tv-shows/emily-in-paris-series-finale-lily-collins-ashley-park-interview/"
+    },
+    {
+     "outlet": "radiotimes.com",
+     "title": "Emily in Paris creator teases potential of future return",
+     "url": "https://www.radiotimes.com/tv/comedy/emily-in-paris-future-exclusive-newsupdate/"
+    },
+    {
+     "outlet": "tvguide.com",
+     "title": "Emily in Paris Season 6 Should Have Been a Final Movie",
+     "url": "https://www.tvguide.com/news/emily-in-paris-season-6/"
+    },
+    {
+     "outlet": "decider.com",
+     "title": "'Emily in Paris' Season 6 ending explained: Does Emily end up with Gabriel? Does Mindy end up with Alfie?",
+     "url": "https://decider.com/2026/12/24/emily-in-paris-season-6-ending-explained/"
+    },
+    {
+     "outlet": "indiatimes.com",
+     "title": "Emily in Paris Season 6 recap & ending explained: Does Emily finally choose Gabriel and what happens to Mindy?",
+     "url": "https://www.indiatimes.com/trending/emily-in-paris-season-6-recap-ending-explained-does-emily-finally-choose-gabriel-and-what-happens-to-mindy/articleshow/137019729.html"
+    }
+   ],
+   "place": null,
+   "place_z": null,
+   "voices": [],
+   "p1": {
+    "checked": 0,
+    "conflicts": 0
+   },
+   "p2": {
+    "compared": 0,
+    "disagree": [],
+    "factchecks": []
+   },
+   "p3_mix": {
+    "unlabelled": 6
+   },
+   "certainty": {
+    "label": "confirmed by 6 independent outlets",
+    "level": "high",
+    "news_witnesses": 6,
+    "social_witnesses": 0,
+    "notes": [],
+    "photo_warning": false
+   },
+   "phys": null,
+   "flags": []
+  },
+  {
+   "id": "s20508",
+   "title": "Fallen London ocs commissioned by neathbound-fiends (www.tumblr.com/neathbound-f...) through vgen!",
+   "buzz": 0.14,
+   "signals": {
+    "coverage": 0.0,
+    "social": 0.706,
+    "spread": 1,
+    "news_witnesses": 0,
+    "social_witnesses": 1,
+    "coordinated": 0,
+    "velocity": 1.0
+   },
+   "z": {
+    "social": 0.56,
+    "velocity": 0.2,
+    "coverage": -0.64,
+    "spread": -0.18
+   },
+   "first": "2026-12-23T22:13:21+00:00",
+   "outlets": [],
+   "links": [],
+   "place": null,
+   "place_z": null,
+   "voices": [
+    {
+     "handle": "haleandwellmet.bsky.social",
+     "text": "Fallen London ocs commissioned by neathbound-fiends (www.tumblr.com/neathbound-f...) through vgen!",
+     "url": "https://bsky.app/profile/haleandwellmet.bsky.social/post/3n5hbggsxik2b",
+     "local": 0.2,
+     "photo": true
+    },
+    {
+     "handle": "villyne.bsky.social",
+     "text": "lol lmao what hurt most is that connected the masters I love Fallen London can\u2019t think of many other games where it flat out says \u201cthis will be bad if you do it\u201d and I do it anyway",
+     "url": "https://bsky.app/profile/villyne.bsky.social/post/3n5ioviijs22v",
+     "local": 0.2,
+     "photo": true
+    },
+    {
+     "handle": "lilylachance.com",
+     "text": "Fallen London, a free text game by @failbettergames.com, has such delicious, beautiful writing. \ud83d\udc93\n\n\"Loan a kitten to some urchins:\nPerhaps you are already in possession of a kitten. Perhaps you have the means to acquire one. It's a big world; it contains kittens. Some of them are",
+     "url": "https://bsky.app/profile/lilylachance.com/post/3n5eln34sok27",
+     "local": 0.0,
+     "photo": false
+    },
+    {
+     "handle": "natediggadoggity.bsky.social",
+     "text": "I don't have a parabolan kitten, and I would like one. Nathan Wilson in Fallen London",
+     "url": "https://bsky.app/profile/natediggadoggity.bsky.social/post/3n5epzpsizc2w",
+     "local": 0.0,
+     "photo": false
+    },
+    {
+     "handle": "fungalhalo.com",
+     "text": "For the holiday, Fallen London gave everyone who Fucked Around the gift of Finding Out. I love when a game lets itself get really mean. \ud83d\ude0d",
+     "url": "https://bsky.app/profile/fungalhalo.com/post/3n5isopl6hc2w",
+     "local": 0.0,
+     "photo": false
+    }
+   ],
+   "p1": {
+    "checked": 0,
+    "conflicts": 0
+   },
+   "p2": {
+    "compared": 0,
+    "disagree": [],
+    "factchecks": []
+   },
+   "p3_mix": {},
+   "certainty": {
+    "label": "unconfirmed: no outlets, 6 independent social voices",
+    "level": "low",
+    "news_witnesses": 0,
+    "social_witnesses": 6,
+    "notes": [
+     "3 photos checked, nothing found (most images carry no credentials or EXIF)"
+    ],
+    "photo_warning": false
+   },
+   "phys": null,
+   "flags": []
+  },
+  {
+   "id": "s20730",
+   "title": "Times of London\nFinland shoots down suspected drone that crossed from Russia\n\nwww.thetimes.com/article/44dc...",
+   "buzz": 0.13,
+   "signals": {
+    "coverage": 0.0,
+    "social": 0.694,
+    "spread": 1,
+    "news_witnesses": 0,
+    "social_witnesses": 1,
+    "coordinated": 0,
+    "velocity": 1.0
+   },
+   "z": {
+    "social": 0.54,
+    "velocity": 0.2,
+    "coverage": -0.64,
+    "spread": -0.18
+   },
+   "first": "2026-12-24T01:58:02+00:00",
+   "outlets": [],
+   "links": [],
+   "place": null,
+   "place_z": null,
+   "voices": [
+    {
+     "handle": "mavisja.bsky.social",
+     "text": "Times of London\nFinland shoots down suspected drone that crossed from Russia\n\nwww.thetimes.com/article/44dc...",
+     "url": "https://bsky.app/profile/mavisja.bsky.social/post/3n5ey6ua7gs26",
+     "local": 0.0,
+     "photo": false
+    },
+    {
+     "handle": "leaskyd.bsky.social",
+     "text": "Spain\u2019s Iron Lady? The aristocrat anglophile taking charge of parliament\n\nwww.thetimes.com/article/79fa...",
+     "url": "https://bsky.app/profile/leaskyd.bsky.social/post/3n5fpg6gtmc27",
+     "local": 0.0,
+     "photo": false
+    },
+    {
+     "handle": "mavisja.bsky.social",
+     "text": "Times of London\nTrump and Putin pucker up! The year in the best cartoons\n\nwww.thetimes.com/article/3cba...",
+     "url": "https://bsky.app/profile/mavisja.bsky.social/post/3n5ht2itn6c2s",
+     "local": 0.0,
+     "photo": false
+    },
+    {
+     "handle": "honouchan0126.bsky.social",
+     "text": "www.bbc.com/news/article...",
+     "url": "https://bsky.app/profile/honouchan0126.bsky.social/post/3n5jnzk6e6k2n",
+     "local": 0.0,
+     "photo": false
+    },
+    {
+     "handle": "spytalker.bsky.social",
+     "text": "Is there any real difference between Hitler\u2019s 1940 bombing of London and Putin\u2019s drone and missiles attacks on Kyiv? \n\ufffcRussia Hammers Kyiv After Christmas Cease-Fire Ends www.nytimes.com/2026/12/25/w...",
+     "url": "https://bsky.app/profile/spytalker.bsky.social/post/3n5lpkbxxs227",
+     "local": 0.0,
+     "photo": false
+    }
+   ],
+   "p1": {
+    "checked": 0,
+    "conflicts": 0
+   },
+   "p2": {
+    "compared": 0,
+    "disagree": [],
+    "factchecks": []
+   },
+   "p3_mix": {},
+   "certainty": {
+    "label": "unconfirmed: no outlets, 4 independent social voices",
+    "level": "low",
+    "news_witnesses": 0,
+    "social_witnesses": 4,
+    "notes": [],
+    "photo_warning": false
+   },
+   "phys": {
+    "category": "fire",
+    "status": "no match",
+    "evidence": "no satellite hotspot near London in 24h. Building fires are often too small or too brief for satellites that pass a few times a day, so this is weak evidence"
+   },
+   "flags": []
+  },
+  {
+   "id": "s21162",
+   "title": "www.bloomberg.com/news/article...",
+   "buzz": 0.13,
+   "signals": {
+    "coverage": 0.0,
+    "social": 0.7,
+    "spread": 1,
+    "news_witnesses": 0,
+    "social_witnesses": 1,
+    "coordinated": 4,
+    "velocity": 1.0
+   },
+   "z": {
+    "social": 0.55,
+    "velocity": 0.2,
+    "coverage": -0.64,
+    "spread": -0.18
+   },
+   "first": "2026-12-24T09:52:39+00:00",
+   "outlets": [],
+   "links": [],
+   "place": null,
+   "place_z": null,
+   "voices": [
+    {
+     "handle": "duncanweldon.bsky.social",
+     "text": "www.bloomberg.com/news/article...",
+     "url": "https://bsky.app/profile/duncanweldon.bsky.social/post/3n5g7y7gs4c2b",
+     "local": 0.2,
+     "photo": true
+    },
+    {
+     "handle": "brittbaker.bsky.social",
+     "text": "Remember when news sources hired editors, or proofreaders, or humans?",
+     "url": "https://bsky.app/profile/brittbaker.bsky.social/post/3n5gv6qi4fs2t",
+     "local": 0.2,
+     "photo": true
+    },
+    {
+     "handle": "mimmymum.bsky.social",
+     "text": "Remember when you censored this article that called JK Rowling a transphobe?\u2026 www.theguardian.com/tv-and-radio...\n\nFortunately, we have the original article archived which shows your cowardice\u2026 archive.ph/667hb",
+     "url": "https://bsky.app/profile/mimmymum.bsky.social/post/3n5fspjxyqc2g",
+     "local": 0.0,
+     "photo": false
+    },
+    {
+     "handle": "efranti.bsky.social",
+     "text": "This looks so cool.\n\nwww.theguardian.com/artanddesign...",
+     "url": "https://bsky.app/profile/efranti.bsky.social/post/3n5lrwrsfz22y",
+     "local": 0.0,
+     "photo": false
+    },
+    {
+     "handle": "stiles-tyson.bsky.social",
+     "text": "www.theguardian.com/artanddesign...\nCyclists keeping a #MerryChristmas.",
+     "url": "https://bsky.app/profile/stiles-tyson.bsky.social/post/3n5ltcby2us2g",
+     "local": 0.0,
+     "photo": false
+    }
+   ],
+   "p1": {
+    "checked": 0,
+    "conflicts": 0
+   },
+   "p2": {
+    "compared": 0,
+    "disagree": [],
+    "factchecks": []
+   },
+   "p3_mix": {},
+   "certainty": {
+    "label": "unconfirmed: no outlets, 4 independent social voices",
+    "level": "low",
+    "news_witnesses": 0,
+    "social_witnesses": 4,
+    "notes": [
+     "possible coordination: 4 accounts posting near-identical text, counted as one"
+    ],
+    "photo_warning": false
+   },
+   "phys": null,
+   "flags": []
+  },
+  {
+   "id": "s21164",
+   "title": "\ud83d\udfe0 Yahoo Mail: users report problems: people cannot sign in in Vic, London and Aberdeen, since 09:53 UTC.\n\n\ud83d\udcfa Watch live: ",
+   "buzz": 0.13,
+   "signals": {
+    "coverage": 0.0,
+    "social": 0.694,
+    "spread": 1,
+    "news_witnesses": 0,
+    "social_witnesses": 1,
+    "coordinated": 0,
+    "velocity": 1.0
+   },
+   "z": {
+    "social": 0.54,
+    "velocity": 0.2,
+    "coverage": -0.64,
+    "spread": -0.18
+   },
+   "first": "2026-12-24T09:53:25+00:00",
+   "outlets": [],
+   "links": [],
+   "place": null,
+   "place_z": null,
+   "voices": [
+    {
+     "handle": "systempulsetv.bsky.social",
+     "text": "\ud83d\udfe0 Yahoo Mail: users report problems: people cannot sign in in Vic, London and Aberdeen, since 09:53 UTC.\n\n\ud83d\udcfa Watch live: https://www.youtube.com/@system-pulse/live\n\n#YahooMail #YahooMailDown #YahooMailOutage",
+     "url": "https://bsky.app/profile/systempulsetv.bsky.social/post/3n5fsqvwoys4f",
+     "local": 0.0,
+     "photo": false
+    },
+    {
+     "handle": "seamusaloysius.bsky.social",
+     "text": "Mot\u00f6rhead\nwww.youtube.com/channel/UC29...",
+     "url": "https://bsky.app/profile/seamusaloysius.bsky.social/post/3n5gbmmpcmk2f",
+     "local": 0.0,
+     "photo": false
+    },
+    {
+     "handle": "makeupfxarchive.bsky.social",
+     "text": "But did you hear this;\n\nwww.youtube.com/watch?v=iag8...",
+     "url": "https://bsky.app/profile/makeupfxarchive.bsky.social/post/3n5gdkgisc224",
+     "local": 0.0,
+     "photo": false
+    },
+    {
+     "handle": "iridescent0ilrat.bsky.social",
+     "text": "1994\nambient techno\nwww.youtube.com/watch?v=ozgF...",
+     "url": "https://bsky.app/profile/iridescent0ilrat.bsky.social/post/3n5hnr24yn22d",
+     "local": 0.0,
+     "photo": false
+    },
+    {
+     "handle": "theotherbaggab.bsky.social",
+     "text": "London Calling...\n\nwww.youtube.com/watch?v=DXJ8...",
+     "url": "https://bsky.app/profile/theotherbaggab.bsky.social/post/3n5hrncmrds2i",
+     "local": 0.0,
+     "photo": false
+    }
+   ],
+   "p1": {
+    "checked": 0,
+    "conflicts": 0
+   },
+   "p2": {
+    "compared": 0,
+    "disagree": [],
+    "factchecks": []
+   },
+   "p3_mix": {},
+   "certainty": {
+    "label": "unconfirmed: no outlets, 4 independent social voices",
+    "level": "low",
+    "news_witnesses": 0,
+    "social_witnesses": 4,
+    "notes": [
+     "possible coordination: 5 accounts posting near-identical text, counted as one"
+    ],
+    "photo_warning": false
+   },
+   "phys": null,
+   "flags": []
+  }
+ ],
+ "pillars": {
+  "p1": [
+   {
+    "outlet": "ealingtimes",
+    "name": "Ealing Times",
+    "n": 13,
+    "bad": 0,
+    "score": 89,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "standard",
+    "name": "Evening Standard",
+    "n": 12,
+    "bad": 0,
+    "score": 88,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "harrowtimes",
+    "name": "Harrow Times",
+    "n": 10,
+    "bad": 0,
+    "score": 86,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "aol.co.uk",
+    "name": "aol.co.uk",
+    "n": 10,
+    "bad": 0,
+    "score": 86,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "hamhigh",
+    "name": "Ham & High",
+    "n": 9,
+    "bad": 0,
+    "score": 85,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "cityam",
+    "name": "City AM",
+    "n": 9,
+    "bad": 0,
+    "score": 85,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "mirror",
+    "name": "Daily Mirror",
+    "n": 9,
+    "bad": 0,
+    "score": 85,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "localguardian",
+    "name": "Your Local Guardian (south-west London)",
+    "n": 8,
+    "bad": 0,
+    "score": 83,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "guardian",
+    "name": "The Guardian",
+    "n": 7,
+    "bad": 0,
+    "score": 81,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "mail",
+    "name": "Daily Mail",
+    "n": 14,
+    "bad": 1,
+    "score": 79,
+    "hi": 98,
+    "examples": [
+     "CEO who fell on her head after being thrown off 'spooked' horse which was 'scare (full-article audit)"
+    ]
+   },
+   {
+    "outlet": "gbnews",
+    "name": "GB News",
+    "n": 18,
+    "bad": 2,
+    "score": 76,
+    "hi": 95,
+    "examples": [
+     "Pro-trans protesters shout 'blood on your hands' at HBO Harry Potter series prem (full-article audit)",
+     "Andy Burnham 'plans to slash police forces by almost half' in radical overhaul (full-article audit)"
+    ]
+   },
+   {
+    "outlet": "harringayonline.com",
+    "name": "harringayonline.com",
+    "n": 4,
+    "bad": 0,
+    "score": 71,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "leicestermercury.co.uk",
+    "name": "leicestermercury.co.uk",
+    "n": 3,
+    "bad": 0,
+    "score": 65,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "london-now.co.uk",
+    "name": "london-now.co.uk",
+    "n": 3,
+    "bad": 0,
+    "score": 65,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "gazetteseries.co.uk",
+    "name": "gazetteseries.co.uk",
+    "n": 3,
+    "bad": 0,
+    "score": 65,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "sky",
+    "name": "Sky News",
+    "n": 3,
+    "bad": 0,
+    "score": 65,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "bbc",
+    "name": "BBC",
+    "n": 2,
+    "bad": 0,
+    "score": 55,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "thisisoxfordshire.co.uk",
+    "name": "thisisoxfordshire.co.uk",
+    "n": 2,
+    "bad": 0,
+    "score": 55,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "plymouthherald.co.uk",
+    "name": "plymouthherald.co.uk",
+    "n": 2,
+    "bad": 0,
+    "score": 55,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "prokerala.com",
+    "name": "prokerala.com",
+    "n": 2,
+    "bad": 0,
+    "score": 55,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "enfieldindependent.co.uk",
+    "name": "enfieldindependent.co.uk",
+    "n": 2,
+    "bad": 0,
+    "score": 55,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "eastlondonadvertiser.co.uk",
+    "name": "eastlondonadvertiser.co.uk",
+    "n": 2,
+    "bad": 0,
+    "score": 55,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "thewestonmercury.co.uk",
+    "name": "thewestonmercury.co.uk",
+    "n": 2,
+    "bad": 0,
+    "score": 55,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "salisburyjournal.co.uk",
+    "name": "salisburyjournal.co.uk",
+    "n": 2,
+    "bad": 0,
+    "score": 55,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "lancashiretelegraph.co.uk",
+    "name": "lancashiretelegraph.co.uk",
+    "n": 2,
+    "bad": 0,
+    "score": 55,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "braintreeandwithamtimes.co.uk",
+    "name": "braintreeandwithamtimes.co.uk",
+    "n": 2,
+    "bad": 0,
+    "score": 55,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "peeblesshirenews.com",
+    "name": "peeblesshirenews.com",
+    "n": 2,
+    "bad": 0,
+    "score": 55,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "sloughobserver.co.uk",
+    "name": "sloughobserver.co.uk",
+    "n": 2,
+    "bad": 0,
+    "score": 55,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "halesowennews.co.uk",
+    "name": "halesowennews.co.uk",
+    "n": 2,
+    "bad": 0,
+    "score": 55,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "freepressseries.co.uk",
+    "name": "freepressseries.co.uk",
+    "n": 2,
+    "bad": 0,
+    "score": 55,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "penarthtimes.co.uk",
+    "name": "penarthtimes.co.uk",
+    "n": 2,
+    "bad": 0,
+    "score": 55,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "impartialreporter.com",
+    "name": "impartialreporter.com",
+    "n": 2,
+    "bad": 0,
+    "score": 55,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "elystandard.co.uk",
+    "name": "elystandard.co.uk",
+    "n": 2,
+    "bad": 0,
+    "score": 55,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "cambstimes.co.uk",
+    "name": "cambstimes.co.uk",
+    "n": 2,
+    "bad": 0,
+    "score": 55,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "montereyherald.com",
+    "name": "montereyherald.com",
+    "n": 2,
+    "bad": 0,
+    "score": 55,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "theargus.co.uk",
+    "name": "theargus.co.uk",
+    "n": 2,
+    "bad": 0,
+    "score": 55,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "dailyrecord.co.uk",
+    "name": "dailyrecord.co.uk",
+    "n": 2,
+    "bad": 0,
+    "score": 55,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "mylondon",
+    "name": "MyLondon",
+    "n": 4,
+    "bad": 1,
+    "score": 43,
+    "hi": 92,
+    "examples": [
+     "Fresh assault on West London green belt could see 2,100 homes built - locals uni (headline vs summary)"
+    ]
+   },
+   {
+    "outlet": "oxfordmail.co.uk",
+    "name": "oxfordmail.co.uk",
+    "n": 1,
+    "bad": 0,
+    "score": 38,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "grimsbytelegraph.co.uk",
+    "name": "grimsbytelegraph.co.uk",
+    "n": 1,
+    "bad": 0,
+    "score": 38,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "dailypost.co.uk",
+    "name": "dailypost.co.uk",
+    "n": 1,
+    "bad": 0,
+    "score": 38,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "somersetlive.co.uk",
+    "name": "somersetlive.co.uk",
+    "n": 1,
+    "bad": 0,
+    "score": 38,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "derbytelegraph.co.uk",
+    "name": "derbytelegraph.co.uk",
+    "n": 1,
+    "bad": 0,
+    "score": 38,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "nottinghampost.com",
+    "name": "nottinghampost.com",
+    "n": 1,
+    "bad": 0,
+    "score": 38,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "richmondandtwickenhamtimes.co.uk",
+    "name": "richmondandtwickenhamtimes.co.uk",
+    "n": 1,
+    "bad": 0,
+    "score": 38,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "kilburntimes.co.uk",
+    "name": "kilburntimes.co.uk",
+    "n": 1,
+    "bad": 0,
+    "score": 38,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "newsshopper.co.uk",
+    "name": "newsshopper.co.uk",
+    "n": 1,
+    "bad": 0,
+    "score": 38,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "newhamrecorder.co.uk",
+    "name": "newhamrecorder.co.uk",
+    "n": 1,
+    "bad": 0,
+    "score": 38,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "bignewsnetwork.com",
+    "name": "bignewsnetwork.com",
+    "n": 1,
+    "bad": 0,
+    "score": 38,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "thecomet.net",
+    "name": "thecomet.net",
+    "n": 1,
+    "bad": 0,
+    "score": 38,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "royston-crow.co.uk",
+    "name": "royston-crow.co.uk",
+    "n": 1,
+    "bad": 0,
+    "score": 38,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "lbc.co.uk",
+    "name": "lbc.co.uk",
+    "n": 1,
+    "bad": 0,
+    "score": 38,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "cambridge-news.co.uk",
+    "name": "cambridge-news.co.uk",
+    "n": 1,
+    "bad": 0,
+    "score": 38,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "640wxsm.com",
+    "name": "640wxsm.com",
+    "n": 1,
+    "bad": 0,
+    "score": 38,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "thewestmorlandgazette.co.uk",
+    "name": "thewestmorlandgazette.co.uk",
+    "n": 1,
+    "bad": 0,
+    "score": 38,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "timesandstar.co.uk",
+    "name": "timesandstar.co.uk",
+    "n": 1,
+    "bad": 0,
+    "score": 38,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "bloggingdirty.com",
+    "name": "bloggingdirty.com",
+    "n": 1,
+    "bad": 0,
+    "score": 38,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "somersetcountygazette.co.uk",
+    "name": "somersetcountygazette.co.uk",
+    "n": 1,
+    "bad": 0,
+    "score": 38,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "wror.com",
+    "name": "wror.com",
+    "n": 1,
+    "bad": 0,
+    "score": 38,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "brentwoodlive.co.uk",
+    "name": "brentwoodlive.co.uk",
+    "n": 1,
+    "bad": 0,
+    "score": 38,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "wharfedaleobserver.co.uk",
+    "name": "wharfedaleobserver.co.uk",
+    "n": 1,
+    "bad": 0,
+    "score": 38,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "clactonandfrintongazette.co.uk",
+    "name": "clactonandfrintongazette.co.uk",
+    "n": 1,
+    "bad": 0,
+    "score": 38,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "stroudnewsandjournal.co.uk",
+    "name": "stroudnewsandjournal.co.uk",
+    "n": 1,
+    "bad": 0,
+    "score": 38,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "worcesternews.co.uk",
+    "name": "worcesternews.co.uk",
+    "n": 1,
+    "bad": 0,
+    "score": 38,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "wirralglobe.co.uk",
+    "name": "wirralglobe.co.uk",
+    "n": 1,
+    "bad": 0,
+    "score": 38,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "dailytimes.com.pk",
+    "name": "dailytimes.com.pk",
+    "n": 1,
+    "bad": 0,
+    "score": 38,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "indiagazette.com",
+    "name": "indiagazette.com",
+    "n": 1,
+    "bad": 0,
+    "score": 38,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "pakistantelegraph.com",
+    "name": "pakistantelegraph.com",
+    "n": 1,
+    "bad": 0,
+    "score": 38,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "brazilsun.com",
+    "name": "brazilsun.com",
+    "n": 1,
+    "bad": 0,
+    "score": 38,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "iranherald.com",
+    "name": "iranherald.com",
+    "n": 1,
+    "bad": 0,
+    "score": 38,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "manchestereveningnews.co.uk",
+    "name": "manchestereveningnews.co.uk",
+    "n": 1,
+    "bad": 0,
+    "score": 38,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "watfordobserver.co.uk",
+    "name": "watfordobserver.co.uk",
+    "n": 1,
+    "bad": 0,
+    "score": 38,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "glasgowtimes.co.uk",
+    "name": "glasgowtimes.co.uk",
+    "n": 1,
+    "bad": 0,
+    "score": 38,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "bromsgroveadvertiser.co.uk",
+    "name": "bromsgroveadvertiser.co.uk",
+    "n": 1,
+    "bad": 0,
+    "score": 38,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "redriverradio.org",
+    "name": "redriverradio.org",
+    "n": 1,
+    "bad": 0,
+    "score": 38,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "breitbart.com",
+    "name": "breitbart.com",
+    "n": 1,
+    "bad": 0,
+    "score": 38,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "darlingtonandstocktontimes.co.uk",
+    "name": "darlingtonandstocktontimes.co.uk",
+    "n": 1,
+    "bad": 0,
+    "score": 38,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "irvinetimes.com",
+    "name": "irvinetimes.com",
+    "n": 1,
+    "bad": 0,
+    "score": 38,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "bordertelegraph.com",
+    "name": "bordertelegraph.com",
+    "n": 1,
+    "bad": 0,
+    "score": 38,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "northwalespioneer.co.uk",
+    "name": "northwalespioneer.co.uk",
+    "n": 1,
+    "bad": 0,
+    "score": 38,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "thurrockgazette.co.uk",
+    "name": "thurrockgazette.co.uk",
+    "n": 1,
+    "bad": 0,
+    "score": 38,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "herefordtimes.com",
+    "name": "herefordtimes.com",
+    "n": 1,
+    "bad": 0,
+    "score": 38,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "yorkpress.co.uk",
+    "name": "yorkpress.co.uk",
+    "n": 1,
+    "bad": 0,
+    "score": 38,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "leighjournal.co.uk",
+    "name": "leighjournal.co.uk",
+    "n": 1,
+    "bad": 0,
+    "score": 38,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "eveshamjournal.co.uk",
+    "name": "eveshamjournal.co.uk",
+    "n": 1,
+    "bad": 0,
+    "score": 38,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "warringtonguardian.co.uk",
+    "name": "warringtonguardian.co.uk",
+    "n": 1,
+    "bad": 0,
+    "score": 38,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "ludlowadvertiser.co.uk",
+    "name": "ludlowadvertiser.co.uk",
+    "n": 1,
+    "bad": 0,
+    "score": 38,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "dunfermlinepress.com",
+    "name": "dunfermlinepress.com",
+    "n": 1,
+    "bad": 0,
+    "score": 38,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "northwaleschronicle.co.uk",
+    "name": "northwaleschronicle.co.uk",
+    "n": 1,
+    "bad": 0,
+    "score": 38,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "thenational.scot",
+    "name": "thenational.scot",
+    "n": 1,
+    "bad": 0,
+    "score": 38,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "thecourier.com.au",
+    "name": "thecourier.com.au",
+    "n": 1,
+    "bad": 0,
+    "score": 38,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "westernadvocate.com.au",
+    "name": "westernadvocate.com.au",
+    "n": 1,
+    "bad": 0,
+    "score": 38,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "maitlandmercury.com.au",
+    "name": "maitlandmercury.com.au",
+    "n": 1,
+    "bad": 0,
+    "score": 38,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "stcatharinesstandard.ca",
+    "name": "stcatharinesstandard.ca",
+    "n": 1,
+    "bad": 0,
+    "score": 38,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "webindia123.com",
+    "name": "webindia123.com",
+    "n": 1,
+    "bad": 0,
+    "score": 38,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "dissexpress.co.uk",
+    "name": "dissexpress.co.uk",
+    "n": 1,
+    "bad": 0,
+    "score": 38,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "jpost.com",
+    "name": "jpost.com",
+    "n": 1,
+    "bad": 0,
+    "score": 38,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "illawarramercury.com.au",
+    "name": "illawarramercury.com.au",
+    "n": 1,
+    "bad": 0,
+    "score": 38,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "kdhlradio.com",
+    "name": "kdhlradio.com",
+    "n": 1,
+    "bad": 0,
+    "score": 38,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "english.news.cn",
+    "name": "english.news.cn",
+    "n": 1,
+    "bad": 0,
+    "score": 38,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "whtc.com",
+    "name": "whtc.com",
+    "n": 1,
+    "bad": 0,
+    "score": 38,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "ghanamma.com",
+    "name": "ghanamma.com",
+    "n": 1,
+    "bad": 0,
+    "score": 38,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "ibtimes.co.uk",
+    "name": "ibtimes.co.uk",
+    "n": 1,
+    "bad": 0,
+    "score": 38,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "thepinknews.com",
+    "name": "thepinknews.com",
+    "n": 1,
+    "bad": 0,
+    "score": 38,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "foxnews.com",
+    "name": "foxnews.com",
+    "n": 1,
+    "bad": 0,
+    "score": 38,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "propertywire.com",
+    "name": "propertywire.com",
+    "n": 1,
+    "bad": 0,
+    "score": 38,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "thebeatdfw.com",
+    "name": "thebeatdfw.com",
+    "n": 1,
+    "bad": 0,
+    "score": 38,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "thefutoncritic.com",
+    "name": "thefutoncritic.com",
+    "n": 1,
+    "bad": 0,
+    "score": 38,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "thehollywoodgossip.com",
+    "name": "thehollywoodgossip.com",
+    "n": 1,
+    "bad": 0,
+    "score": 38,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "newsargus.com",
+    "name": "newsargus.com",
+    "n": 1,
+    "bad": 0,
+    "score": 38,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "independent",
+    "name": "The Independent",
+    "n": 3,
+    "bad": 1,
+    "score": 32,
+    "hi": 89,
+    "examples": [
+     "Harry and Meghan \u2018refused permission to stay overnight\u2019 in royal palaces in Lond (full-article audit)"
+    ]
+   },
+   {
+    "outlet": "express",
+    "name": "Daily Express",
+    "n": 3,
+    "bad": 2,
+    "score": 11,
+    "hi": 68,
+    "examples": [
+     "Prince William sends 'clear' message as 'unity with Prince Harry not even close' (full-article audit)",
+     "Urgent Christmas message warns world is on 'brink of disaster' (full-article audit)"
+    ]
+   },
+   {
+    "outlet": "dailymail.com",
+    "name": "dailymail.com",
+    "n": 4,
+    "bad": 3,
+    "score": 8,
+    "hi": 57,
+    "examples": [
+     "Why Eamonn Holmes' girlfriend Katie will NOT be at his funeral: Her upset at Rut (full-article audit)",
+     "Virginia Giuffre's bombshell claim of secret camera raises prospect 'sex tape of (full-article audit)",
+     "'London prices, too hot and too far from family...it's nothing like TikTok': Bri (full-article audit)"
+    ]
+   },
+   {
+    "outlet": "britainnews.net",
+    "name": "britainnews.net",
+    "n": 1,
+    "bad": 1,
+    "score": 0,
+    "hi": 62,
+    "examples": [
+     "Shedeur Sanders shreds Falcons' defense in Browns' win (full-article audit)"
+    ]
+   },
+   {
+    "outlet": "atlantaleader.com",
+    "name": "atlantaleader.com",
+    "n": 1,
+    "bad": 1,
+    "score": 0,
+    "hi": 62,
+    "examples": [
+     "Shedeur Sanders shreds Falcons' defense in Browns' win (full-article audit)"
+    ]
+   },
+   {
+    "outlet": "dunyanews.tv",
+    "name": "dunyanews.tv",
+    "n": 1,
+    "bad": 1,
+    "score": 0,
+    "hi": 62,
+    "examples": [
+     "UK PM details plan to reduce House of Lords by 'at least half' (full-article audit)"
+    ]
+   },
+   {
+    "outlet": "indiatimes.com",
+    "name": "indiatimes.com",
+    "n": 1,
+    "bad": 1,
+    "score": 0,
+    "hi": 62,
+    "examples": [
+     "Steve Jones: Sex Pistols cancel upcoming concerts for 50th anniversary tour days (full-article audit)"
+    ]
+   },
+   {
+    "outlet": "hurriyetdailynews.com",
+    "name": "hurriyetdailynews.com",
+    "n": 1,
+    "bad": 1,
+    "score": 0,
+    "hi": 62,
+    "examples": [
+     "Imperial Brands rejects \u00a329 billion takeover bid (full-article audit)"
+    ]
+   }
+  ],
+  "p2": [
+   {
+    "outlet": "bbc",
+    "name": "BBC",
+    "n": 4,
+    "accurate": 4,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 11,
+    "score": 71,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "mail",
+    "name": "Daily Mail",
+    "n": 3,
+    "accurate": 3,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 4,
+    "score": 65,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "aol.co.uk",
+    "name": "aol.co.uk",
+    "n": 2,
+    "accurate": 2,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 18,
+    "score": 55,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "mirror",
+    "name": "Daily Mirror",
+    "n": 2,
+    "accurate": 2,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 2,
+    "score": 55,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "dailymail.com",
+    "name": "dailymail.com",
+    "n": 1,
+    "accurate": 1,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 5,
+    "score": 38,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "mylondon",
+    "name": "MyLondon",
+    "n": 1,
+    "accurate": 1,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 13,
+    "score": 38,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "walesonline.co.uk",
+    "name": "walesonline.co.uk",
+    "n": 1,
+    "accurate": 1,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 0,
+    "score": 38,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "sky",
+    "name": "Sky News",
+    "n": 1,
+    "accurate": 1,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": 38,
+    "hi": 100,
+    "examples": []
+   },
+   {
+    "outlet": "standard",
+    "name": "Evening Standard",
+    "n": 4,
+    "accurate": 2,
+    "inaccurate": 2,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 20,
+    "score": 23,
+    "hi": 77,
+    "examples": [
+     "A127 arrests as car driven wrong way - Essex Police crackdown: said 9 arrested, settled at 3",
+     "Outcry over Heathrow plan to move immigration centre onto West London : said 2100 homes, settled at 1000"
+    ]
+   },
+   {
+    "outlet": "romfordrecorder.co.uk",
+    "name": "romfordrecorder.co.uk",
+    "n": 1,
+    "accurate": 0,
+    "inaccurate": 1,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 3,
+    "score": 0,
+    "hi": 62,
+    "examples": [
+     "A127 arrests as car driven wrong way - Essex Police crackdown: said 127 arrested, settled at 3"
+    ]
+   },
+   {
+    "outlet": "ealingtimes",
+    "name": "Ealing Times",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 4,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "winnipegfreepress.com",
+    "name": "winnipegfreepress.com",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "bignewsnetwork.com",
+    "name": "bignewsnetwork.com",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "russiaherald.com",
+    "name": "russiaherald.com",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "ghanaiantimes.com.gh",
+    "name": "ghanaiantimes.com.gh",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "timeout.com",
+    "name": "timeout.com",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 2,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "toronto.citynews.ca",
+    "name": "toronto.citynews.ca",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "manchestereveningnews.co.uk",
+    "name": "manchestereveningnews.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "malawi24.com",
+    "name": "malawi24.com",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "express",
+    "name": "Daily Express",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 5,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "cntraveller.com",
+    "name": "cntraveller.com",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "lbc.co.uk",
+    "name": "lbc.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 3,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "london-now.co.uk",
+    "name": "london-now.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 8,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "kentonline.co.uk",
+    "name": "kentonline.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "guardian",
+    "name": "The Guardian",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "plymouthherald.co.uk",
+    "name": "plymouthherald.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "dailypost.co.uk",
+    "name": "dailypost.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "somersetlive.co.uk",
+    "name": "somersetlive.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "stokesentinel.co.uk",
+    "name": "stokesentinel.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "gazettelive.co.uk",
+    "name": "gazettelive.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "derbytelegraph.co.uk",
+    "name": "derbytelegraph.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "getsurrey.co.uk",
+    "name": "getsurrey.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 2,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "nottinghampost.com",
+    "name": "nottinghampost.com",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "bristolpost.co.uk",
+    "name": "bristolpost.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "belfastlive.co.uk",
+    "name": "belfastlive.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "leicestermercury.co.uk",
+    "name": "leicestermercury.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "cambridge-news.co.uk",
+    "name": "cambridge-news.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "coventrytelegraph.net",
+    "name": "coventrytelegraph.net",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "ispreview.co.uk",
+    "name": "ispreview.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "indiatimes.com",
+    "name": "indiatimes.com",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "gazette-news.co.uk",
+    "name": "gazette-news.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 2,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "brentwoodlive.co.uk",
+    "name": "brentwoodlive.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "thenorthernecho.co.uk",
+    "name": "thenorthernecho.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 3,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "burytimes.co.uk",
+    "name": "burytimes.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 3,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "wharfedaleobserver.co.uk",
+    "name": "wharfedaleobserver.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 2,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "wirralglobe.co.uk",
+    "name": "wirralglobe.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 2,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "messengernewspapers.co.uk",
+    "name": "messengernewspapers.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 2,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "heraldseries.co.uk",
+    "name": "heraldseries.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 2,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "halsteadgazette.co.uk",
+    "name": "halsteadgazette.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 3,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "braintreeandwithamtimes.co.uk",
+    "name": "braintreeandwithamtimes.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 3,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "worcesternews.co.uk",
+    "name": "worcesternews.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 3,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "bucksfreepress.co.uk",
+    "name": "bucksfreepress.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 2,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "theboltonnews.co.uk",
+    "name": "theboltonnews.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 3,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "brixtonbuzz",
+    "name": "Brixton Buzz",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "londonist",
+    "name": "Londonist",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 2,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "radiotimes.com",
+    "name": "radiotimes.com",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "thurrockgazette.co.uk",
+    "name": "thurrockgazette.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "chelmsfordcitynews.co.uk",
+    "name": "chelmsfordcitynews.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "dissexpress.co.uk",
+    "name": "dissexpress.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "newarkadvertiser.co.uk",
+    "name": "newarkadvertiser.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "nwemail.co.uk",
+    "name": "nwemail.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 2,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "echo-news.co.uk",
+    "name": "echo-news.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 2,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "oxfordmail.co.uk",
+    "name": "oxfordmail.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "huntspost.co.uk",
+    "name": "huntspost.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 2,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "localguardian",
+    "name": "Your Local Guardian (south-west London)",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 5,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "wiltshiretimes.co.uk",
+    "name": "wiltshiretimes.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 2,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "hampshirechronicle.co.uk",
+    "name": "hampshirechronicle.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 2,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "bracknellnews.co.uk",
+    "name": "bracknellnews.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 2,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "gazetteherald.co.uk",
+    "name": "gazetteherald.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "lancashiretelegraph.co.uk",
+    "name": "lancashiretelegraph.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 2,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "thisiswiltshire.co.uk",
+    "name": "thisiswiltshire.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 2,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "salisburyjournal.co.uk",
+    "name": "salisburyjournal.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 2,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "wandsworthguardian.co.uk",
+    "name": "wandsworthguardian.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 4,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "barryanddistrictnews.co.uk",
+    "name": "barryanddistrictnews.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 2,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "eppingforestguardian.co.uk",
+    "name": "eppingforestguardian.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 3,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "dudleynews.co.uk",
+    "name": "dudleynews.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 2,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "warringtonguardian.co.uk",
+    "name": "warringtonguardian.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 2,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "glasgowtimes.co.uk",
+    "name": "glasgowtimes.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "bordertelegraph.com",
+    "name": "bordertelegraph.com",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 2,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "northwichguardian.co.uk",
+    "name": "northwichguardian.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 2,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "surreycomet.co.uk",
+    "name": "surreycomet.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 3,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "somersetcountygazette.co.uk",
+    "name": "somersetcountygazette.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 2,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "thetelegraphandargus.co.uk",
+    "name": "thetelegraphandargus.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 2,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "wimbledonguardian.co.uk",
+    "name": "wimbledonguardian.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 3,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "tivysideadvertiser.co.uk",
+    "name": "tivysideadvertiser.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 2,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "keighleynews.co.uk",
+    "name": "keighleynews.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 2,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "dailyecho.co.uk",
+    "name": "dailyecho.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 2,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "countytimes.co.uk",
+    "name": "countytimes.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 2,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "newhamrecorder.co.uk",
+    "name": "newhamrecorder.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 3,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "wiltsglosstandard.co.uk",
+    "name": "wiltsglosstandard.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "bromsgroveadvertiser.co.uk",
+    "name": "bromsgroveadvertiser.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "thisisoxfordshire.co.uk",
+    "name": "thisisoxfordshire.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 2,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "westerntelegraph.co.uk",
+    "name": "westerntelegraph.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "hertsad.co.uk",
+    "name": "hertsad.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "rhyljournal.co.uk",
+    "name": "rhyljournal.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "gazetteseries.co.uk",
+    "name": "gazetteseries.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "thewestmorlandgazette.co.uk",
+    "name": "thewestmorlandgazette.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 2,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "bridportnews.co.uk",
+    "name": "bridportnews.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "milfordmercury.co.uk",
+    "name": "milfordmercury.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "whtimes.co.uk",
+    "name": "whtimes.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "dumbartonreporter.co.uk",
+    "name": "dumbartonreporter.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "andoveradvertiser.co.uk",
+    "name": "andoveradvertiser.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "times-series.co.uk",
+    "name": "times-series.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 2,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "dorsetecho.co.uk",
+    "name": "dorsetecho.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "borehamwoodtimes.co.uk",
+    "name": "borehamwoodtimes.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 2,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "kilburntimes.co.uk",
+    "name": "kilburntimes.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 2,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "hackneygazette.co.uk",
+    "name": "hackneygazette.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 2,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "freepressseries.co.uk",
+    "name": "freepressseries.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "dunfermlinepress.com",
+    "name": "dunfermlinepress.com",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "bicesteradvertiser.net",
+    "name": "bicesteradvertiser.net",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "watfordobserver.co.uk",
+    "name": "watfordobserver.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "dunmowbroadcast.co.uk",
+    "name": "dunmowbroadcast.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "cravenherald.co.uk",
+    "name": "cravenherald.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "chardandilminsternews.co.uk",
+    "name": "chardandilminsternews.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "clactonandfrintongazette.co.uk",
+    "name": "clactonandfrintongazette.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "kidderminstershuttle.co.uk",
+    "name": "kidderminstershuttle.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "wisbechstandard.co.uk",
+    "name": "wisbechstandard.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "theargus.co.uk",
+    "name": "theargus.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "halesowennews.co.uk",
+    "name": "halesowennews.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "countypress.co.uk",
+    "name": "countypress.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "sloughobserver.co.uk",
+    "name": "sloughobserver.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "asianimage.co.uk",
+    "name": "asianimage.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "bournemouthecho.co.uk",
+    "name": "bournemouthecho.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 2,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "midweekherald.co.uk",
+    "name": "midweekherald.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "runcornandwidnesworld.co.uk",
+    "name": "runcornandwidnesworld.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "eastlondonadvertiser.co.uk",
+    "name": "eastlondonadvertiser.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 2,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "redditchadvertiser.co.uk",
+    "name": "redditchadvertiser.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "hillingdontimes.co.uk",
+    "name": "hillingdontimes.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "chesterstandard.co.uk",
+    "name": "chesterstandard.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 2,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "ipswichstar.co.uk",
+    "name": "ipswichstar.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "hexham-courant.co.uk",
+    "name": "hexham-courant.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "thetottenhamindependent.co.uk",
+    "name": "thetottenhamindependent.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 3,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "royston-crow.co.uk",
+    "name": "royston-crow.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "independent",
+    "name": "The Independent",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 2,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "personneltoday.com",
+    "name": "personneltoday.com",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "el-balad.com",
+    "name": "el-balad.com",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "dailystar.co.uk",
+    "name": "dailystar.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 3,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "ibtimes.co.uk",
+    "name": "ibtimes.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "metro.co.uk",
+    "name": "metro.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 2,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "geo.tv",
+    "name": "geo.tv",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "thenews.com.pk",
+    "name": "thenews.com.pk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "hellomagazine.com",
+    "name": "hellomagazine.com",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 2,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "morningadvertiser.co.uk",
+    "name": "morningadvertiser.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "hamhigh",
+    "name": "Ham & High",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 3,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "timesandstar.co.uk",
+    "name": "timesandstar.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "witneygazette.co.uk",
+    "name": "witneygazette.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "leighjournal.co.uk",
+    "name": "leighjournal.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "northwalespioneer.co.uk",
+    "name": "northwalespioneer.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "impartialreporter.com",
+    "name": "impartialreporter.com",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "guardian-series.co.uk",
+    "name": "guardian-series.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 3,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "harwichandmanningtreestandard.co.uk",
+    "name": "harwichandmanningtreestandard.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "elystandard.co.uk",
+    "name": "elystandard.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "sthelensstar.co.uk",
+    "name": "sthelensstar.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "islingtongazette.co.uk",
+    "name": "islingtongazette.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "herefordtimes.com",
+    "name": "herefordtimes.com",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "thecomet.net",
+    "name": "thecomet.net",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "edp24.co.uk",
+    "name": "edp24.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "cityam",
+    "name": "City AM",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "malverngazette.co.uk",
+    "name": "malverngazette.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "readingchronicle.co.uk",
+    "name": "readingchronicle.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "swindonadvertiser.co.uk",
+    "name": "swindonadvertiser.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "eastlothiancourier.com",
+    "name": "eastlothiancourier.com",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "ludlowadvertiser.co.uk",
+    "name": "ludlowadvertiser.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "falmouthpacket.co.uk",
+    "name": "falmouthpacket.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "leaderlive.co.uk",
+    "name": "leaderlive.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "birminghammail.co.uk",
+    "name": "birminghammail.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "mmafighting.com",
+    "name": "mmafighting.com",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "inverness-courier.co.uk",
+    "name": "inverness-courier.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "cedarnews.net",
+    "name": "cedarnews.net",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "brfm.net",
+    "name": "brfm.net",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "thecork.ie",
+    "name": "thecork.ie",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "irishsun.com",
+    "name": "irishsun.com",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "tribune.com.pk",
+    "name": "tribune.com.pk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "harrowtimes",
+    "name": "Harrow Times",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 2,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "enfielddispatch",
+    "name": "Enfield Dispatch",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 2,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "abc.net.au",
+    "name": "abc.net.au",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "ilfordrecorder.co.uk",
+    "name": "ilfordrecorder.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "richmondandtwickenhamtimes.co.uk",
+    "name": "richmondandtwickenhamtimes.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 2,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "wdhafm.com",
+    "name": "wdhafm.com",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "enfieldindependent.co.uk",
+    "name": "enfieldindependent.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "newsshopper.co.uk",
+    "name": "newsshopper.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "bjtonline.com",
+    "name": "bjtonline.com",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "propertywire.com",
+    "name": "propertywire.com",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "whatsonstage.com",
+    "name": "whatsonstage.com",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "theupcoming.co.uk",
+    "name": "theupcoming.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "ok.co.uk",
+    "name": "ok.co.uk",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "zerohedge.com",
+    "name": "zerohedge.com",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "thetimes.com",
+    "name": "thetimes.com",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   },
+   {
+    "outlet": "sciencefiction.com",
+    "name": "sciencefiction.com",
+    "n": 0,
+    "accurate": 0,
+    "inaccurate": 0,
+    "early": 0,
+    "false_hits": 0,
+    "phys_matched": 1,
+    "score": null,
+    "hi": null,
+    "examples": []
+   }
+  ],
+  "p3": [
+   {
+    "outlet": "mirror",
+    "name": "Daily Mirror",
+    "lean": -1.0,
+    "stories": {
+     "left": 51,
+     "right": 81,
+     "neutral": 59
+    },
+    "covered": {
+     "left": 3.0,
+     "right": 9.0,
+     "neutral": 8.5
+    },
+    "score": 100,
+    "note": "covers right-carried stories vs left-carried"
+   },
+   {
+    "outlet": "independent",
+    "name": "The Independent",
+    "lean": -0.5,
+    "stories": {
+     "left": 81,
+     "right": 76,
+     "neutral": 53
+    },
+    "covered": {
+     "left": 3.5,
+     "right": 4.5,
+     "neutral": 3.5
+    },
+    "score": 100,
+    "note": "covers right-carried stories vs left-carried"
+   },
+   {
+    "outlet": "bbc",
+    "name": "BBC",
+    "lean": 0.0,
+    "stories": {
+     "left": 87,
+     "right": 127,
+     "neutral": 22
+    },
+    "covered": {
+     "left": 9.5,
+     "right": 15.5,
+     "neutral": 6.0
+    },
+    "score": 89,
+    "note": "centre: balance between left- and right-carried stories"
+   },
+   {
+    "outlet": "guardian",
+    "name": "The Guardian",
+    "lean": -1.0,
+    "stories": {
+     "left": 47,
+     "right": 124,
+     "neutral": 63
+    },
+    "covered": {
+     "left": 2.0,
+     "right": 4.5,
+     "neutral": 4.0
+    },
+    "score": 85,
+    "note": "covers right-carried stories vs left-carried"
+   },
+   {
+    "outlet": "express",
+    "name": "Daily Express",
+    "lean": 1.0,
+    "stories": {
+     "left": 51,
+     "right": 81,
+     "neutral": 59
+    },
+    "covered": {
+     "left": 4.0,
+     "right": 8.5,
+     "neutral": 4.0
+    },
+    "score": 75,
+    "note": "covers left-carried stories vs right-carried"
+   },
+   {
+    "outlet": "mail",
+    "name": "Daily Mail",
+    "lean": 1.0,
+    "stories": {
+     "left": 87,
+     "right": 105,
+     "neutral": 68
+    },
+    "covered": {
+     "left": 4.0,
+     "right": 6.5,
+     "neutral": 6.0
+    },
+    "score": 74,
+    "note": "covers left-carried stories vs right-carried"
+   },
+   {
+    "outlet": "standard",
+    "name": "Evening Standard",
+    "lean": 0.5,
+    "stories": {
+     "left": 81,
+     "right": 76,
+     "neutral": 53
+    },
+    "covered": {
+     "left": 7.5,
+     "right": 14.5,
+     "neutral": 10.0
+    },
+    "score": 49,
+    "note": "covers left-carried stories vs right-carried"
+   },
+   {
+    "outlet": "gbnews",
+    "name": "GB News",
+    "lean": 1.0,
+    "stories": {
+     "left": 88,
+     "right": 105,
+     "neutral": 66
+    },
+    "covered": {
+     "left": 2.5,
+     "right": 7.5,
+     "neutral": 6.0
+    },
+    "score": 40,
+    "note": "covers left-carried stories vs right-carried"
+   },
+   {
+    "outlet": "sky",
+    "name": "Sky News",
+    "lean": 0.0,
+    "stories": {
+     "left": 85,
+     "right": 119,
+     "neutral": 66
+    },
+    "covered": {
+     "left": 0.5,
+     "right": 2.0,
+     "neutral": 1.0
+    },
+    "score": 35,
+    "note": "centre: balance between left- and right-carried stories"
+   },
+   {
+    "outlet": "telegraph",
+    "name": "The Telegraph",
+    "lean": 1.0,
+    "stories": {
+     "left": 85,
+     "right": 119,
+     "neutral": 66
+    },
+    "covered": {
+     "left": 0.0,
+     "right": 0.0,
+     "neutral": 0.0
+    },
+    "score": null,
+    "note": "no stories covered on its own side yet"
+   }
+  ]
+ },
+ "health": [
+  {
+   "source": "RSS BBC",
+   "ok": true,
+   "count": 46
+  },
+  {
+   "source": "RSS Evening Standard",
+   "ok": true,
+   "count": 10
+  },
+  {
+   "source": "RSS MyLondon",
+   "ok": true,
+   "count": 25
+  },
+  {
+   "source": "RSS The Guardian",
+   "ok": true,
+   "count": 20
+  },
+  {
+   "source": "RSS Londonist",
+   "ok": true,
+   "count": 20
+  },
+  {
+   "source": "RSS City AM",
+   "ok": true,
+   "count": 30
+  },
+  {
+   "source": "RSS Enfield Dispatch",
+   "ok": true,
+   "count": 24
+  },
+  {
+   "source": "RSS Brixton Buzz",
+   "ok": true,
+   "count": 30
+  },
+  {
+   "source": "RSS Ealing Times",
+   "ok": true,
+   "count": 50
+  },
+  {
+   "source": "RSS Harrow Times",
+   "ok": true,
+   "count": 50
+  },
+  {
+   "source": "RSS Your Local Guardian (south-west London)",
+   "ok": true,
+   "count": 50
+  },
+  {
+   "source": "RSS Ham & High",
+   "ok": true,
+   "count": 50
+  },
+  {
+   "source": "RSS BBC (national)",
+   "ok": true,
+   "count": 1
+  },
+  {
+   "source": "RSS The Guardian (national)",
+   "ok": true,
+   "count": 7
+  },
+  {
+   "source": "RSS Daily Mirror (national)",
+   "ok": true,
+   "count": 1
+  },
+  {
+   "source": "RSS The Independent (national)",
+   "ok": true,
+   "count": 0
+  },
+  {
+   "source": "RSS Sky News (national)",
+   "ok": true,
+   "count": 0
+  },
+  {
+   "source": "RSS The Telegraph (national)",
+   "ok": true,
+   "count": 5
+  },
+  {
+   "source": "RSS Daily Mail (national)",
+   "ok": true,
+   "count": 5
+  },
+  {
+   "source": "RSS Daily Express (national)",
+   "ok": false,
+   "error": "HTTP Error 403: Forbidden"
+  },
+  {
+   "source": "RSS GB News (national)",
+   "ok": true,
+   "count": 5
+  },
+  {
+   "source": "Mastodon mastodon.social #london",
+   "ok": true,
+   "count": 39
+  },
+  {
+   "source": "Mastodon mastodon.online #london",
+   "ok": true,
+   "count": 3
+  },
+  {
+   "source": "Mastodon mas.to #london",
+   "ok": true,
+   "count": 37
+  },
+  {
+   "source": "Mastodon mastodon.org.uk #london",
+   "ok": true,
+   "count": 11
+  },
+  {
+   "source": "Telegram LondonClub",
+   "ok": true,
+   "count": 11
+  },
+  {
+   "source": "Telegram unitenews",
+   "ok": true,
+   "count": 0
+  },
+  {
+   "source": "Telegram BritainChronicle",
+   "ok": true,
+   "count": 1
+  },
+  {
+   "source": "Telegram UnityNewsNetwork",
+   "ok": true,
+   "count": 0
+  },
+  {
+   "source": "GDELT raw files",
+   "ok": true,
+   "count": "76 London articles from 5 files"
+  },
+  {
+   "source": "Bluesky (no login)",
+   "ok": true,
+   "count": "122 posts from 40 searches"
+  },
+  {
+   "source": "TfL line status",
+   "ok": true,
+   "count": 15
+  },
+  {
+   "source": "TfL road disruptions",
+   "ok": true,
+   "count": 0
+  },
+  {
+   "source": "Environment Agency floods",
+   "ok": true,
+   "count": 2
+  },
+  {
+   "source": "Met Office warnings",
+   "ok": true,
+   "count": 0
+  },
+  {
+   "source": "USGS earthquakes",
+   "ok": true,
+   "count": 0
+  },
+  {
+   "source": "NASA FIRMS fire hotspots",
+   "ok": true,
+   "count": 0
+  },
+  {
+   "source": "Random full-article audits",
+   "ok": true,
+   "count": "4 of 4 articles readable"
+  },
+  {
+   "source": "Image checks (C2PA, reuse, EXIF)",
+   "ok": true,
+   "count": "15 of 15 images checked"
+  },
+  {
+   "source": "Google Fact Check API",
+   "ok": false,
+   "error": "no key yet (FACTCHECK_API_KEY)"
+  }
+ ],
+ "alerts": [],
+ "story_count": 1045,
+ "flags": {
+  "bbc": [
+   "pillar 3 moved +30 points in a week"
+  ],
+  "sky": [
+   "pillar 3 moved +35 points in a week"
+  ]
+ },
+ "settled_stories": 1792,
+ "secret_seed": true,
+ "places": {
+  "Barking and Dagenham": {
+   "count": 0,
+   "mean": 0.3,
+   "z": -0.19,
+   "basis": "same hour of day, last 2 weeks"
+  },
+  "Barnet": {
+   "count": 1,
+   "mean": 0.1,
+   "z": 0.68,
+   "basis": "same hour of day, last 2 weeks"
+  },
+  "Bexley": {
+   "count": 1,
+   "mean": 0.2,
+   "z": 0.55,
+   "basis": "same hour of day, last 2 weeks"
+  },
+  "Brent": {
+   "count": 1,
+   "mean": 0.7,
+   "z": 0.16,
+   "basis": "same hour of day, last 2 weeks"
+  },
+  "Bromley": {
+   "count": 2,
+   "mean": 0.6,
+   "z": 0.79,
+   "basis": "same hour of day, last 2 weeks"
+  },
+  "Camden": {
+   "count": 0,
+   "mean": 0.8,
+   "z": -0.42,
+   "basis": "same hour of day, last 2 weeks"
+  },
+  "City of London": {
+   "count": 1,
+   "mean": 1.2,
+   "z": -0.1,
+   "basis": "same hour of day, last 2 weeks"
+  },
+  "Croydon": {
+   "count": 0,
+   "mean": 1.8,
+   "z": -0.77,
+   "basis": "same hour of day, last 2 weeks"
+  },
+  "Ealing": {
+   "count": 1,
+   "mean": 1.2,
+   "z": -0.1,
+   "basis": "same hour of day, last 2 weeks"
+  },
+  "Enfield": {
+   "count": 0,
+   "mean": 0.9,
+   "z": -0.46,
+   "basis": "same hour of day, last 2 weeks"
+  },
+  "Greenwich": {
+   "count": 0,
+   "mean": 0.8,
+   "z": -0.42,
+   "basis": "same hour of day, last 2 weeks"
+  },
+  "Hackney": {
+   "count": 2,
+   "mean": 1.3,
+   "z": 0.33,
+   "basis": "same hour of day, last 2 weeks"
+  },
+  "Hammersmith and Fulham": {
+   "count": 1,
+   "mean": 0.4,
+   "z": 0.37,
+   "basis": "same hour of day, last 2 weeks"
+  },
+  "Haringey": {
+   "count": 0,
+   "mean": 0.0,
+   "z": 0.0,
+   "basis": "same hour of day, last 2 weeks"
+  },
+  "Harrow": {
+   "count": 0,
+   "mean": 0.5,
+   "z": -0.29,
+   "basis": "same hour of day, last 2 weeks"
+  },
+  "Havering": {
+   "count": 0,
+   "mean": 0.2,
+   "z": -0.14,
+   "basis": "same hour of day, last 2 weeks"
+  },
+  "Hillingdon": {
+   "count": 0,
+   "mean": 0.7,
+   "z": -0.38,
+   "basis": "same hour of day, last 2 weeks"
+  },
+  "Hounslow": {
+   "count": 1,
+   "mean": 1.1,
+   "z": -0.05,
+   "basis": "same hour of day, last 2 weeks"
+  },
+  "Islington": {
+   "count": 1,
+   "mean": 1.6,
+   "z": -0.26,
+   "basis": "same hour of day, last 2 weeks"
+  },
+  "Kensington and Chelsea": {
+   "count": 0,
+   "mean": 0.9,
+   "z": -0.46,
+   "basis": "same hour of day, last 2 weeks"
+  },
+  "Kingston upon Thames": {
+   "count": 1,
+   "mean": 0.1,
+   "z": 0.68,
+   "basis": "same hour of day, last 2 weeks"
+  },
+  "Lambeth": {
+   "count": 0,
+   "mean": 1.1,
+   "z": -0.54,
+   "basis": "same hour of day, last 2 weeks"
+  },
+  "Lewisham": {
+   "count": 0,
+   "mean": 1.1,
+   "z": -0.54,
+   "basis": "same hour of day, last 2 weeks"
+  },
+  "Merton": {
+   "count": 0,
+   "mean": 0.2,
+   "z": -0.14,
+   "basis": "same hour of day, last 2 weeks"
+  },
+  "Newham": {
+   "count": 0,
+   "mean": 0.7,
+   "z": -0.38,
+   "basis": "same hour of day, last 2 weeks"
+  },
+  "Redbridge": {
+   "count": 1,
+   "mean": 0.2,
+   "z": 0.55,
+   "basis": "same hour of day, last 2 weeks"
+  },
+  "Richmond upon Thames": {
+   "count": 0,
+   "mean": 0.2,
+   "z": -0.14,
+   "basis": "same hour of day, last 2 weeks"
+  },
+  "Southwark": {
+   "count": 0,
+   "mean": 2.5,
+   "z": -0.97,
+   "basis": "same hour of day, last 2 weeks"
+  },
+  "Sutton": {
+   "count": 0,
+   "mean": 0.0,
+   "z": 0.0,
+   "basis": "same hour of day, last 2 weeks"
+  },
+  "Tower Hamlets": {
+   "count": 0,
+   "mean": 0.3,
+   "z": -0.19,
+   "basis": "same hour of day, last 2 weeks"
+  },
+  "Waltham Forest": {
+   "count": 0,
+   "mean": 0.5,
+   "z": -0.29,
+   "basis": "same hour of day, last 2 weeks"
+  },
+  "Wandsworth": {
+   "count": 0,
+   "mean": 0.9,
+   "z": -0.46,
+   "basis": "same hour of day, last 2 weeks"
+  },
+  "Westminster": {
+   "count": 1,
+   "mean": 5.0,
+   "z": -1.24,
+   "basis": "same hour of day, last 2 weeks"
+  }
+ }
+}
